@@ -98,8 +98,10 @@ export function EquipoHover() {
         ))}
       </ul>
 
-      {/* Panel de fotos — apiladas en desktop, grilla en mobile */}
-      <div className="order-1 grid grid-cols-2 gap-3 sm:gap-4 lg:order-2 lg:block lg:aspect-[4/5] lg:gap-0">
+      {/* Panel de fotos — apiladas en desktop, grilla en mobile.
+          `relative` es obligatorio: las fotos son `absolute inset-0` en lg y sin
+          un ancestro posicionado se anclan al viewport y tapan la página entera. */}
+      <div className="relative order-1 grid grid-cols-2 gap-3 sm:gap-4 lg:order-2 lg:block lg:aspect-[4/5] lg:gap-0">
         {equipo.map((p, i) => (
           <figure
             key={p.slug}
@@ -135,7 +137,9 @@ export function EquipoHover() {
                 </div>
               )}
             </div>
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-4 lg:p-6">
+            {/* El degradado tiene que ser opaco abajo: el epígrafe va en dorado
+                sobre una foto, y sobre una zona clara no llegaría a AA. */}
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent p-4 pt-14 lg:p-6 lg:pt-20">
               <span className="block font-display text-lg text-white lg:text-2xl">{p.nombre}</span>
               <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.16em] text-gold">
                 {p.rol}
