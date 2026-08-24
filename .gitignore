@@ -13,8 +13,10 @@ next-env.d.ts
 *.tsbuildinfo
 
 # entorno
-.env
-.env*.local
+# Todo .env queda afuera salvo la plantilla: .env*.local dejaba pasar
+# copias tipo .env.local.bak, y una ya se coló en un commit.
+.env*
+!.env.example
 
 # vercel
 .vercel
