@@ -133,7 +133,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
                   <span className="lga-index shrink-0 tabular-nums">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-display text-[1.35rem] leading-tight text-ink">
+                  <span className="lga-display text-[1.35rem] leading-tight text-ink">
                     {esPendiente(caso) ? <Pendiente>{caso}</Pendiente> : caso}
                   </span>
                 </li>
@@ -241,7 +241,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
               <li key={o.slug}>
                 <Link
                   href={`/${o.slug}`}
-                  className="group inline-flex items-baseline gap-3 font-display text-[clamp(1.5rem,3vw,2.25rem)] transition-colors hover:text-gold-ink"
+                  className="group inline-flex items-baseline gap-3 lga-display text-[clamp(1.5rem,3vw,2.25rem)] transition-colors hover:text-gold-ink"
                 >
                   {o.nombre}
                   <span

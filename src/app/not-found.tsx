@@ -35,7 +35,7 @@ export default function NoEncontrada() {
                 <li key={a.slug}>
                   <Link
                     href={`/${a.slug}`}
-                    className="group inline-flex items-baseline gap-3 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] text-white transition-colors hover:text-gold"
+                    className="group inline-flex items-baseline gap-3 lga-display text-[clamp(1.75rem,3.4vw,2.75rem)] text-white transition-colors hover:text-gold"
                   >
                     {a.nombre}
                     <span

@@ -50,6 +50,43 @@ function buscarChrome() {
 const url = (rel) => pathToFileURL(path.join(RAIZ, rel)).href;
 
 /**
+ * El isologo se lee de `src/components/Logo.tsx`, que es la única fuente de
+ * verdad de su geometría. Duplicar los paths acá significaría que un día el
+ * logo del sitio y el de las OG dejen de ser el mismo sin que nadie se entere.
+ * Si el formato cambia y esto no encuentra las tres letras, corta con error en
+ * vez de generar imágenes con un logo incompleto.
+ */
+function leerLogo() {
+  const fuente = fs.readFileSync(path.join(RAIZ, 'src', 'components', 'Logo.tsx'), 'utf8');
+
+  const formas = {};
+  for (const clave of ['hexIzq', 'hexDer', 'oro']) {
+    const m = new RegExp(`${clave}:\\s*'([^']+)'`).exec(fuente);
+    if (!m) throw new Error(`No se encontró la forma "${clave}" en Logo.tsx`);
+    formas[clave] = m[1];
+  }
+
+  const letras = [...fuente.matchAll(/transform:\s*'([^']+)',\s*\n\s*d:\s*'([^']+)'/g)].map(
+    (m) => ({ transform: m[1], d: m[2] })
+  );
+  if (letras.length !== 3) {
+    throw new Error(`Se esperaban 3 letras en Logo.tsx y se encontraron ${letras.length}`);
+  }
+
+  return { formas, letras };
+}
+
+const { formas, letras } = leerLogo();
+
+const MARCA = `
+<svg viewBox="-4 -12 248 284" width="126" height="144" aria-hidden="true">
+  <path d="${formas.hexIzq}" fill="#1C1B19"/>
+  <path d="${formas.hexDer}" fill="#1C1B19"/>
+  <path d="${formas.oro}" fill="#C8973F"/>
+  <g fill="#FFFFFF">${letras.map((l) => `<path transform="${l.transform}" d="${l.d}"/>`).join('')}</g>
+</svg>`;
+
+/**
  * Las piezas. `titulo` es lo que se lee grande: no es el <title> de la página
  * (que lleva keywords y marca) sino la idea en pocas palabras, que es lo que
  * funciona a tamaño de miniatura en WhatsApp.
@@ -93,22 +130,11 @@ const PIEZAS = [
   },
 ];
 
-/** Mismo isologo que el sitio: los paths salen de src/components/Logo.tsx. */
-const MARCA = `
-<svg viewBox="-4 -12 248 284" width="132" height="151" aria-hidden="true">
-  <path d="M24 58 L98 19.5 L98 236.5 L24 198 Z" fill="#1C1B19"/>
-  <path d="M150 23.6 L216 58 L216 198 L150 232.4 Z" fill="#1C1B19"/>
-  <path d="M98 -6 L150 12 L150 254 L98 272 Z" fill="#C8973F"/>
-  <g fill="#FFFFFF" font-family="Cormorant" font-size="122" font-weight="600" text-anchor="middle">
-    <text x="61" y="170">L</text><text x="124" y="170">G</text><text x="187" y="170">A</text>
-  </g>
-</svg>`;
-
 const plantilla = (pieza) => `<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <style>
-  @font-face { font-family: 'Cormorant'; src: url('${url('public/fonts/cormorant-garamond-var.woff2')}') format('woff2'); font-weight: 300 700; }
   @font-face { font-family: 'Inter'; src: url('${url('public/fonts/inter-var.woff2')}') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Krub'; src: url('${url('public/fonts/krub-400.woff2')}') format('woff2'); font-weight: 400; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #101012; }
   .lienzo { position: relative; width: 1200px; height: 630px; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 72px; }
@@ -116,13 +142,13 @@ const plantilla = (pieza) => `<!doctype html>
   .velo { position: absolute; inset: 0; background: linear-gradient(105deg, #101012 32%, rgba(16,16,18,0.72) 100%); }
   .trama { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4px 4px; }
   .fila { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
-  .kicker { font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #C8973F; display: flex; align-items: center; gap: 16px; }
+  .kicker { font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #C8973F; display: flex; align-items: center; gap: 16px; }
   .kicker::before { content: ''; width: 44px; height: 1px; background: #C8973F; }
-  h1 { position: relative; font-family: Cormorant, Georgia, serif; font-weight: 400; font-size: 76px; line-height: 1.02; letter-spacing: -0.02em; color: #fff; max-width: 15ch; }
+  h1 { position: relative; font-family: Inter, sans-serif; font-weight: 700; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
   .pie { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #2A2A2D; padding-top: 26px; }
-  .pie span { font-family: Inter, sans-serif; font-size: 17px; color: #b6b6bb; }
-  .marca { font-family: Cormorant, Georgia, serif; font-size: 22px; letter-spacing: 0.2em; color: #fff; white-space: nowrap; }
-  .marca em { display: block; font-family: Inter, sans-serif; font-style: normal; font-size: 10px; font-weight: 500; letter-spacing: 0.42em; color: #C8973F; margin-top: 6px; }
+  .pie span { font-family: Krub, sans-serif; font-size: 17px; color: #b6b6bb; }
+  .marca { font-family: Inter, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+  .marca em { display: block; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.46em; color: #C8973F; margin-top: 7px; }
 </style></head>
 <body>
   <div class="lienzo">
@@ -139,7 +165,7 @@ const plantilla = (pieza) => `<!doctype html>
 
     <div class="pie">
       <span>${pieza.pie}</span>
-      <p class="marca">LEGAL GROUP<em>ABOGADOS</em></p>
+      <p class="marca">Legal Group<em>Abogados</em></p>
     </div>
   </div>
 </body></html>`;

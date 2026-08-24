@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { gsap, useGSAP, EVENTO_PRELOADER, CLAVE_PRELOADER, menosMovimiento } from '@/lib/gsap';
-import { LGA_PATHS, LGA_NEGRO, LGA_DORADO } from './Logo';
+import { LGA_PATHS, LGA_LETRAS, LGA_NEGRO, LGA_DORADO } from './Logo';
 
 /**
  * Animación de entrada con el isologo.
@@ -98,19 +98,19 @@ export function Preloader() {
       // Las líneas crecen desde el rombo hacia afuera: cada una tiene su origen.
       tl.fromTo(
         q('[data-regla-izq]'),
-        { scaleX: 0, transformOrigin: '106px 334px' },
+        { scaleX: 0, transformOrigin: '106px 332px' },
         { scaleX: 1, duration: 0.55 },
         0.86
       )
         .fromTo(
           q('[data-regla-der]'),
-          { scaleX: 0, transformOrigin: '134px 334px' },
+          { scaleX: 0, transformOrigin: '134px 332px' },
           { scaleX: 1, duration: 0.55 },
           0.86
         )
         .fromTo(
           q('[data-rombo]'),
-          { scale: 0, transformOrigin: '120px 334px' },
+          { scale: 0, transformOrigin: '120px 332px' },
           { scale: 1, duration: 0.45 },
           0.92
         )
@@ -161,15 +161,11 @@ export function Preloader() {
           <clipPath id="pre-clip-oro">
             <rect data-clip-oro x="90" y="-14" width="70" height="0" />
           </clipPath>
-          <clipPath id="pre-clip-l">
-            <rect data-clip-letra x="0" y="182" width="248" height="0" />
-          </clipPath>
-          <clipPath id="pre-clip-g">
-            <rect data-clip-letra x="0" y="182" width="248" height="0" />
-          </clipPath>
-          <clipPath id="pre-clip-a">
-            <rect data-clip-letra x="0" y="182" width="248" height="0" />
-          </clipPath>
+          {LGA_LETRAS.map((l, i) => (
+            <clipPath key={l.ch} id={`pre-clip-${i}`}>
+              <rect data-clip-letra x="0" y="182" width="248" height="0" />
+            </clipPath>
+          ))}
         </defs>
 
         <path data-hex-izq d={LGA_PATHS.hexIzq} fill={LGA_NEGRO} />
@@ -178,45 +174,35 @@ export function Preloader() {
           <path d={LGA_PATHS.oro} fill={LGA_DORADO} />
         </g>
 
-        <g
-          fill="#FFFFFF"
-          fontFamily="var(--font-display), 'Cormorant Garamond', Georgia, serif"
-          fontSize="122"
-          fontWeight="600"
-          textAnchor="middle"
-        >
-          <text x="61" y="170" clipPath="url(#pre-clip-l)">
-            L
-          </text>
-          <text x="124" y="170" clipPath="url(#pre-clip-g)">
-            G
-          </text>
-          <text x="187" y="170" clipPath="url(#pre-clip-a)">
-            A
-          </text>
+        {/* Las letras son paths (ver Logo.tsx): así el preloader no depende de
+            que haya terminado de cargar una fuente para poder animarlas.
+
+            El clip va en un <g> que envuelve, NO en el <path>. Puesto sobre el
+            path, el rectángulo de recorte se interpreta en las coordenadas ya
+            transformadas de la letra (unidades de la fuente, escaladas 0.122 y
+            con la Y invertida), y el reveal recorta cualquier cosa menos lo que
+            uno quiere. Envolviendo, el clip queda en las coordenadas del SVG. */}
+        <g fill="#FFFFFF">
+          {LGA_LETRAS.map((l, i) => (
+            <g key={l.ch} clipPath={`url(#pre-clip-${i})`}>
+              <path d={l.d} transform={l.transform} />
+            </g>
+          ))}
         </g>
 
-        <g data-firma fill="#FFFFFF">
-          <text
-            x="120"
-            y="316"
-            fontFamily="var(--font-display), 'Cormorant Garamond', Georgia, serif"
-            fontSize="42"
-            textAnchor="middle"
-            style={{ letterSpacing: '0.14em' }}
-          >
+        {/* La firma sí es texto: es la única parte del lockup que se lee como
+            palabra y no como marca. Va en la Inter del sitio, en bold y muy
+            espaciada, que es como está armada la firma del logo original.
+            Los cuerpos son chicos a propósito: Inter en mayúsculas es bastante
+            más ancha que la serif que había antes, y con 30px "LEGAL GROUP" se
+            salía del viewBox y se comía la L y la P. */}
+        <g data-firma fill="#FFFFFF" fontFamily="var(--font-display), sans-serif" fontWeight="700">
+          <text x="120" y="312" fontSize="22" textAnchor="middle" style={{ letterSpacing: '0.2em' }}>
             {'LEGAL GROUP'.split('').map((c, i) => (
               <tspan key={i}>{c}</tspan>
             ))}
           </text>
-          <text
-            x="120"
-            y="376"
-            fontFamily="var(--font-display), 'Cormorant Garamond', Georgia, serif"
-            fontSize="30"
-            textAnchor="middle"
-            style={{ letterSpacing: '0.3em' }}
-          >
+          <text x="120" y="356" fontSize="12" textAnchor="middle" style={{ letterSpacing: '0.44em' }}>
             {'ABOGADOS'.split('').map((c, i) => (
               <tspan key={i}>{c}</tspan>
             ))}
@@ -224,8 +210,8 @@ export function Preloader() {
         </g>
 
         <g stroke={LGA_DORADO} strokeWidth="1.6">
-          <line data-regla-izq x1="22" y1="334" x2="106" y2="334" />
-          <line data-regla-der x1="134" y1="334" x2="218" y2="334" />
+          <line data-regla-izq x1="34" y1="332" x2="106" y2="332" />
+          <line data-regla-der x1="134" y1="332" x2="206" y2="332" />
         </g>
         <path data-rombo d={LGA_PATHS.rombo} fill={LGA_DORADO} />
       </svg>

@@ -10,7 +10,7 @@ import type { Faq as FaqItem } from '@/data/types';
 /* ------------------------------------------------------------------ */
 
 const BASE_BOTON =
-  'group relative inline-flex items-center gap-3 px-8 py-[1.1rem] font-sans text-[0.78rem] font-medium uppercase tracking-[0.16em] transition-colors duration-300 rounded-xs';
+  'group relative inline-flex items-center gap-3 px-8 py-[1.1rem] font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 rounded-xs';
 
 const VARIANTES = {
   /** CTA principal sobre fondo claro. */
@@ -176,7 +176,7 @@ export function MarqueeFueros() {
       {[0, 1, 2, 3].flatMap((rep) =>
         items.map((f) => (
           <span key={`${rep}-${f}`} className="flex items-center whitespace-nowrap">
-            <span className="px-8 font-display text-[clamp(1.5rem,3.2vw,2.75rem)] text-white">
+            <span className="px-8 lga-display text-[clamp(1.5rem,3.2vw,2.75rem)] text-white">
               {f}
             </span>
             <span
@@ -214,7 +214,7 @@ export function Pendiente({ children }: { children: string }) {
     return <span className="text-slate/60">—</span>;
   }
   return (
-    <mark className="bg-gold/25 px-1.5 py-0.5 font-sans text-[0.8em] text-gold-ink">
+    <mark className="bg-gold/25 px-1.5 py-0.5 font-display text-[0.8em] text-gold-ink">
       {children}
     </mark>
   );

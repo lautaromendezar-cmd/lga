@@ -83,7 +83,7 @@ export default function PaginaEstudio() {
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-3 border border-line">
-                      <span aria-hidden="true" className="font-display text-6xl text-gold-ink/35">
+                      <span aria-hidden="true" className="lga-display text-6xl text-gold-ink/35">
                         {p.nombre
                           .replace(/^Dra?\.\s*/, '')
                           .split(' ')

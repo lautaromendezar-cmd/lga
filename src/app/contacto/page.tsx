@@ -66,7 +66,7 @@ export default function PaginaContacto() {
                 mensaje={contacto.mensajeWhatsapp}
                 area="contacto"
                 ubicacion="bloque-datos"
-                className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-ink transition-colors hover:text-gold-ink"
+                className="lga-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-ink transition-colors hover:text-gold-ink"
               >
                 {estudio.contacto.whatsapp}
               </WhatsappLink>
@@ -115,7 +115,7 @@ export default function PaginaContacto() {
           <div data-anim="up" className="bg-white p-8 lg:p-11">
             <p className="lga-eyebrow">El estudio</p>
             <address className="mt-6 not-italic">
-              <span className="block font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">
+              <span className="block lga-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">
                 {estudio.direccion.calle}
               </span>
               <span className="mt-2 block text-slate">{estudio.direccion.localidad}</span>
@@ -140,7 +140,7 @@ export default function PaginaContacto() {
           {/* Horarios y cobertura */}
           <div data-anim="up" className="bg-white p-8 lg:p-11">
             <p className="lga-eyebrow">Horarios</p>
-            <p className="mt-6 font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">
+            <p className="mt-6 lga-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">
               {estudio.horario.texto}
             </p>
             <p className="mt-3 inline-block border-l-2 border-gold py-1 pl-4 text-slate">
@@ -184,7 +184,7 @@ export default function PaginaContacto() {
                   className="group flex h-full flex-col gap-3 p-8 transition-colors hover:bg-white lg:p-11"
                 >
                   <span className="lga-index">{a.indice}</span>
-                  <span className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-gold-ink">
+                  <span className="lga-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-gold-ink">
                     {a.nombre}
                   </span>
                   <span className="text-sm leading-relaxed text-slate">{a.resumen}</span>

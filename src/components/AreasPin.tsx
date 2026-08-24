@@ -157,7 +157,7 @@ export function AreasPin() {
 
               <Link
                 href={`/${area.slug}`}
-                className="group mt-2 inline-flex items-center gap-3 border-b border-gold/50 pb-2 font-sans text-[0.78rem] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-gold hover:text-gold"
+                className="group mt-2 inline-flex items-center gap-3 border-b border-gold/50 pb-2 font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-gold hover:text-gold"
               >
                 Ver {area.nombre.toLowerCase()}
                 <span

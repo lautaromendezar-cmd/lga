@@ -125,7 +125,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={activo ? 'page' : undefined}
-                  className={`relative py-1 font-sans text-[0.78rem] font-medium uppercase tracking-[0.15em] transition-colors ${
+                  className={`relative py-1 font-display text-[0.78rem] font-semibold uppercase tracking-[0.15em] transition-colors ${
                     claro ? 'text-ink hover:text-gold-ink' : 'text-white hover:text-gold'
                   }`}
                 >
@@ -146,7 +146,7 @@ export function Header() {
               mensaje={MENSAJE}
               area="header"
               ubicacion="header"
-              className={`hidden rounded-xs px-6 py-3 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
+              className={`hidden rounded-xs px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
                 claro
                   ? 'bg-ink text-white hover:bg-gold-ink'
                   : 'border border-gold/70 text-white hover:bg-gold hover:text-ink'
@@ -204,7 +204,7 @@ export function Header() {
                   href={item.href}
                   data-menu-item
                   tabIndex={abierto ? 0 : -1}
-                  className="flex items-baseline gap-5 py-2 font-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
+                  className="flex items-baseline gap-5 py-2 lga-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
                 >
                   <span className="lga-index shrink-0">{String(i + 1).padStart(2, '0')}</span>
                   {item.label}
@@ -219,7 +219,7 @@ export function Header() {
               mensaje={MENSAJE}
               area="menu-mobile"
               ubicacion="menu-mobile"
-              className="mt-3 inline-block font-display text-3xl text-gold"
+              className="mt-3 inline-block lga-display text-3xl text-gold"
             >
               {estudio.contacto.whatsapp}
             </WhatsappLink>

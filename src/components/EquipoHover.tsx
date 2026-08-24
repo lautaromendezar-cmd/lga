@@ -8,7 +8,7 @@ import { equipo } from '@/data/equipo';
 /**
  * Equipo con revelado por hover.
  *
- * En desktop es una lista de nombres en serif grande; al pasar el mouse por uno,
+ * En desktop es una lista de nombres en cuerpo grande; al pasar el mouse por uno,
  * su foto se descubre con una máscara de clip-path en el panel de la derecha.
  * En mobile no hay hover, así que la misma lista se convierte en una grilla de
  * fotos con reveal por scroll: el markup es el mismo, cambia el layout.
@@ -79,7 +79,7 @@ export function EquipoHover() {
               <span className="lga-index w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
               <span className="flex-1">
                 <span
-                  className={`block font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight transition-colors ${
+                  className={`block lga-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight transition-colors ${
                     i === activo ? 'text-gold-ink' : 'text-ink'
                   } group-hover:text-gold-ink`}
                 >
@@ -123,7 +123,7 @@ export function EquipoHover() {
                 <div className="flex h-full w-full items-center justify-center border border-line bg-bone">
                   <span
                     aria-hidden="true"
-                    className="font-display text-[clamp(2.5rem,7vw,5rem)] text-gold-ink/40"
+                    className="lga-display text-[clamp(2.5rem,7vw,5rem)] text-gold-ink/40"
                   >
                     {p.nombre
                       .replace(/^Dra?\.\s*/, '')
@@ -140,7 +140,7 @@ export function EquipoHover() {
             {/* El degradado tiene que ser opaco abajo: el epígrafe va en dorado
                 sobre una foto, y sobre una zona clara no llegaría a AA. */}
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent p-4 pt-14 lg:p-6 lg:pt-20">
-              <span className="block font-display text-lg text-white lg:text-2xl">{p.nombre}</span>
+              <span className="block lga-display text-lg text-white lg:text-2xl">{p.nombre}</span>
               <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.16em] text-gold">
                 {p.rol}
               </span>

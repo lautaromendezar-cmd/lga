@@ -10,7 +10,7 @@ import type { CasoReal } from '@/data/types';
 /* ------------------------------------------------------------------ */
 
 /**
- * Hero común a todas las páginas: bloque negro con textura, H1 en serif grande
+ * Hero común a todas las páginas: bloque negro con textura, H1 grande
  * y CTA sobre el pliegue.
  *
  * Es Server Component. `HeroReveal` es el único cliente y sólo anima lo que
@@ -93,7 +93,7 @@ export function Hero({
               data-hero-dato
               className="mt-10 inline-flex max-w-xl flex-col gap-1 border-l-2 border-gold py-2 pl-5"
             >
-              <span className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold">
+              <span className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold">
                 {urgencia.titulo}
               </span>
               <span className="text-[0.95rem] leading-relaxed text-[#c4c4c9]">
@@ -135,7 +135,7 @@ export function BarraCredibilidad({
               } ${i === 2 ? 'lg:border-l lg:border-[--color-line] lg:pl-8' : ''}`}
             >
               <dt className="lga-eyebrow">{item.etiqueta}</dt>
-              <dd className="mt-3 font-display text-[1.5rem] leading-tight text-ink">
+              <dd className="mt-3 lga-display text-[1.5rem] leading-tight text-ink">
                 {item.valor}
               </dd>
             </div>

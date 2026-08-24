@@ -204,6 +204,47 @@ un respaldo dentro del JS que puede no correr no es un respaldo.
 Misma lógica para el preloader: el overlay arranca en `display: none` y sólo lo
 enciende ese script. Si no corre, no hay overlay. Nunca al revés.
 
+### Tipografía: Inter para la interfaz, Krub para leer
+
+**Inter** en los títulos, la navegación, los botones y las etiquetas.
+**Krub** en el cuerpo de texto: párrafos, respuestas de la FAQ, bajadas.
+
+La regla para elegir entre las dos es esa: si es algo que se *lee* de corrido,
+va en Krub; si es algo que se *usa* (un botón, un rótulo, un número de sección),
+va en Inter.
+
+Como no hay serif que haga el contraste, el contraste lo dan **el peso, la
+escala y el tracking**. Por eso los títulos van en 700 con `letter-spacing`
+negativo (`-0.035em`): una grotesca a cuerpo grande con el tracking por defecto
+queda suelta y se desarma. Y por eso la escala tipográfica es más chica que la
+de una serif — Inter en bold ocupa mucho más peso visual al mismo tamaño.
+
+Para texto de display que no es un encabezado (nombres del equipo, cifras,
+listados grandes) está la clase `.lga-display`, que aplica el mismo peso y
+tracking que `h1-h4` sin tener que repetirlo en quince lugares.
+
+### El logo no depende de la tipografía del sitio
+
+Las tres letras del isologo son **paths SVG**, no texto. Antes eran `<text>` con
+la fuente de display, lo que significaba que cambiar la tipografía del sitio
+cambiaba el logo del cliente — que es justo lo que no puede pasar.
+
+Los paths salen de Cormorant Garamond SemiBold vectorizada con `fontkit`, que es
+la serif de alto contraste más parecida a las letras del archivo original. Están
+en `LGA_LETRAS`, dentro de [`src/components/Logo.tsx`](./src/components/Logo.tsx),
+que es la única fuente de verdad de la geometría: el generador de OG la lee de
+ahí en lugar de tener su propia copia.
+
+De paso: no hay que cargar ninguna serif, el trazo es idéntico en cualquier
+sistema operativo, y el preloader puede animar las letras sin esperar a que
+cargue una fuente.
+
+> Si alguna vez hay que animar un recorte sobre esas letras, el `clip-path` va
+> en un `<g>` que las envuelva, **nunca en el `<path>`**. Puesto sobre el path,
+> el rectángulo de recorte se interpreta en las coordenadas ya transformadas de
+> la letra (unidades de la fuente, escaladas y con la Y invertida) y recorta
+> cualquier cosa menos lo que uno quiere.
+
 ### El dorado no es un color de texto sobre blanco
 
 Hay tres dorados y no uno, con el contraste calculado (está en el comentario de

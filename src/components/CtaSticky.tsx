@@ -48,14 +48,14 @@ export function CtaSticky({ mensaje, area }: { mensaje: string; area: string }) 
           mensaje={mensaje}
           area={area}
           ubicacion="sticky-mobile"
-          className="flex items-center justify-center gap-2 bg-gold px-4 py-4 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink"
+          className="flex items-center justify-center gap-2 bg-gold px-4 py-4 font-display text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink"
         >
           Consultar por WhatsApp
         </WhatsappLink>
         <TelLink
           area={area}
           ubicacion="sticky-mobile"
-          className="flex items-center justify-center gap-2 px-4 py-4 font-sans text-[0.78rem] font-medium uppercase tracking-[0.14em] text-white"
+          className="flex items-center justify-center gap-2 px-4 py-4 font-display text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white"
         >
           Llamar
         </TelLink>

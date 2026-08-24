@@ -16,8 +16,8 @@ export function Footer({ area = 'general' }: { area?: string }) {
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr_0.85fr]">
           {/* Marca y dirección */}
           <div>
-            <MarcaLGA className="h-16 w-auto" idPrefix="lga-footer" />
-            <p className="mt-8 font-display text-[length:var(--text-h3)] leading-tight text-white">
+            <MarcaLGA className="h-16 w-auto" />
+            <p className="mt-8 lga-display text-[length:var(--text-h3)] leading-tight text-white">
               {estudio.direccion.calle}
               <br />
               <span className="text-[#b6b6bb]">{estudio.direccion.localidad}</span>
@@ -38,7 +38,7 @@ export function Footer({ area = 'general' }: { area?: string }) {
                 <li key={a.slug}>
                   <Link
                     href={`/${a.slug}`}
-                    className="font-display text-2xl text-white transition-colors hover:text-gold"
+                    className="lga-display text-2xl text-white transition-colors hover:text-gold"
                   >
                     {a.nombre}
                   </Link>
@@ -75,7 +75,7 @@ export function Footer({ area = 'general' }: { area?: string }) {
                 mensaje="Hola, quería hacer una consulta con el estudio."
                 area={area}
                 ubicacion="footer"
-                className="font-display text-[length:var(--text-h3)] text-gold transition-colors hover:text-white"
+                className="lga-display text-[length:var(--text-h3)] text-gold transition-colors hover:text-white"
               >
                 {estudio.contacto.whatsapp}
               </WhatsappLink>
