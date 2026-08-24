@@ -34,11 +34,15 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* La imagen del hero es el primer cuadro del video: si el video no llega
+          a cargar (conexión lenta, ahorro de datos, reduced-motion) se ve la
+          misma escena quieta, sin salto de una cosa a otra. */}
       <Hero
         eyebrow={estudio.claim}
         h1={home.hero.titulo}
         entrada={home.hero.entrada}
-        imagen="/images/generated/hero-textura-hormigon.webp"
+        imagen="/images/generated/hero-puerto-madero.webp"
+        video="/video/puerto-madero.mp4"
         prioridad
         acciones={
           <>

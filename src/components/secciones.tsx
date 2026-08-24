@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { HeroReveal } from './HeroReveal';
+import { HeroVideo } from './HeroVideo';
 import { BotonWhatsapp } from './ui';
 import { estudio } from '@/data/estudio';
 import type { CasoReal } from '@/data/types';
@@ -22,6 +23,7 @@ export function Hero({
   h1,
   entrada,
   imagen,
+  video,
   prioridad = false,
   urgencia,
   acciones,
@@ -32,6 +34,8 @@ export function Hero({
   h1: string;
   entrada: string;
   imagen: string | null;
+  /** Video de fondo opcional. Se monta después del load y nunca es el LCP. */
+  video?: string | null;
   /** `true` sólo en el hero: es el LCP y necesita cargar primero. */
   prioridad?: boolean;
   urgencia?: { titulo: string; detalle: string } | null;
@@ -42,9 +46,13 @@ export function Hero({
 }) {
   return (
     <HeroReveal>
+      {/* `svh` y no `vh`: en mobile, `100vh` cuenta la altura SIN las barras del
+          navegador, así que el hero queda más alto que la pantalla y empuja el
+          contenido de abajo fuera de vista. `100svh` es la altura chica, la que
+          siempre se ve. */}
       <section
         className={`on-ink relative flex flex-col justify-end overflow-hidden bg-ink ${
-          compacto ? 'min-h-[74svh] pt-32' : 'min-h-[92svh] pt-32'
+          compacto ? 'min-h-[74svh] pt-32' : 'min-h-svh pt-32'
         }`}
       >
         {imagen && (
@@ -58,11 +66,28 @@ export function Hero({
               className="object-cover opacity-70"
               aria-hidden="true"
             />
+            {/* El video va encima de la textura y usa esa misma imagen de
+                póster: si no llega a cargar, o si el visitante pidió menos
+                movimiento, queda exactamente lo que había antes. */}
+            {video && (
+              <div className="absolute inset-0 opacity-70">
+                <HeroVideo src={video} poster={imagen} />
+              </div>
+            )}
           </div>
         )}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/85 to-ink/35"
+        />
+        {/* Velo inferior. Con una textura fija alcanzaba el degradado diagonal,
+            pero un video cambia de luz solo: medido sobre el cuadro más claro
+            del loop, el eyebrow dorado caía a 2,90:1 (necesita 4,5). Este velo
+            fija un piso oscuro debajo de todo el bloque de texto, sin importar
+            qué esté pasando en la imagen. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[84%] bg-gradient-to-t from-ink via-ink/95 to-transparent"
         />
         <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
@@ -135,7 +160,11 @@ export function BarraCredibilidad({
               } ${i === 2 ? 'lg:border-l lg:border-[--color-line] lg:pl-8' : ''}`}
             >
               <dt className="lga-eyebrow">{item.etiqueta}</dt>
-              <dd className="mt-3 lga-display text-[1.5rem] leading-tight text-ink">
+              {/* Cuerpo fluido y `text-balance`: los cuatro valores tienen largos
+                  muy distintos y a 1.5rem fijos uno entraba en una línea, otro en
+                  dos y a "10 a 18 h" le quedaba la "h" sola abajo. Balanceado,
+                  los cuatro bloques quedan parejos. */}
+              <dd className="mt-3 lga-display text-[clamp(1rem,0.86rem+0.48vw,1.3rem)] leading-snug text-balance text-ink">
                 {item.valor}
               </dd>
             </div>
