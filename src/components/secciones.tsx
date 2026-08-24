@@ -246,7 +246,9 @@ export function BloqueCta({
 
       <div className="lga-container relative py-24 lg:py-32">
         <div className="max-w-3xl">
-          <h2 data-anim="up" className="text-[length:var(--text-h2)] text-white">
+          {/* Escala h1: es el último momento de conversión de la página y tiene
+              que pesar más que cualquier encabezado intermedio. */}
+          <h2 data-anim="up" className="text-[length:var(--text-h1)] text-white">
             {titulo}
           </h2>
           <p

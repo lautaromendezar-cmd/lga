@@ -152,7 +152,11 @@ export default function Home() {
             entrada={home.faqSeccion.entrada}
             className="mb-14"
           />
-          <ListaFaq items={faqGeneral} />
+          {/* La lista corre desplazada a la derecha: el hueco a la izquierda es
+              a propósito, rompe la columna única que venía repitiéndose. */}
+          <div className="lg:ml-[38%]">
+            <ListaFaq items={faqGeneral} />
+          </div>
         </div>
       </section>
 

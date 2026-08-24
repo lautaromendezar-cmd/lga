@@ -116,8 +116,14 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   en una vista, penal como panel grande (guardia + caso publicado), Server
   Component sin GSAP. "Cómo trabajamos" en el home pasó a split con encabezado
   sticky y honorarios como panel bone. La barra de credibilidad destaca la
-  guardia (flag `destacada` en los datos). Tanda 2 pendiente: equipo y ritmo
-  fino de secciones.
+  guardia (flag `destacada` en los datos).
+- **Overhaul visual, tanda 2 (mismo día):** el panel de fotos del equipo lleva
+  un marco dorado desfasado detrás (sólo desktop) y la lista de nombres cambió
+  el numeral por el rombo (dorado en el activo); la FAQ del home corre
+  desplazada a la derecha (`lg:ml-[38%]`, el hueco es a propósito); el título
+  del CTA final subió a escala h1. Pendiente si se quiere seguir: BloqueCaso y
+  el footer quedaron sin tocar a propósito (están bien), y falta mirar las
+  páginas internas con los mismos criterios.
 - **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
 - Seis texturas de fondo generadas con IA, con sus prompts en
   `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el

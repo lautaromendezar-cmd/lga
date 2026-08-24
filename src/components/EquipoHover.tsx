@@ -76,7 +76,12 @@ export function EquipoHover() {
               onFocus={() => setActivo(i)}
               className="group flex items-baseline gap-5 py-6 transition-colors lg:py-7"
             >
-              <span className="lga-index w-8 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+              <span
+                aria-hidden="true"
+                className={`h-[6px] w-[6px] shrink-0 rotate-45 self-center transition-colors ${
+                  i === activo ? 'bg-gold' : 'bg-line'
+                }`}
+              />
               <span className="flex-1">
                 <span
                   className={`block lga-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight transition-colors ${
@@ -100,8 +105,14 @@ export function EquipoHover() {
 
       {/* Panel de fotos — apiladas en desktop, grilla en mobile.
           `relative` es obligatorio: las fotos son `absolute inset-0` en lg y sin
-          un ancestro posicionado se anclan al viewport y tapan la página entera. */}
+          un ancestro posicionado se anclan al viewport y tapan la página entera.
+          El marco dorado desfasado va detrás y sólo en desktop: es lo que hace
+          que el panel se lea como pieza compuesta y no como imagen apoyada. */}
       <div className="relative order-1 grid grid-cols-2 gap-3 sm:gap-4 lg:order-2 lg:block lg:aspect-[4/5] lg:gap-0">
+        <div
+          aria-hidden="true"
+          className="absolute -right-3.5 -top-3.5 hidden h-full w-full border border-gold/40 lg:block"
+        />
         {equipo.map((p, i) => (
           <figure
             key={p.slug}
