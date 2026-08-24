@@ -12,7 +12,7 @@ import {
   BloqueCaso,
   ComoTrabajamos,
 } from '@/components/secciones';
-import { AreasPin } from '@/components/AreasPin';
+import { AreasDestacadas } from '@/components/AreasDestacadas';
 import { EquipoHover } from '@/components/EquipoHover';
 import { BotonWhatsapp, BotonLink, EncabezadoSeccion, ListaFaq, MarqueeFueros } from '@/components/ui';
 import { CtaSticky } from '@/components/CtaSticky';
@@ -68,38 +68,47 @@ export default function Home() {
 
       <BarraCredibilidad items={home.credibilidad} />
 
-      {/* Áreas, con pin y scroll horizontal en desktop */}
+      {/* Áreas: grilla asimétrica con penal como panel principal */}
       <section id="areas" aria-labelledby="areas-titulo">
-        <div className="lga-container pb-14 pt-24 lg:pb-20 lg:pt-32">
+        <div className="lga-container pb-24 pt-24 lg:pb-32 lg:pt-32">
           <EncabezadoSeccion
             id="areas-titulo"
             titulo={home.areasSeccion.titulo}
             entrada={home.areasSeccion.entrada}
+            className="mb-12 lg:mb-14"
           />
+          <AreasDestacadas />
         </div>
-        <AreasPin />
       </section>
 
       <MarqueeFueros />
 
-      {/* Cómo trabajamos */}
+      {/* Cómo trabajamos: encabezado sticky a la izquierda, pasos a la derecha */}
       <section aria-labelledby="trabajo-titulo" className="lga-container py-24 lg:py-32">
-        <EncabezadoSeccion
-          id="trabajo-titulo"
-          titulo={home.trabajoSeccion.titulo}
-          entrada={home.trabajoSeccion.entrada}
-          className="mb-14"
-        />
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <EncabezadoSeccion
+              id="trabajo-titulo"
+              titulo={home.trabajoSeccion.titulo}
+              entrada={home.trabajoSeccion.entrada}
+            />
+          </div>
 
-        <ComoTrabajamos />
+          <div>
+            <ComoTrabajamos />
 
-        <div data-anim="up" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-3">
-          {estudio.honorarios.map((linea) => (
-            <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-              <span aria-hidden="true" className="mr-3 inline-block h-[6px] w-[6px] rotate-45 bg-gold align-middle" />
-              {linea}
-            </p>
-          ))}
+            <div data-anim="up" className="lga-trama-clara mt-10 border border-line bg-bone p-7 lg:p-9">
+              <p className="lga-eyebrow">Honorarios</p>
+              <div className="mt-5 grid gap-4">
+                {estudio.honorarios.map((linea) => (
+                  <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
+                    <span aria-hidden="true" className="mr-3 inline-block h-[6px] w-[6px] rotate-45 bg-gold align-middle" />
+                    {linea}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -40,7 +40,7 @@ export const home = {
     { valor: 'CABA · Provincia · Federal', etiqueta: 'Fueros en los que litigamos' },
     { valor: 'Presencial y videollamada', etiqueta: 'Modalidad de atención' },
     { valor: 'Lunes a viernes, 10 a 18 h', etiqueta: 'Horario de atención' },
-    { valor: 'Guardia en penal', etiqueta: 'Fuera de horario' },
+    { valor: 'Guardia en penal', etiqueta: 'Fuera de horario', destacada: true },
   ],
 
   areasSeccion: {

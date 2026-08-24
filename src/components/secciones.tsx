@@ -172,7 +172,7 @@ export function Hero({
 export function BarraCredibilidad({
   items,
 }: {
-  items: readonly { valor: string; etiqueta: string }[];
+  items: readonly { valor: string; etiqueta: string; destacada?: boolean }[];
 }) {
   return (
     <section aria-label="Datos del estudio" className="lga-trama-clara border-b border-line bg-bone">
@@ -186,12 +186,23 @@ export function BarraCredibilidad({
                 i > 0 ? 'sm:border-l sm:border-[--color-line] sm:pl-8' : ''
               } ${i === 2 ? 'lg:border-l lg:border-[--color-line] lg:pl-8' : ''}`}
             >
-              <dt className="lga-eyebrow">{item.etiqueta}</dt>
+              <dt className="lga-eyebrow flex items-center gap-2.5">
+                {/* El rombo marca el diferencial (la guardia): cuatro columnas
+                    idénticas dicen "todo pesa igual", y no es cierto. */}
+                {item.destacada && (
+                  <span aria-hidden="true" className="h-[5px] w-[5px] rotate-45 bg-gold" />
+                )}
+                {item.etiqueta}
+              </dt>
               {/* Cuerpo fluido y `text-balance`: los cuatro valores tienen largos
                   muy distintos y a 1.5rem fijos uno entraba en una línea, otro en
                   dos y a "10 a 18 h" le quedaba la "h" sola abajo. Balanceado,
                   los cuatro bloques quedan parejos. */}
-              <dd className="mt-3 lga-display text-[clamp(1rem,0.86rem+0.48vw,1.3rem)] leading-snug text-balance text-ink">
+              <dd
+                className={`mt-3 lga-display text-[clamp(1rem,0.86rem+0.48vw,1.3rem)] leading-snug text-balance ${
+                  item.destacada ? 'text-gold-ink' : 'text-ink'
+                }`}
+              >
                 {item.valor}
               </dd>
             </div>
@@ -298,22 +309,19 @@ export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
  * Lista vertical, no tres tarjetas en fila: los pasos son una secuencia y se
  * leen de arriba abajo. El orden lo da el propio <ol>; los títulos ya son
  * temporales ("La primera consulta", "Las primeras 48 horas"...) y no
- * necesitan numeral encima.
+ * necesitan numeral encima. En el home vive en la columna derecha de un
+ * split con encabezado sticky; en /estudio ocupa el ancho completo.
  */
 export function ComoTrabajamos() {
   return (
     <ol className="border-t border-line">
       {estudio.comoTrabajamos.map((paso) => (
-        <li
-          key={paso.titulo}
-          data-anim="up"
-          className="grid gap-3 border-b border-line py-9 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-16 lg:py-11"
-        >
-          <h3 className="flex items-baseline gap-4 text-[length:var(--text-h3)]">
-            <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rotate-45 self-center bg-gold" />
+        <li key={paso.titulo} data-anim="up" className="border-b border-line py-8 lg:py-9">
+          <h3 className="flex items-center gap-4 text-[length:var(--text-h3)]">
+            <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rotate-45 bg-gold" />
             {paso.titulo}
           </h3>
-          <p className="max-w-2xl leading-relaxed text-slate">{paso.detalle}</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate lg:pl-[26px]">{paso.detalle}</p>
         </li>
       ))}
     </ol>

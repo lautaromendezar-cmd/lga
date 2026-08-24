@@ -110,6 +110,14 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   (credibilidad, equipo, caso), feedback táctil `active:translate-y-[1px]` en
   los botones, y el menú mobile perdió su numeración 01/02 (rombo dorado en su
   lugar).
+- **Overhaul visual, tanda 1 (mismo día):** el pin horizontal de áreas
+  (AreasPin, GSAP) se eliminó por pedido de Lautaro ("horrible, enorme, mucho
+  negro y pocas palabras") y lo reemplaza `AreasDestacadas`: grilla asimétrica
+  en una vista, penal como panel grande (guardia + caso publicado), Server
+  Component sin GSAP. "Cómo trabajamos" en el home pasó a split con encabezado
+  sticky y honorarios como panel bone. La barra de credibilidad destaca la
+  guardia (flag `destacada` en los datos). Tanda 2 pendiente: equipo y ritmo
+  fino de secciones.
 - **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
 - Seis texturas de fondo generadas con IA, con sus prompts en
   `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el
