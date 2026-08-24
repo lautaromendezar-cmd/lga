@@ -11,7 +11,6 @@ import type { Area } from '../types';
 export const previsional: Area = {
   slug: 'previsional',
   nombre: 'Previsional',
-  indice: '04',
   publicada: false,
 
   title: 'Derecho previsional | Legal Group Abogados',

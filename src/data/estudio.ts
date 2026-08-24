@@ -53,19 +53,16 @@ export const estudio = {
   /** Los tres pasos verificables del "cómo trabajamos". Se referencian desde cada área. */
   comoTrabajamos: [
     {
-      indice: '01',
       titulo: 'La primera consulta',
       detalle:
         'Es paga en todos los casos, salvo en alimentos. Ahí te decimos qué se puede hacer, en qué fuero, y cómo sería el esquema de honorarios. Sin vueltas.',
     },
     {
-      indice: '02',
       titulo: 'Las primeras 48 horas',
       detalle:
         'No esperamos. Según el área, pedimos vista de causa, juntamos la documentación o solicitamos fecha de mediación. El expediente se empieza a mover el mismo día.',
     },
     {
-      indice: '03',
       titulo: 'Seguimiento semanal',
       detalle:
         'Todas las semanas recibís una actualización del estado de tu causa. No tenés que llamar para preguntar cómo va: te lo contamos nosotros.',

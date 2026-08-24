@@ -110,7 +110,7 @@ export function Header() {
         <div className="lga-container flex h-[72px] items-center justify-between gap-6">
           <Link
             href="/"
-            aria-label={`${estudio.nombre} — inicio`}
+            aria-label={`${estudio.nombre}, inicio`}
             className="shrink-0"
             onClick={() => setAbierto(false)}
           >

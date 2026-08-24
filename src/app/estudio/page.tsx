@@ -39,7 +39,7 @@ export default function PaginaEstudio() {
       {/* Origen */}
       <section aria-labelledby="origen-titulo" className="lga-container py-24 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
-          <EncabezadoSeccion id="origen-titulo" indice="01" titulo={estudio.origen.titulo} />
+          <EncabezadoSeccion id="origen-titulo" titulo={estudio.origen.titulo} />
           <div data-anim="up" className="lga-prose">
             {estudio.origen.parrafos.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
@@ -58,7 +58,6 @@ export default function PaginaEstudio() {
         <div className="lga-container py-24 lg:py-32">
           <EncabezadoSeccion
             id="equipo-titulo"
-            indice="02"
             titulo="Los cuatro"
             entrada="Los cuatro intervenimos en cada causa. No es una frase de folleto: es la forma en la que se arma la teoría del caso."
             className="mb-16"
@@ -148,7 +147,6 @@ export default function PaginaEstudio() {
       <section aria-labelledby="trabajo-titulo" className="lga-container py-24 lg:py-32">
         <EncabezadoSeccion
           id="trabajo-titulo"
-          indice="03"
           titulo="Cómo trabajamos"
           entrada="Lo que pasa desde que escribís hasta que la causa está en marcha."
           className="mb-14"

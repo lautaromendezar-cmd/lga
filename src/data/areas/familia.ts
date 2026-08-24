@@ -8,7 +8,6 @@ import type { Area } from '../types';
 export const familia: Area = {
   slug: 'familia',
   nombre: 'Familia',
-  indice: '02',
   publicada: true,
 
   title: 'Abogados de familia en CABA y Provincia | Alimentos, régimen de comunicación y divorcio',

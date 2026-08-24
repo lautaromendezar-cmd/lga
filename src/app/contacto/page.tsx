@@ -51,7 +51,6 @@ export default function PaginaContacto() {
       <section aria-labelledby="datos-titulo" className="lga-container py-24 lg:py-32">
         <EncabezadoSeccion
           id="datos-titulo"
-          indice="01"
           titulo="Dónde estamos y cuándo atendemos"
           className="mb-16"
         />
@@ -71,7 +70,7 @@ export default function PaginaContacto() {
                 {estudio.contacto.whatsapp}
               </WhatsappLink>
             </p>
-            <p className="mt-1 text-sm text-slate">WhatsApp — el que preferimos</p>
+            <p className="mt-1 text-sm text-slate">WhatsApp, el que preferimos</p>
 
             <p className="mt-6">
               <TelLink
@@ -168,7 +167,6 @@ export default function PaginaContacto() {
         <div className="lga-container py-20 lg:py-24">
           <EncabezadoSeccion
             id="areas-titulo"
-            indice="02"
             titulo="Escribinos por tu tema"
             entrada="Si ya sabés de qué se trata, elegí el área: el mensaje va prellenado y nos ahorramos una vuelta."
             className="mb-12"
@@ -183,7 +181,7 @@ export default function PaginaContacto() {
                   ubicacion="contacto-por-area"
                   className="group flex h-full flex-col gap-3 p-8 transition-colors hover:bg-white lg:p-11"
                 >
-                  <span className="lga-index">{a.indice}</span>
+                  <span aria-hidden="true" className="h-[6px] w-[6px] rotate-45 bg-gold" />
                   <span className="lga-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-gold-ink">
                     {a.nombre}
                   </span>

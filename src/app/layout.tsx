@@ -10,7 +10,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { Preloader } from '@/components/Preloader';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { ScrollReveals } from '@/components/ScrollReveals';
-import { Cursor } from '@/components/Cursor';
 import { Header } from '@/components/Header';
 import './globals.css';
 
@@ -105,7 +104,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <SmoothScroll />
         <ScrollReveals />
-        <Cursor />
         <Header />
 
         <main id="contenido">{children}</main>

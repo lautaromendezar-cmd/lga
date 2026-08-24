@@ -53,8 +53,6 @@ export interface Area {
   slug: string;
   /** Nombre corto, para el menú y los listados */
   nombre: string;
-  /** Numeración editorial de la sección (01, 02, ...) */
-  indice: string;
   /** Si es `false`, no aparece en el menú, ni en el sitemap, y va noindex. */
   publicada: boolean;
 

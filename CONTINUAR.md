@@ -89,7 +89,15 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   porque `#C8973F` da 2,5:1 sobre blanco y no sirve como color de texto.
 - **El isologo son paths SVG**, no texto. Antes dependía de la fuente del sitio,
   o sea que cambiar la tipografía cambiaba el logo del cliente.
-- **Preloader** con el isologo, 2,15 s, una vez por sesión.
+- **Preloader** con el isologo, ~1,4 s (era 2,15 s; se acortó porque era el
+  techo del Speed Index mobile), una vez por sesión.
+- **Pase de diseño con la skill `design-taste-frontend` (24/8/2026):** se sacó
+  el cursor custom (hostil a a11y/perf y fuera de tono para el rubro), se
+  eliminó la numeración editorial de secciones (01/02/03, los `01 / 03` de las
+  tarjetas y el `— Área` de los paneles: el rombo dorado quedó como único
+  marcador), "Cómo trabajamos" pasó de tres tarjetas iguales a lista vertical,
+  y la entrada del hero bajó de ~30 a ~23 palabras. Cero em-dashes en texto
+  visible (salvo el guion de dato pendiente, que es deliberado).
 - **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
 - Seis texturas de fondo generadas con IA, con sus prompts en
   `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el
@@ -130,7 +138,6 @@ El detalle completo, con los quince pendientes ordenados por prioridad, está en
 | --- | --- | --- |
 | **Video en mobile** | Quedó panorámico (2,15:1): en vertical se ve el **21% central** y no se reconoce nada | No cargarlo en mobile y usar un recorte vertical propio (lo recomendado), o una segunda versión 9:16 |
 | **Eyebrow del hero** | Pasó de dorado a **blanco**: con capa pareja el dorado daba 2,80:1 | Volver al dorado subiendo la capa al 84% — pero eso es casi el negro que pediste sacar |
-| **Preloader** | Es el **techo del puntaje mobile**: el Speed Index castiga que ~2 s se vea el logo y no el contenido | Bajarlo de 2,15 s a ~1,4 s |
 | **Accesibilidad del logo** | El link del header falla `label-content-name-mismatch` (auditoría **sin peso**, el 100 de Lighthouse está intacto). Molesta a quien navega por voz | Dos líneas |
 
 ### Infraestructura

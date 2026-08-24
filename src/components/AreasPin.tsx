@@ -125,10 +125,7 @@ export function AreasPin() {
               data-panel-texto
               className="relative flex max-w-2xl flex-col items-start gap-6 lg:gap-8"
             >
-              <p className="lga-index flex items-center gap-4">
-                <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
-                {area.indice} — Área
-              </p>
+              <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
 
               <h3 className="text-[clamp(3rem,9vw,7rem)] leading-[0.92] text-white">
                 {area.nombre}

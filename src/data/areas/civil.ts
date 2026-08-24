@@ -8,7 +8,6 @@ import type { Area } from '../types';
 export const civil: Area = {
   slug: 'civil',
   nombre: 'Civil',
-  indice: '03',
   publicada: true,
 
   title: 'Abogados en derecho civil | Sucesiones, daños y perjuicios y accidentes de tránsito',

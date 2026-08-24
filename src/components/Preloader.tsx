@@ -17,7 +17,9 @@ import { LGA_PATHS, LGA_LETRAS, LGA_NEGRO, LGA_DORADO } from './Logo';
  *   el render: leerlo en el render rompería la hidratación.
  * - El contenido de la página ya está en el DOM debajo. El overlay es fixed y no
  *   bloquea el LCP ni esconde nada del crawler.
- * - Duración total 2.15 s, con el handoff al hero disparado antes del final.
+ * - Duración total ~1.4 s, con el handoff al hero disparado antes del final.
+ *   Era 2.15 s: el Speed Index mobile pagaba cada décima en la que se veía el
+ *   logo y no el contenido, y en una landing de Ads el click ya está pagado.
  */
 export function Preloader() {
   const raiz = useRef<HTMLDivElement>(null);
@@ -70,28 +72,28 @@ export function Preloader() {
       tl.fromTo(
         q('[data-clip-letra]'),
         { attr: { y: 182, height: 0 } },
-        { attr: { y: 56, height: 126 }, duration: 0.62, stagger: 0.085 }
+        { attr: { y: 56, height: 126 }, duration: 0.4, stagger: 0.055 }
       );
 
       // 2 · Los hexágonos se cierran desde los costados.
       tl.fromTo(
         q('[data-hex-izq]'),
         { xPercent: -70, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.62 },
-        0.34
+        { xPercent: 0, opacity: 1, duration: 0.4 },
+        0.2
       ).fromTo(
         q('[data-hex-der]'),
         { xPercent: 70, opacity: 0 },
-        { xPercent: 0, opacity: 1, duration: 0.62 },
-        0.34
+        { xPercent: 0, opacity: 1, duration: 0.4 },
+        0.2
       );
 
       // 3 · Wipe vertical del panel dorado.
       tl.fromTo(
         q('[data-clip-oro]'),
         { attr: { y: -14, height: 0 } },
-        { attr: { y: -14, height: 292 }, duration: 0.58 },
-        0.46
+        { attr: { y: -14, height: 292 }, duration: 0.38 },
+        0.28
       );
 
       // 4 · Regla, rombo y firma, con stagger de letras.
@@ -99,39 +101,39 @@ export function Preloader() {
       tl.fromTo(
         q('[data-regla-izq]'),
         { scaleX: 0, transformOrigin: '106px 332px' },
-        { scaleX: 1, duration: 0.55 },
-        0.86
+        { scaleX: 1, duration: 0.4 },
+        0.52
       )
         .fromTo(
           q('[data-regla-der]'),
           { scaleX: 0, transformOrigin: '134px 332px' },
-          { scaleX: 1, duration: 0.55 },
-          0.86
+          { scaleX: 1, duration: 0.4 },
+          0.52
         )
         .fromTo(
           q('[data-rombo]'),
           { scale: 0, transformOrigin: '120px 332px' },
-          { scale: 1, duration: 0.45 },
-          0.92
+          { scale: 1, duration: 0.32 },
+          0.56
         )
         // Sólo opacidad en los tspan: transform sobre <tspan> no es confiable
         // fuera de Chrome, y un stagger de letras se lee igual de bien así.
         .fromTo(
           q('[data-firma] tspan'),
           { opacity: 0 },
-          { opacity: 1, duration: 0.45, ease: 'power2.out', stagger: 0.026 },
-          0.9
+          { opacity: 1, duration: 0.32, ease: 'power2.out', stagger: 0.016 },
+          0.54
         );
 
       // 5 · Salida: el conjunto escala apenas y el overlay se parte al medio.
-      tl.to(q('[data-lockup]'), { scale: 1.06, opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.5)
+      tl.to(q('[data-lockup]'), { scale: 1.06, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.92)
         .to(
           q('[data-cortina]'),
-          { scaleY: 0, duration: 0.62, ease: 'expo.inOut', stagger: 0.05, transformOrigin: 'center top' },
-          1.62
+          { scaleY: 0, duration: 0.5, ease: 'expo.inOut', stagger: 0.04, transformOrigin: 'center top' },
+          1.0
         )
         // El hero arranca ANTES de que la cortina termine de irse: eso es el handoff.
-        .add(avisar, 1.78)
+        .add(avisar, 1.12)
         .add(cerrar);
 
       return () => window.clearTimeout(rescate);

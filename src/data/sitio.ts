@@ -29,7 +29,7 @@ export const home = {
     /** El H1 dice algo verificable: cuatro abogados por causa. */
     titulo: 'Cuatro abogados trabajan tu causa. No uno.',
     entrada:
-      'Estudio jurídico en CABA y Provincia de Buenos Aires. Penal, familia y civil, con una actualización del expediente todas las semanas y guardia fuera de horario cuando hay una detención.',
+      'Penal, familia y civil en CABA, Provincia de Buenos Aires y fuero federal, con actualización semanal del expediente y guardia ante una detención.',
     ctaPrimario: 'Consultar por WhatsApp',
     ctaSecundario: 'Ver las áreas',
     mensajeWhatsapp: 'Hola, quería hacer una consulta con el estudio.',
@@ -44,34 +44,25 @@ export const home = {
   ],
 
   areasSeccion: {
-    indice: '01',
     titulo: 'Áreas de práctica',
     entrada:
       'Tres áreas y un mismo criterio: los cuatro abogados del estudio intervienen en cada causa, sin importar el fuero.',
   },
 
   trabajoSeccion: {
-    indice: '02',
     titulo: 'Cómo trabajamos',
     entrada:
       'Lo que la mayoría de las webs de estudios no dice: cuánto cuesta la consulta, qué pasa el primer día y cada cuánto te enteramos.',
   },
 
   equipoSeccion: {
-    indice: '03',
     titulo: 'El equipo',
     entrada:
       'Legal Group Abogados es la fusión de dos estudios jurídicos. Somos cuatro y trabajamos las causas en conjunto.',
     cta: 'Conocer el estudio',
   },
 
-  casoSeccion: {
-    indice: '04',
-    titulo: 'Un caso',
-  },
-
   faqSeccion: {
-    indice: '05',
     titulo: 'Preguntas frecuentes',
     entrada: 'Las dudas que frenan a alguien antes de escribir.',
   },

@@ -268,15 +268,6 @@ html.js-anim [data-anim='mask'] > * {
   }
 }
 
-/* El cursor custom sólo existe en punteros finos. */
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button {
-    cursor: none;
-  }
-}
-
 /* ------------------------------------------------------------------
    Preloader
 
@@ -362,19 +353,6 @@ html.preloader-on body {
 }
 .lga-faq-cuerpo > div {
   overflow: hidden;
-}
-
-/* ------------------------------------------------------------------
-   Cursor custom
-   ------------------------------------------------------------------ */
-.lga-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 250;
-  pointer-events: none;
-  border-radius: 999px;
-  will-change: transform;
 }
 
 /* Trama de puntos sutil para los bloques negros: le da materia al negro plano. */

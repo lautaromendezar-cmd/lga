@@ -8,7 +8,6 @@ import type { Area } from '../types';
 export const penal: Area = {
   slug: 'penal',
   nombre: 'Penal',
-  indice: '01',
   publicada: true,
 
   title: 'Abogado penalista en CABA y Provincia de Buenos Aires | Legal Group Abogados',

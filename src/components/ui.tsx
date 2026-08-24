@@ -89,26 +89,18 @@ export function BotonLink({
 
 export function EncabezadoSeccion({
   id,
-  indice,
   titulo,
   entrada,
   className = '',
 }: {
   /** Se usa como destino de aria-labelledby de la sección que lo contiene. */
   id?: string;
-  indice?: string;
   titulo: string;
   entrada?: string;
   className?: string;
 }) {
   return (
     <header className={`max-w-3xl ${className}`}>
-      {indice && (
-        <p className="lga-index mb-6 flex items-center gap-3" data-anim="up">
-          <span className="inline-block h-px w-8 bg-current opacity-70" aria-hidden="true" />
-          {indice}
-        </p>
-      )}
       <h2 id={id} className="text-[length:var(--text-h2)]" data-anim="up">
         {titulo}
       </h2>

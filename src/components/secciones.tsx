@@ -261,19 +261,13 @@ export function BloqueCta({
  * Bloque de caso real. Devuelve `null` si el área todavía no tiene uno: es la
  * regla del proyecto, antes que inventar un caso de éxito.
  */
-export function BloqueCaso({ caso, indice }: { caso: CasoReal | null; indice?: string }) {
+export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
   if (!caso) return null;
   return (
     <section className="border-y border-line bg-bone">
       <div className="lga-container py-24 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
           <div>
-            {indice && (
-              <p data-anim="up" className="lga-index mb-6 flex items-center gap-3">
-                <span aria-hidden="true" className="inline-block h-px w-8 bg-current opacity-70" />
-                {indice}
-              </p>
-            )}
             <h2 data-anim="up" className="text-[length:var(--text-h2)]">
               {caso.epigrafe}
             </h2>
@@ -294,14 +288,26 @@ export function BloqueCaso({ caso, indice }: { caso: CasoReal | null; indice?: s
 /* Cómo trabajamos                                                     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Lista vertical, no tres tarjetas en fila: los pasos son una secuencia y se
+ * leen de arriba abajo. El orden lo da el propio <ol>; los títulos ya son
+ * temporales ("La primera consulta", "Las primeras 48 horas"...) y no
+ * necesitan numeral encima.
+ */
 export function ComoTrabajamos() {
   return (
-    <ol className="grid gap-px border border-line bg-[--color-line] lg:grid-cols-3">
+    <ol className="border-t border-line">
       {estudio.comoTrabajamos.map((paso) => (
-        <li key={paso.indice} data-anim="up" className="bg-white p-8 lg:p-11">
-          <span className="lga-index">{paso.indice}</span>
-          <h3 className="mt-6 text-[length:var(--text-h3)]">{paso.titulo}</h3>
-          <p className="mt-4 leading-relaxed text-slate">{paso.detalle}</p>
+        <li
+          key={paso.titulo}
+          data-anim="up"
+          className="grid gap-3 border-b border-line py-9 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-16 lg:py-11"
+        >
+          <h3 className="flex items-baseline gap-4 text-[length:var(--text-h3)]">
+            <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rotate-45 self-center bg-gold" />
+            {paso.titulo}
+          </h3>
+          <p className="max-w-2xl leading-relaxed text-slate">{paso.detalle}</p>
         </li>
       ))}
     </ol>

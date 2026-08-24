@@ -63,7 +63,7 @@ export async function generateMetadata({
           url: `/images/og/og-${area.slug}.png`,
           width: 1200,
           height: 630,
-          alt: `${area.nombre} — ${estudio.nombre}`,
+          alt: `${area.nombre} · ${estudio.nombre}`,
         },
       ],
     },
@@ -80,7 +80,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
   return (
     <>
       <Hero
-        eyebrow={`${area.indice} — Área de práctica`}
+        eyebrow="Área de práctica"
         h1={area.h1}
         entrada={area.entrada}
         imagen={area.imagen}
@@ -118,7 +118,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
             <EncabezadoSeccion
               id="casos-titulo"
-              indice="01"
               titulo={`Qué casos tomamos en ${area.nombre.toLowerCase()}`}
               entrada={area.casosNota}
             />
@@ -130,9 +129,10 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
                   data-anim="up"
                   className="flex items-baseline gap-4 bg-bone px-6 py-5"
                 >
-                  <span className="lga-index shrink-0 tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-[6px] w-[6px] shrink-0 rotate-45 self-center bg-gold"
+                  />
                   <span className="lga-display text-[1.35rem] leading-tight text-ink">
                     {esPendiente(caso) ? <Pendiente>{caso}</Pendiente> : caso}
                   </span>
@@ -147,7 +147,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
       {area.comoLlega && (
         <section aria-labelledby="llega-titulo" className="lga-container py-24 lg:py-32">
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
-            <EncabezadoSeccion id="llega-titulo" indice="02" titulo={area.comoLlega.titulo} />
+            <EncabezadoSeccion id="llega-titulo" titulo={area.comoLlega.titulo} />
             <div data-anim="up" className="lga-prose">
               {area.comoLlega.parrafos.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
@@ -165,22 +165,19 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
         <div className="lga-container py-24 lg:py-32">
           <EncabezadoSeccion
             id="horas-titulo"
-            indice={area.comoLlega ? '03' : '02'}
             titulo="Las primeras 48 horas"
             entrada={`Lo que pasa apenas tomamos un caso de ${area.nombre.toLowerCase()}. No es un plan a futuro: es lo que se hace el primer día.`}
             className="mb-14"
           />
 
           <ol className="grid gap-px border border-line bg-[--color-line] lg:grid-cols-3">
-            {area.primeras48.map((paso, i) => (
+            {area.primeras48.map((paso) => (
               <li
                 key={paso.titulo}
                 data-anim="up"
                 className={`p-8 lg:p-11 ${area.comoLlega ? 'bg-bone' : 'bg-white'}`}
               >
-                <span className="lga-index">
-                  {String(i + 1).padStart(2, '0')} / {String(area.primeras48.length).padStart(2, '0')}
-                </span>
+                <span aria-hidden="true" className="block h-[6px] w-[6px] rotate-45 bg-gold" />
                 <h3 className="mt-6 text-[length:var(--text-h3)]">{paso.titulo}</h3>
                 <p className="mt-4 leading-relaxed text-slate">{paso.detalle}</p>
               </li>
@@ -194,7 +191,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
         <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
           <EncabezadoSeccion
             id="dif-titulo"
-            indice={area.comoLlega ? '04' : '03'}
             titulo={area.diferencial.titulo}
           />
           <div data-anim="up" className="lga-prose border-l border-gold/40 pl-8 lg:pl-12">
@@ -206,7 +202,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
       </section>
 
       {/* Caso real. Si el área no tiene, el bloque no se renderiza. */}
-      <BloqueCaso caso={area.caso} indice={area.comoLlega ? '05' : '04'} />
+      <BloqueCaso caso={area.caso} />
 
       {/* FAQ del área, con las palabras del cliente */}
       {area.faq.length > 0 && (
@@ -214,7 +210,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
           <div className="lga-container py-24 lg:py-32">
             <EncabezadoSeccion
               id="faq-titulo"
-              indice={area.caso ? '06' : '05'}
               titulo={`Preguntas frecuentes de ${area.nombre.toLowerCase()}`}
               entrada="Las que más se repiten en la primera consulta, contestadas como te las contestaríamos del otro lado del escritorio."
               className="mb-14"
