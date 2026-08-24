@@ -141,25 +141,32 @@ export default function PaginaEstudio() {
         </div>
       </section>
 
-      {/* Cómo trabajamos */}
+      {/* Cómo trabajamos: mismo patrón que en el home, encabezado sticky
+          a la izquierda y pasos + honorarios a la derecha. */}
       <section aria-labelledby="trabajo-titulo" className="lga-container py-24 lg:py-32">
-        <EncabezadoSeccion
-          id="trabajo-titulo"
-          titulo="Cómo trabajamos"
-          entrada="Lo que pasa desde que escribís hasta que la causa está en marcha."
-          className="mb-14"
-        />
-        <ComoTrabajamos />
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <EncabezadoSeccion
+              id="trabajo-titulo"
+              titulo="Cómo trabajamos"
+              entrada="Lo que pasa desde que escribís hasta que la causa está en marcha."
+            />
+          </div>
 
-        <div data-anim="up" className="mt-14 border-t border-line pt-10">
-          <p className="lga-eyebrow mb-6">Honorarios</p>
-          <ul className="grid gap-6 lg:grid-cols-3">
-            {estudio.honorarios.map((linea) => (
-              <li key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-                {linea}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <ComoTrabajamos />
+
+            <div data-anim="up" className="mt-10 border border-line bg-bone p-7 lg:p-9">
+              <p className="lga-eyebrow">Honorarios</p>
+              <div className="mt-5 grid gap-4">
+                {estudio.honorarios.map((linea) => (
+                  <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
+                    {linea}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

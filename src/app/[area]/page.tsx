@@ -159,36 +159,36 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
         className={`border-y border-line ${area.comoLlega ? 'bg-bone' : ''}`}
       >
         <div className="lga-container py-24 lg:py-32">
-          <EncabezadoSeccion
-            id="horas-titulo"
-            titulo="Las primeras 48 horas"
-            entrada={`Lo que pasa apenas tomamos un caso de ${area.nombre.toLowerCase()}. No es un plan a futuro: es lo que se hace el primer día.`}
-            className="mb-14"
-          />
+          {/* Mismo patrón que "Cómo trabajamos" en el home: encabezado sticky
+              a la izquierda, pasos en lista vertical a la derecha. Los pasos
+              son una secuencia, no tres tarjetas equivalentes. */}
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <EncabezadoSeccion
+                id="horas-titulo"
+                titulo="Las primeras 48 horas"
+                entrada={`Lo que pasa apenas tomamos un caso de ${area.nombre.toLowerCase()}. No es un plan a futuro: es lo que se hace el primer día.`}
+              />
+            </div>
 
-          <ol className="grid gap-px border border-line bg-[--color-line] lg:grid-cols-3">
-            {area.primeras48.map((paso) => (
-              <li
-                key={paso.titulo}
-                data-anim="up"
-                className={`p-8 lg:p-11 ${area.comoLlega ? 'bg-bone' : 'bg-white'}`}
-              >
-                <h3 className="text-[length:var(--text-h3)]">{paso.titulo}</h3>
-                <p className="mt-4 leading-relaxed text-slate">{paso.detalle}</p>
-              </li>
-            ))}
-          </ol>
+            <ol className="border-t border-line">
+              {area.primeras48.map((paso) => (
+                <li key={paso.titulo} data-anim="up" className="border-b border-line py-8 lg:py-9">
+                  <h3 className="text-[length:var(--text-h3)]">{paso.titulo}</h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-slate">{paso.detalle}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
-      {/* Diferencial del área */}
-      <section aria-labelledby="dif-titulo" className="lga-container py-24 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
-          <EncabezadoSeccion
-            id="dif-titulo"
-            titulo={area.diferencial.titulo}
-          />
-          <div data-anim="up" className="lga-prose border-l border-gold/40 pl-8 lg:pl-12">
+      {/* Diferencial del área. Columna angosta a propósito: es la tercera
+          sección con split de la página y necesitaba otro ancho. */}
+      <section aria-labelledby="dif-titulo">
+        <div className="lga-container-narrow py-24 lg:py-32">
+          <EncabezadoSeccion id="dif-titulo" titulo={area.diferencial.titulo} />
+          <div data-anim="up" className="lga-prose mt-10 border-l border-gold/40 pl-8 lg:pl-12">
             {area.diferencial.parrafos.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
@@ -201,15 +201,21 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
 
       {/* FAQ del área, con las palabras del cliente */}
       {area.faq.length > 0 && (
-        <section aria-labelledby="faq-titulo" className="border-t border-line">
+        /* El borde superior sólo hace falta cuando no hay bloque de caso antes:
+           el bloque de caso ya trae su propio borde inferior. */
+        <section
+          aria-labelledby="faq-titulo"
+          className={area.caso ? '' : 'border-t border-line'}
+        >
           <div className="lga-container py-24 lg:py-32">
-            <EncabezadoSeccion
-              id="faq-titulo"
-              titulo={`Preguntas frecuentes de ${area.nombre.toLowerCase()}`}
-              entrada="Las que más se repiten en la primera consulta, contestadas como te las contestaríamos del otro lado del escritorio."
-              className="mb-14"
-            />
-            <ListaFaq items={area.faq} />
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+              <EncabezadoSeccion
+                id="faq-titulo"
+                titulo={`Preguntas frecuentes de ${area.nombre.toLowerCase()}`}
+                entrada="Las que más se repiten en la primera consulta, contestadas como te las contestaríamos del otro lado del escritorio."
+              />
+              <ListaFaq items={area.faq} />
+            </div>
           </div>
         </section>
       )}

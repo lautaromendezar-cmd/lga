@@ -117,6 +117,15 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   Component sin GSAP. "Cómo trabajamos" en el home pasó a split con encabezado
   sticky y honorarios como panel bone. La barra de credibilidad destaca la
   guardia (flag `destacada` en los datos).
+- **Overhaul visual, tanda 5 — páginas internas (mismo día):** las áreas y
+  /estudio ahora usan los patrones aprobados del home. "Las primeras 48 horas"
+  dejó las tres tarjetas iguales: split con encabezado sticky y pasos en lista
+  vertical (igual que "Cómo trabajamos"). El diferencial pasó a columna angosta
+  (`lga-container-narrow`), que era el tercer split idéntico de la página. La
+  FAQ de área va en dos columnas alineadas y su `border-t` sólo aparece cuando
+  no hay bloque de caso antes. En /estudio, "Cómo trabajamos" usa el split
+  sticky con honorarios como panel. /contacto quedó como estaba (sus grillas
+  con celdas ya funcionan).
 - **Overhaul visual, tanda 4 — más correcciones de Lautaro (mismo día):** los
   **rombos decorativos se eliminaron de todo el sitio** ("me parecen muy IA");
   el único rombo que queda es el del isologo, que es del logo real. En los
