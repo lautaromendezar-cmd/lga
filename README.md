@@ -1,5 +1,9 @@
 # Legal Group Abogados
 
+> **¿Volvés al proyecto o lo abrís en otra máquina?** Empezá por
+> [CONTINUAR.md](./CONTINUAR.md): estado, qué falta, qué NO viene en el repo y
+> las trampas que ya nos comimos.
+
 Sitio institucional del estudio jurídico Legal Group Abogados (CABA).
 
 Cada área de práctica es una **landing autónoma**: tiene su H1, su title, su meta
@@ -25,6 +29,9 @@ npm run dev                    # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run check` | **Chequeos automáticos del HTML servido** (ver abajo) |
 | `npm run og` | Regenera las imágenes Open Graph |
+
+Además, `node tools/contraste.mjs` mide el contraste del hero cuadro por cuadro
+del video (necesita `npm i --no-save puppeteer-core sharp`).
 
 ### `npm run check`
 

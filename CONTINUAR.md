@@ -1,0 +1,202 @@
+# Continuar desde otra máquina
+
+Estado al **24 de agosto de 2026**. Este archivo es el punto de entrada: leelo
+antes que el README.
+
+- **Repo:** https://github.com/lautaromendezar-cmd/lga — rama `main`, **público**
+- **Online:** https://lga-beta.vercel.app (Vercel, proyecto `lga`, push a `main` redespliega)
+- **Local:** `Desktop/Claude/lga-group`
+- **Cliente:** Legal Group Abogados (LGA), estudio jurídico en Puerto Madero, CABA
+
+---
+
+## 1 · Antes que nada: lo que NO está en el repo
+
+`_material/` está en el `.gitignore` **a propósito** — el repo es público y ahí
+adentro está el cuestionario del cliente con sus respuestas. Si clonás en otra
+máquina, esa carpeta **no viene**. Copiala a mano:
+
+```
+_material/
+├── Contenido web - Estudio Juridico Florencia Lujan.pdf   ← el cuestionario, fuente de TODO el copy
+├── datos-abogados-lujan.png                               ← bios de Aldo y Florencia (NO trae matrículas)
+├── logo-original.jpg                                      ← el logo del que salió la paleta y la geometría
+└── hero-nuevo.mp4                                         ← el video de Puerto Madero, ORIGINAL sin comprimir
+```
+
+**El más importante es `hero-nuevo.mp4`.** Lo hiciste vos y es irreemplazable:
+en el repo sólo está la versión ya recortada y comprimida (378 KB). Si querés
+volver a recortarlo distinto, necesitás el original.
+
+`.env.local` tampoco viaja. Se genera con `cp .env.example .env.local`.
+
+---
+
+## 2 · Arranque en la máquina nueva
+
+```bash
+git clone https://github.com/lautaromendezar-cmd/lga.git
+cd lga
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm run typecheck` / `npm run lint` | TypeScript / ESLint |
+| `npm run check` | **191 chequeos sobre el HTML servido** (levanta el build en el puerto 3210) |
+| `npm run og` | Regenera las 6 imágenes Open Graph (necesita Chrome) |
+
+Las herramientas de verificación visual (`tools/contraste.mjs`) necesitan dos
+paquetes que **no** son dependencias del proyecto:
+
+```bash
+npm i --no-save puppeteer-core sharp
+```
+
+Si Chrome no está en la ruta habitual, definí `CHROME_PATH`.
+
+---
+
+## 3 · Qué está hecho
+
+### El sitio
+
+Nueve páginas, todas prerenderizadas: home, `/penal`, `/familia`, `/civil`,
+`/previsional` (apagada), `/estudio`, `/contacto`, `/aviso-legal` y un 404.
+
+Next 15 (App Router) + Tailwind 4 + TypeScript estricto + GSAP/`@gsap/react` +
+Lenis. Sin backend: todo el contacto va a WhatsApp.
+
+**Cada área es una landing autónoma de Google Ads**, con su H1, title, meta
+description, keywords y mensaje de WhatsApp propios. Ninguna repite metadata de
+otra — si dos landings comparten metadata compiten entre ellas. Hay un chequeo
+automático que lo verifica.
+
+**Todo el copy vive en `src/data/`.** Los componentes no tienen texto
+hardcodeado. Agregar un área nueva es agregar un archivo ahí y sumarlo al
+registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
+
+### Diseño
+
+- **Tipografía: Inter (títulos y UI) + Krub (cuerpo).** Se cambió a pedido tuyo:
+  Cormorant Garamond leía como plantilla. La regla del par: lo que se *lee* de
+  corrido va en Krub, lo que se *usa* (botón, rótulo, navegación) va en Inter.
+- **Paleta del logo real**, con los contrastes calculados. Hay **tres dorados**
+  porque `#C8973F` da 2,5:1 sobre blanco y no sirve como color de texto.
+- **El isologo son paths SVG**, no texto. Antes dependía de la fuente del sitio,
+  o sea que cambiar la tipografía cambiaba el logo del cliente.
+- **Preloader** con el isologo, 2,15 s, una vez por sesión.
+- **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
+- Seis texturas de fondo generadas con IA, con sus prompts en
+  `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el
+  edificio del estudio**, a propósito.
+
+### Verificación
+
+- `npm run check` → **191 chequeos** sobre el HTML servido: un solo H1 por
+  página, jerarquía de encabezados, canonicals, `noindex` donde corresponde,
+  JSON-LD que parsee, `alt` en todas las imágenes, que ningún `{{FALTA}}` llegue
+  a una página publicada, y que el contenido esté en el HTML del servidor sin
+  depender del JS.
+- `tools/contraste.mjs` → contraste del hero **cuadro por cuadro del video**.
+- Lighthouse mobile (mediana de 3): **95 / 100 / 100 / 100**. Desktop: 98.
+
+---
+
+## 4 · Qué falta
+
+### Bloqueante — sin esto no se publica
+
+1. **Verificar el número de WhatsApp.** El cuestionario dice `113-019-4545` y
+   quedó como `wa.me/5491130194545`. Si el prefijo está mal, los quince CTA del
+   sitio caen en la nada y Ads paga clicks que no llegan.
+   → `src/data/estudio.ts`
+2. **Las cuatro matrículas y el colegio.** Ojo: la captura
+   `datos-abogados-lujan.png` **no las trae**, sólo bios y especialidades.
+   → `src/data/equipo.ts`
+3. **Mail de contacto.** Sin él no se publica un `mailto:` roto.
+   → `src/data/estudio.ts`
+
+El detalle completo, con los quince pendientes ordenados por prioridad, está en
+[`PENDIENTES.md`](./PENDIENTES.md).
+
+### Decisiones tuyas, ya analizadas
+
+| Tema | Situación | Palanca |
+| --- | --- | --- |
+| **Video en mobile** | Quedó panorámico (2,15:1): en vertical se ve el **21% central** y no se reconoce nada | No cargarlo en mobile y usar un recorte vertical propio (lo recomendado), o una segunda versión 9:16 |
+| **Eyebrow del hero** | Pasó de dorado a **blanco**: con capa pareja el dorado daba 2,80:1 | Volver al dorado subiendo la capa al 84% — pero eso es casi el negro que pediste sacar |
+| **Preloader** | Es el **techo del puntaje mobile**: el Speed Index castiga que ~2 s se vea el logo y no el contenido | Bajarlo de 2,15 s a ~1,4 s |
+| **Accesibilidad del logo** | El link del header falla `label-content-name-mismatch` (auditoría **sin peso**, el 100 de Lighthouse está intacto). Molesta a quien navega por voz | Dos líneas |
+
+### Infraestructura
+
+- **`NEXT_PUBLIC_SITE_URL` en Vercel: o le ponés un valor real o borrala.**
+  Crearla vacía ya volteó un deploy (ver abajo). Hoy no está seteada y el sitio
+  usa el host de Vercel, que es lo correcto mientras no haya dominio.
+- Falta el contenedor de **GTM** (`NEXT_PUBLIC_GTM_ID`). Sin él no se mide nada.
+- Falta definir el **dominio** y cargar el sitemap en Search Console.
+- **Deployment Protection**: revisá que esté desactivada antes de pasarle el link
+  al cliente o apuntar Ads. Una landing detrás del login de Vercel no sirve.
+
+---
+
+## 5 · Trampas que ya nos comimos
+
+No las repitas.
+
+**Una variable de entorno vacía voltea el build.** `??` sólo cae al valor por
+defecto con `undefined`; si existe vacía devuelve `''` y `new URL('')` mata el
+build en `/_not-found` con un error que no nombra ni la variable ni el archivo.
+La pista es `input: ''`. Ya está blindado en `src/lib/site-url.ts`.
+
+**En Windows, `proc.kill()` no mata `next start`.** Mata el `npx`, no el `next`
+que cuelga de él: queda un server zombi sirviendo el build viejo y el verificador
+reporta fallos que ya arreglaste. Va `taskkill /T`. Síntoma: el build dice
+"Compiled in 1.8s" (cacheado) y salen los mismos errores de antes.
+
+**No uses el puerto 3000**: suele estar ocupado por el preview de otro proyecto.
+`npm run check` usa el 3210.
+
+**El preloader se llevaba el LCP.** Revelar el hero con `opacity: 0 → 1` después
+del preloader ata el LCP al preloader: un elemento transparente no cuenta como
+pintado. Daba 2608 ms. Se arregló revelando **sólo con `transform`** → 328 ms.
+El H1 puede seguir con opacidad porque sus palabras van dentro de cajas con
+`overflow: hidden`.
+
+**El contraste sobre video se mide en TODOS los cuadros del loop.** Un cuadro
+daba 4,62:1 (pasaba) y otro del mismo loop 4,45:1 (no pasaba). Para eso está
+`tools/contraste.mjs`.
+
+**`clip-path` sobre un elemento que ya tiene `transform`** se interpreta en las
+coordenadas transformadas. Rompió el reveal de las letras del logo al pasarlas a
+paths. Va en un `<g>` que envuelva.
+
+**Lighthouse remoto tiene muchísimo ruido:** tres corridas seguidas dieron 95,
+85 y 95. Siempre mediana de 3.
+
+**`.env*.local` en el `.gitignore` es muy angosto** — no cubre `.env.local.bak`
+ni ningún otro sufijo, y una copia se coló en un commit. Hoy es `.env*` con
+`!.env.example`.
+
+---
+
+## 6 · Reglas del proyecto que conviene no romper
+
+- **No se inventa nada.** Lo que el cliente no contestó es `{{FALTA: ...}}`, se
+  ve resaltado en desarrollo y sale como un guion discreto en producción. No hay
+  ni un testimonio, ni un caso de éxito, ni una matrícula estimada.
+- **Nada de promesas de resultado.** La publicidad de abogados está regulada.
+- **Las imágenes generadas no llevan personas ni el edificio del estudio.** Las
+  únicas caras del sitio son las fotos reales del equipo.
+- **El contenido nunca se oculta desde el CSS base.** Lo oculta la clase
+  `js-anim`, que pone un script inline en el `<head>`, y ese mismo script tiene
+  un respaldo a los 3,5 s si React nunca montó. El respaldo no puede vivir
+  adentro del JS que puede no correr.
+- **El área previsional está apagada** (`publicada: false`): fuera del menú, del
+  sitemap, bloqueada en robots y con `noindex`. El cliente no contestó ni un
+  campo. Se enciende cambiando el flag.
