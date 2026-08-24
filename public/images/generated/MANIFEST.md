@@ -117,52 +117,14 @@ ventanas ni marcos: no podemos insinuar que es la oficina del estudio.
 
 ---
 
-## hero-puerto-madero.webp — 39 KB · /video/puerto-madero.mp4 — 552 KB
+## El hero del home NO está acá
 
-Fondo del hero del home. El estudio tiene la oficina en Puerto Madero, así que
-el video muestra **el barrio**, no el edificio del estudio: dársena, galpones de
-ladrillo, torres de oficina y el atardecer con las luces prendiéndose.
+El video de fondo del home (`/public/video/puerto-madero.mp4`) y su póster
+(`/public/images/hero-puerto-madero.webp`) **no son material generado**: los
+pasó el estudio. Por eso no figuran en este manifiesto, que es sólo de imágenes
+hechas con IA.
 
-Se pidió explícitamente **sin puentes ni esculturas reconocibles**. Recrear un
-monumento real con IA sale parecido pero mal, y encima no hace falta: lo que
-ubica al visitante es la dársena, no el puente.
+Están documentados en el README, en "El video del hero".
 
-La imagen `.webp` es **el primer cuadro del video**, y se usa como imagen del
-hero y como póster. Así, si el video no carga (conexión lenta, ahorro de datos,
-`prefers-reduced-motion`), se ve la misma escena quieta y no hay un salto de una
-cosa a otra.
-
-**Procesado del video** (`ffmpeg`):
-
-1. Original: 1280×720, 24 fps, 5 s, 1,5 MB, con audio.
-2. **Loop ping-pong**: se concatena el clip invertido y después el normal, así
-   queda noche → hora azul → noche. Un timelapse que va de claro a oscuro y
-   corta de golpe al principio se nota muchísimo; en ping-pong el loop es
-   invisible y además **arranca por el cuadro más oscuro**, que es el que mejor
-   aguanta el texto blanco encima.
-3. Sin audio (`-an`), H.264 `crf 31`, `faststart`.
-
-Resultado: 10 s, 552 KB.
-
-> **Ojo si se cambia el video.** El texto del hero tiene que seguir cumpliendo
-> AA sobre el cuadro **más claro** del loop, no sobre uno cualquiera. Con el
-> velo anterior el eyebrow dorado daba 4,45:1 en los extremos del loop y 4,62:1
-> en el medio: medir un solo cuadro daba un falso OK. Hoy el peor caso de todo
-> el loop es 4,94:1.
-
-> **Prompt del video** (Higgsfield, seedance_2_5, 16:9, 5 s):
->
-> Slow time-lapse from a fixed high vantage point over a modern waterfront
-> business district at blue hour, based on the redeveloped port docklands of
-> Buenos Aires. Wide establishing view: a straight dock canal of dark water
-> running through the frame, restored red-brick warehouse buildings with regular
-> rows of small windows along one bank, contemporary glass office towers rising
-> behind them on the other. Warm amber window lights switch on gradually as the
-> sky deepens from steel blue to near-black. Reflections of the lights stretch
-> and shimmer on the still water. Clouds drift across the sky in accelerated
-> motion; small boats sit moored and motionless. The camera does not move at all
-> — locked-off tripod time-lapse. Overall exposure is dark and moody: the centre
-> of the frame is deep shadow and water, detail concentrated at the edges.
-> Restrained palette of near-black, deep blue-grey and warm amber. Cinematic,
-> filmic grain, no lens flares, no text, no logos, no signage, no people, no
-> cars in close-up, no landmark bridges or sculptures.
+La versión generada que había antes se descartó: el cliente hizo una con el
+Puerto Madero real y quedaba mucho mejor.

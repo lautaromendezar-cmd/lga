@@ -41,7 +41,7 @@ export default function Home() {
         eyebrow={estudio.claim}
         h1={home.hero.titulo}
         entrada={home.hero.entrada}
-        imagen="/images/generated/hero-puerto-madero.webp"
+        imagen="/images/hero-puerto-madero.webp"
         video="/video/puerto-madero.mp4"
         prioridad
         acciones={

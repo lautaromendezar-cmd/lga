@@ -56,39 +56,78 @@ export function Hero({
         }`}
       >
         {imagen && (
-          <div data-hero-fondo className="absolute inset-0 -top-[10%] h-[120%]">
+          /* Sin video, el fondo sobresale un 20% y hace parallax al scrollear.
+             Con video no: ese sobrante obliga a escalar la imagen y recorta los
+             costados, que es justo donde está lo que se quiere ver. Y un video
+             ya se mueve solo — sumarle parallax es movimiento sobre movimiento. */
+          <div
+            {...(video ? {} : { 'data-hero-fondo': '' })}
+            className={video ? 'absolute inset-0' : 'absolute inset-0 -top-[10%] h-[120%]'}
+          >
             <Image
               src={imagen}
               alt=""
               fill
               priority={prioridad}
               sizes="100vw"
-              className="object-cover opacity-70"
+              className={`object-cover ${video ? 'opacity-95' : 'opacity-70'}`}
               aria-hidden="true"
             />
-            {/* El video va encima de la textura y usa esa misma imagen de
-                póster: si no llega a cargar, o si el visitante pidió menos
-                movimiento, queda exactamente lo que había antes. */}
+            {/* El video va encima y usa esa misma imagen de póster: si no llega
+                a cargar, o si el visitante pidió menos movimiento, queda la
+                misma escena quieta y no hay salto. */}
             {video && (
-              <div className="absolute inset-0 opacity-70">
+              <div className="absolute inset-0 opacity-95">
                 <HeroVideo src={video} poster={imagen} />
               </div>
             )}
           </div>
         )}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/85 to-ink/35"
-        />
-        {/* Velo inferior. Con una textura fija alcanzaba el degradado diagonal,
-            pero un video cambia de luz solo: medido sobre el cuadro más claro
-            del loop, el eyebrow dorado caía a 2,90:1 (necesita 4,5). Este velo
-            fija un piso oscuro debajo de todo el bloque de texto, sin importar
-            qué esté pasando en la imagen. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[84%] bg-gradient-to-t from-ink via-ink/95 to-transparent"
-        />
+        {/* Dos capas, y cada una hace una cosa distinta.
+
+            Arriba, un degradado suave que sólo baja un punto la imagen para que
+            el header blanco se despegue. Tiene que ser flojo: si tapa, se pierde
+            justamente lo que hay que ver.
+
+            Abajo, un velo fuerte que le fija un piso oscuro al bloque de texto.
+            Con una imagen fija alcanzaba el degradado diagonal, pero un video
+            cambia de luz solo y el contraste se cae sin que nadie se entere. Los
+            valores están calibrados midiendo el peor cuadro de todo el loop, no
+            uno cualquiera: ver la nota en public/images/generated/MANIFEST.md. */}
+        {video ? (
+          <>
+            {/* Degradado superior flojo: sólo despega el header blanco. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-ink/70 via-transparent to-transparent"
+            />
+            {/* Velo del bloque de texto, con paradas explícitas.
+                Un `from-A via-B to-C` de Tailwind pone el via al 50%, así que
+                sube muy despacio y arriba del texto todavía está casi
+                transparente. Acá el velo ya está al 94% donde ARRANCA el texto
+                y recién ahí empieza a desvanecerse, de modo que la mitad de
+                arriba del video se ve limpia y el texto igual tiene piso. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[82%]"
+              style={{
+                background:
+                  'linear-gradient(to top, #101012 0%, #101012 52%, rgba(16,16,18,0.94) 72%, rgba(16,16,18,0) 100%)',
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/85 to-ink/35"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-[84%] bg-gradient-to-t from-ink via-ink/95 to-transparent"
+            />
+          </>
+        )}
         <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
         <div className="lga-container relative pb-16 lg:pb-24">

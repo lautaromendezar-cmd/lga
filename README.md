@@ -204,6 +204,39 @@ un respaldo dentro del JS que puede no correr no es un respaldo.
 Misma lógica para el preloader: el overlay arranca en `display: none` y sólo lo
 enciende ese script. Si no corre, no hay overlay. Nunca al revés.
 
+### El video del hero
+
+`/public/video/puerto-madero.mp4` lo pasó el estudio (el original está fuera del
+repo, en `_material/hero-nuevo.mp4`). No es material generado: muestra Puerto
+Madero real, que es donde tienen la oficina.
+
+Procesado con `ffmpeg`, a partir de un original de 1284×716, 5 s, 4,1 MB:
+
+1. **Recorte de 120 px de cielo por arriba** (`crop=1284:596:0:120`). Sin eso, el
+   horizonte cae justo donde arranca el texto del hero y el skyline queda tapado
+   por el velo. Recortando, la ciudad sube y el texto se apoya sobre el agua.
+2. **Loop ping-pong**: se concatena el clip y después el mismo invertido. La
+   toma tiene un movimiento lento de cámara, así que un loop normal pega un
+   salto al volver al principio; en ping-pong es invisible.
+3. Sin audio, H.264 `crf 30`, `faststart`. Queda en **10 s y 378 KB**.
+
+El póster es el primer cuadro del video ya recortado. Si el video no carga se ve
+la misma escena quieta, sin salto.
+
+El hero con video **no lleva parallax**: el sobrante del 20% que usa el parallax
+obliga a escalar la imagen y recorta los costados, que es justo donde está el
+puente. Y un video ya se mueve solo.
+
+> **Si se cambia el video, hay que volver a medir el contraste.** Con una imagen
+> fija alcanza con mirarla; un video cambia de luz solo y el contraste se cae sin
+> que nadie se entere. Se mide sobre el peor cuadro de TODO el loop, no sobre uno
+> cualquiera: con el video anterior el eyebrow dorado daba 4,62:1 en el medio del
+> loop y 4,45:1 en los extremos, o sea que medir un cuadro daba un falso OK.
+>
+> El velo del bloque de texto usa paradas explícitas (`linear-gradient` con
+> porcentajes) y no un `from-via-to` de Tailwind, porque el `via` de Tailwind cae
+> al 50% y arriba del texto todavía está casi transparente.
+
 ### Tipografía: Inter para la interfaz, Krub para leer
 
 **Inter** en los títulos, la navegación, los botones y las etiquetas.
