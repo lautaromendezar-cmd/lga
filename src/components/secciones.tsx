@@ -83,39 +83,18 @@ export function Hero({
             )}
           </div>
         )}
-        {/* Dos capas, y cada una hace una cosa distinta.
-
-            Arriba, un degradado suave que sólo baja un punto la imagen para que
-            el header blanco se despegue. Tiene que ser flojo: si tapa, se pierde
-            justamente lo que hay que ver.
-
-            Abajo, un velo fuerte que le fija un piso oscuro al bloque de texto.
-            Con una imagen fija alcanzaba el degradado diagonal, pero un video
-            cambia de luz solo y el contraste se cae sin que nadie se entere. Los
-            valores están calibrados midiendo el peor cuadro de todo el loop, no
-            uno cualquiera: ver la nota en public/images/generated/MANIFEST.md. */}
         {video ? (
-          <>
-            {/* Degradado superior flojo: sólo despega el header blanco. */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-ink/70 via-transparent to-transparent"
-            />
-            {/* Velo del bloque de texto, con paradas explícitas.
-                Un `from-A via-B to-C` de Tailwind pone el via al 50%, así que
-                sube muy despacio y arriba del texto todavía está casi
-                transparente. Acá el velo ya está al 94% donde ARRANCA el texto
-                y recién ahí empieza a desvanecerse, de modo que la mitad de
-                arriba del video se ve limpia y el texto igual tiene piso. */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[82%]"
-              style={{
-                background:
-                  'linear-gradient(to top, #101012 0%, #101012 52%, rgba(16,16,18,0.94) 72%, rgba(16,16,18,0) 100%)',
-              }}
-            />
-          </>
+          /* Capa pareja, no degradado.
+             Con un degradado la mitad de abajo se iba a negro puro y se comía
+             justo la parte del video que vale (el puente, los galpones, el
+             agua). Una sola capa uniforme baja todo por igual: la ciudad se ve
+             de punta a punta y el texto igual tiene piso.
+
+             La opacidad no es a ojo. El texto más exigente es el eyebrow: es
+             chico y va en dorado, así que necesita 4,5:1 y el fondo abajo tiene
+             que quedar en torno a rgb(55) o menos. Ver la nota del README sobre
+             medir el peor cuadro de TODO el loop antes de tocar este número. */
+          <div aria-hidden="true" className="absolute inset-0 bg-ink/75" />
         ) : (
           <>
             <div
@@ -132,7 +111,10 @@ export function Hero({
 
         <div className="lga-container relative pb-16 lg:pb-24">
           {eyebrow && (
-            <p data-hero-dato className="lga-index mb-7 flex items-center gap-4">
+            <p
+              data-hero-dato
+              className={`lga-index mb-7 flex items-center gap-4 ${video ? 'lga-index-blanco' : ''}`}
+            >
               <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
               {eyebrow}
             </p>

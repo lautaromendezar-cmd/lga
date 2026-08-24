@@ -227,15 +227,23 @@ El hero con video **no lleva parallax**: el sobrante del 20% que usa el parallax
 obliga a escalar la imagen y recorta los costados, que es justo donde está el
 puente. Y un video ya se mueve solo.
 
+Encima del video va **una capa pareja** (`bg-ink/75`), no un degradado. Con
+degradado la mitad de abajo se iba a negro puro y se comía justo lo que vale del
+video: el puente, los galpones y los reflejos en el agua. Una capa uniforme baja
+todo por igual y la ciudad se ve de punta a punta.
+
+El eyebrow del hero con video va **en blanco y no en dorado** (`.lga-index-blanco`).
+El dorado es chico y hay reflejos casi blancos del propio video justo en esa
+banda: para taparlos con capa pareja haría falta subirla al 84%, o sea casi
+negro. Cambiar el color de un texto es más barato que apagar la imagen entera.
+
 > **Si se cambia el video, hay que volver a medir el contraste.** Con una imagen
 > fija alcanza con mirarla; un video cambia de luz solo y el contraste se cae sin
 > que nadie se entere. Se mide sobre el peor cuadro de TODO el loop, no sobre uno
-> cualquiera: con el video anterior el eyebrow dorado daba 4,62:1 en el medio del
-> loop y 4,45:1 en los extremos, o sea que medir un cuadro daba un falso OK.
+> cualquiera: con el video anterior el eyebrow daba 4,62:1 en el medio del loop y
+> 4,45:1 en los extremos, o sea que medir un cuadro daba un falso OK.
 >
-> El velo del bloque de texto usa paradas explícitas (`linear-gradient` con
-> porcentajes) y no un `from-via-to` de Tailwind, porque el `via` de Tailwind cae
-> al 50% y arriba del texto todavía está casi transparente.
+> Peor caso actual del loop: H1 7,80:1 · bajada 5,15:1 · eyebrow 8,18:1.
 
 ### Tipografía: Inter para la interfaz, Krub para leer
 

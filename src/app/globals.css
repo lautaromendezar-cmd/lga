@@ -179,6 +179,11 @@
   .on-ink .lga-index {
     color: var(--color-gold);
   }
+  /* Sobre video, el dorado chico no llega a AA: un reflejo del propio video se
+     le mete detrás. Se cambia el color del texto en vez de apagar la imagen. */
+  .on-ink .lga-index.lga-index-blanco {
+    color: #ffffff;
+  }
 
   .lga-eyebrow {
     font-family: var(--font-display);
