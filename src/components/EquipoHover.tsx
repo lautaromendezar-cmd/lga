@@ -76,12 +76,6 @@ export function EquipoHover() {
               onFocus={() => setActivo(i)}
               className="group flex items-baseline gap-5 py-6 transition-colors lg:py-7"
             >
-              <span
-                aria-hidden="true"
-                className={`h-[6px] w-[6px] shrink-0 rotate-45 self-center transition-colors ${
-                  i === activo ? 'bg-gold' : 'bg-line'
-                }`}
-              />
               <span className="flex-1">
                 <span
                   className={`block lga-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight transition-colors ${

@@ -156,10 +156,6 @@ export default function PaginaEstudio() {
           <ul className="grid gap-6 lg:grid-cols-3">
             {estudio.honorarios.map((linea) => (
               <li key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-                <span
-                  aria-hidden="true"
-                  className="mr-3 inline-block h-[6px] w-[6px] rotate-45 bg-gold align-middle"
-                />
                 {linea}
               </li>
             ))}

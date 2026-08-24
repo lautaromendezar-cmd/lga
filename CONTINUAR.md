@@ -117,6 +117,14 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   Component sin GSAP. "Cómo trabajamos" en el home pasó a split con encabezado
   sticky y honorarios como panel bone. La barra de credibilidad destaca la
   guardia (flag `destacada` en los datos).
+- **Overhaul visual, tanda 4 — más correcciones de Lautaro (mismo día):** los
+  **rombos decorativos se eliminaron de todo el sitio** ("me parecen muy IA");
+  el único rombo que queda es el del isologo, que es del logo real. En los
+  paneles de áreas quedó la línea dorada fina; en listas y tarjetas, texto sin
+  marcador. La **trama de puntos clara se eliminó** ("esa textura cuadriculada
+  me molesta"): las secciones grises van en color plano y `.lga-trama` queda
+  sólo sobre negro. La **FAQ del home pasó a dos columnas alineadas** (título
+  a la izquierda de las preguntas, no flotando encima).
 - **Overhaul visual, tanda 3 — correcciones de Lautaro sobre la 2 (mismo
   día):** Archivo no convenció ("no me gusta el estilo y me parece enorme") →
   **Satoshi variable** (self-hosted, `public/fonts/satoshi-var.woff2`,

@@ -108,9 +108,8 @@ export function Footer({ area = 'general' }: { area?: string }) {
               <InstagramLink
                 area={area}
                 ubicacion="footer"
-                className="inline-flex items-center gap-2 text-[#b6b6bb] transition-colors hover:text-gold"
+                className="text-[#b6b6bb] transition-colors hover:text-gold"
               >
-                <span aria-hidden="true" className="h-[6px] w-[6px] rotate-45 bg-gold" />
                 {estudio.contacto.instagram}
               </InstagramLink>
             </p>

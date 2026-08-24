@@ -102,9 +102,8 @@ export default function PaginaContacto() {
               <InstagramLink
                 area="contacto"
                 ubicacion="bloque-datos"
-                className="inline-flex items-center gap-2 text-slate transition-colors hover:text-gold-ink"
+                className="text-slate transition-colors hover:text-gold-ink"
               >
-                <span aria-hidden="true" className="h-[6px] w-[6px] rotate-45 bg-gold" />
                 {estudio.contacto.instagram}
               </InstagramLink>
             </p>
@@ -149,10 +148,7 @@ export default function PaginaContacto() {
             <p className="lga-eyebrow mt-10">Dónde litigamos</p>
             <ul className="mt-4 space-y-2 text-slate">
               {estudio.cobertura.fueros.map((f) => (
-                <li key={f} className="flex items-baseline gap-3">
-                  <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rotate-45 bg-gold" />
-                  {f}
-                </li>
+                <li key={f}>{f}</li>
               ))}
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-slate">
@@ -181,7 +177,6 @@ export default function PaginaContacto() {
                   ubicacion="contacto-por-area"
                   className="group flex h-full flex-col gap-3 p-8 transition-colors hover:bg-white lg:p-11"
                 >
-                  <span aria-hidden="true" className="h-[6px] w-[6px] rotate-45 bg-gold" />
                   <span className="lga-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-gold-ink">
                     {a.nombre}
                   </span>

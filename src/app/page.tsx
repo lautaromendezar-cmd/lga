@@ -83,7 +83,7 @@ export default function Home() {
       {/* Cómo trabajamos: encabezado sticky a la izquierda, pasos a la derecha.
           Es una de las dos secciones en gris: el fondo alterna a propósito
           (blanco / gris / blanco) para que las secciones no se fundan. */}
-      <section aria-labelledby="trabajo-titulo" className="lga-trama-clara border-y border-line bg-bone">
+      <section aria-labelledby="trabajo-titulo" className="border-y border-line bg-bone">
         <div className="lga-container py-24 lg:py-32">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
@@ -102,7 +102,6 @@ export default function Home() {
                 <div className="mt-5 grid gap-4">
                   {estudio.honorarios.map((linea) => (
                     <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-                      <span aria-hidden="true" className="mr-3 inline-block h-[6px] w-[6px] rotate-45 bg-gold align-middle" />
                       {linea}
                     </p>
                   ))}
@@ -149,15 +148,14 @@ export default function Home() {
           un error (lo era). */}
       <section aria-labelledby="faq-titulo">
         <div className="lga-container pb-24 pt-8 lg:pb-32 lg:pt-10">
-          <EncabezadoSeccion
-            id="faq-titulo"
-            titulo={home.faqSeccion.titulo}
-            entrada={home.faqSeccion.entrada}
-            className="mb-14"
-          />
-          {/* La lista corre desplazada a la derecha: el hueco a la izquierda es
-              a propósito, rompe la columna única que venía repitiéndose. */}
-          <div className="lg:ml-[38%]">
+          {/* Dos columnas alineadas arriba: el título acompaña a las preguntas
+              en vez de flotar suelto encima de ellas. */}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
+            <EncabezadoSeccion
+              id="faq-titulo"
+              titulo={home.faqSeccion.titulo}
+              entrada={home.faqSeccion.entrada}
+            />
             <ListaFaq items={faqGeneral} />
           </div>
         </div>

@@ -129,10 +129,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
                   data-anim="up"
                   className="flex items-baseline gap-4 bg-bone px-6 py-5"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-[6px] w-[6px] shrink-0 rotate-45 self-center bg-gold"
-                  />
                   <span className="lga-display text-[1.35rem] leading-tight text-ink">
                     {esPendiente(caso) ? <Pendiente>{caso}</Pendiente> : caso}
                   </span>
@@ -177,8 +173,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
                 data-anim="up"
                 className={`p-8 lg:p-11 ${area.comoLlega ? 'bg-bone' : 'bg-white'}`}
               >
-                <span aria-hidden="true" className="block h-[6px] w-[6px] rotate-45 bg-gold" />
-                <h3 className="mt-6 text-[length:var(--text-h3)]">{paso.titulo}</h3>
+                <h3 className="text-[length:var(--text-h3)]">{paso.titulo}</h3>
                 <p className="mt-4 leading-relaxed text-slate">{paso.detalle}</p>
               </li>
             ))}

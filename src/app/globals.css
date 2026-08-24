@@ -337,16 +337,11 @@ html.preloader-on body {
   overflow: hidden;
 }
 
-/* Trama de puntos sutil para los bloques negros: le da materia al negro plano. */
+/* Trama de puntos sutil para los bloques negros: le da materia al negro plano.
+   Sólo sobre oscuro: la versión clara existió un rato y a Lautaro le molestaba
+   ("esa textura cuadriculada sobre el color"). Sobre gris, color plano. */
 .lga-trama {
   background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 4px 4px;
-}
-
-/* La misma trama para las secciones bone: papel con grano en vez de color
-   plano. Es la contracara clara de .lga-trama y usa la misma grilla de 4px. */
-.lga-trama-clara {
-  background-image: radial-gradient(rgba(16, 16, 18, 0.045) 1px, transparent 1px);
   background-size: 4px 4px;
 }
 

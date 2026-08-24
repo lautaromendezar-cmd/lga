@@ -204,9 +204,8 @@ export function Header() {
                   href={item.href}
                   data-menu-item
                   tabIndex={abierto ? 0 : -1}
-                  className="flex items-center gap-5 py-2 lga-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
+                  className="block py-2 lga-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
                 >
-                  <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rotate-45 bg-gold" />
                   {item.label}
                 </Link>
               </li>

@@ -179,15 +179,9 @@ export function BarraCredibilidad({
   return (
     <section aria-label="Datos del estudio" className="border-b border-line bg-white">
       <div className="lga-container">
-        <dl className="flex flex-wrap items-center gap-x-9 gap-y-2.5 py-5 lg:py-6">
+        <dl className="flex flex-wrap items-center gap-x-10 gap-y-2.5 py-5 lg:py-6">
           {items.map((item) => (
-            <div key={item.etiqueta} data-anim="up" className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className={`h-[5px] w-[5px] shrink-0 rotate-45 ${
-                  item.destacada ? 'bg-gold' : 'bg-ink/20'
-                }`}
-              />
+            <div key={item.etiqueta} data-anim="up" className="flex items-center">
               <dt className="sr-only">{item.etiqueta}</dt>
               <dd
                 className={`font-display text-[0.92rem] font-semibold ${
@@ -272,7 +266,7 @@ export function BloqueCta({
 export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
   if (!caso) return null;
   return (
-    <section className="lga-trama-clara border-y border-line bg-bone">
+    <section className="border-y border-line bg-bone">
       <div className="lga-container py-24 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
           <div>
@@ -308,11 +302,8 @@ export function ComoTrabajamos() {
     <ol className="border-t border-line">
       {estudio.comoTrabajamos.map((paso) => (
         <li key={paso.titulo} data-anim="up" className="border-b border-line py-8 lg:py-9">
-          <h3 className="flex items-center gap-4 text-[length:var(--text-h3)]">
-            <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rotate-45 bg-gold" />
-            {paso.titulo}
-          </h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-slate lg:pl-[26px]">{paso.detalle}</p>
+          <h3 className="text-[length:var(--text-h3)]">{paso.titulo}</h3>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate">{paso.detalle}</p>
         </li>
       ))}
     </ol>

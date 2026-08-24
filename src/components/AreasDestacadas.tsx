@@ -60,7 +60,7 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
       <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
       <div className="relative flex flex-col items-start gap-4">
-        <span aria-hidden="true" className="h-[7px] w-[7px] rotate-45 bg-gold" />
+        <span aria-hidden="true" className="h-px w-10 bg-gold" />
 
         <h3
           className={`text-white ${
