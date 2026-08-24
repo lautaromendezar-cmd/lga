@@ -1,0 +1,29 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# next
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# produccion
+*.tsbuildinfo
+
+# entorno
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# material fuente del cliente (no se versiona: pesa y es interno)
+/_material/

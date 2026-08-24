@@ -1,0 +1,126 @@
+import type { Area } from '../types';
+
+/**
+ * Ángulo: el contraste entre un problema viejo y una solución rápida.
+ * El cliente llega cuando hace meses que no le pagan los alimentos o no lo dejan
+ * ver al hijo. Los ganchos son la consulta sin cargo en alimentos y el plan de pago.
+ */
+export const familia: Area = {
+  slug: 'familia',
+  nombre: 'Familia',
+  indice: '02',
+  publicada: true,
+
+  title: 'Abogados de familia en CABA y Provincia | Alimentos, régimen de comunicación y divorcio',
+  description:
+    'Alimentos, régimen de comunicación, divorcio, cuidado personal y violencia intrafamiliar. La consulta por alimentos no se cobra y el resto se financia en 5 o 6 cuotas. La mayoría se resuelve en mediación.',
+  keywords: [
+    'abogado de familia caba',
+    'abogado de alimentos',
+    'juicio de alimentos cuota',
+    'régimen de comunicación audiencia',
+    'abogado divorcio buenos aires',
+    'no me dejan ver a mi hijo',
+    'no me pasan la cuota alimentaria',
+    'abogado cuidado personal',
+    'violencia intrafamiliar abogado',
+    'rectificación de partidas',
+  ],
+
+  h1: 'Abogados de familia: alimentos, régimen de comunicación y divorcio',
+  entrada:
+    'Casi nadie nos llama la primera semana. Nos llaman cuando hace meses que no les pagan los alimentos, cuando hace tiempo que no ven al hijo, o cuando la sucesión lleva diez años sin moverse. El problema es viejo. El expediente no tiene por qué serlo.',
+  resumen:
+    'Alimentos, régimen de comunicación y divorcio. Consulta sin cargo en alimentos y plan de pago en el resto.',
+  urgencia: null,
+  imagen: '/images/generated/area-familia.webp',
+  imagenAlt: '',
+
+  casos: [
+    'Alimentos',
+    'Régimen de comunicación',
+    'Divorcio',
+    'Adopciones',
+    'Tutela',
+    'Violencia intrafamiliar',
+    'Cuidado personal',
+    'Rectificación de partidas',
+  ],
+  casosNota:
+    'Dentro de familia tomamos todo. No hay temas que dejemos afuera por lo que implican.',
+
+  comoLlega: {
+    titulo: 'Cómo llega la mayoría de nuestros clientes',
+    parrafos: [
+      'Llegan por recomendación de un conocido o por publicidad, y casi siempre con el problema ya cronificado: hace mucho tiempo que la situación viene igual.',
+      'Que no le pagan los alimentos. Que no lo dejan ver al nene. Que se quiere divorciar y lo quiere resuelto para ayer. Que la sucesión lleva más de diez años sin moverse.',
+      'Todos esos casos tienen algo en común: cuanto antes se presenta el escrito, antes empieza a correr el reloj del juzgado. Por eso lo primero que hacemos no es analizar, es presentar.',
+    ],
+  },
+
+  primeras48: [
+    {
+      titulo: 'Te pedimos la documentación',
+      detalle:
+        'Te decimos exactamente qué papeles necesitamos y para qué sirve cada uno. Nada de listas genéricas: sólo lo que hace falta para tu caso.',
+    },
+    {
+      titulo: 'Pedimos fecha de mediación',
+      detalle:
+        'No esperamos a tener la carpeta perfecta para arrancar. Se solicita la fecha en cuanto están los elementos mínimos, porque la fecha que se pide hoy es la audiencia que se hace antes.',
+    },
+    {
+      titulo: 'Te decimos qué esperar',
+      detalle:
+        'Cómo suele moverse un expediente como el tuyo y en qué instancias necesitamos que estés presente.',
+    },
+  ],
+
+  diferencial: {
+    titulo: 'La rapidez con la que se mueve el expediente',
+    parrafos: [
+      'Es lo que nos diferencia en familia y es lo más difícil de encontrar: expedientes que avanzan. La mayoría de los casos de familia no se traban en la ley, se traban en el tiempo muerto entre un escrito y el siguiente.',
+      'Por lo general arreglamos en mediación, no en juicio. Eso no es una postura ideológica: es que un acuerdo homologado en mediación llega meses o años antes que una sentencia, y en alimentos o en régimen de comunicación esos meses son concretos.',
+      'Y todas las semanas te llega una actualización, aunque la novedad sea que todavía no hay novedad.',
+    ],
+  },
+
+  caso: null,
+
+  faq: [
+    {
+      pregunta: '¿Hay plan de pago?',
+      respuesta:
+        'Sí. En familia damos a pagar los honorarios en 5 o 6 cuotas. El esquema concreto lo definimos en la primera consulta, sobre tu caso y no sobre un promedio.',
+    },
+    {
+      pregunta: '¿La primera consulta se cobra?',
+      respuesta:
+        'En alimentos, no. Es la única excepción del estudio: los casos de alimentos se consultan sin cargo. En el resto de los temas de familia la primera consulta es paga.',
+    },
+    {
+      pregunta: '¿Cuánto va a tardar en fijarse la audiencia del régimen de comunicación?',
+      respuesta:
+        'El plazo lo maneja el juzgado y varía mucho según cuál intervenga, así que no vamos a inventarte una fecha. Lo que sí depende de nosotros es cuándo se presenta el pedido, y ahí no perdemos días: se solicita fecha de mediación apenas están los elementos mínimos.',
+    },
+    {
+      pregunta: '¿Los honorarios los paga el otro progenitor?',
+      respuesta:
+        'Es una de las preguntas que más se repite. La respuesta depende de cómo termine el expediente y de cómo se resuelvan o se acuerden las costas, así que no es algo que se pueda contestar de antemano sin ver el caso. Te lo explicamos en la primera consulta, junto con el esquema de cuotas.',
+    },
+    {
+      pregunta: '¿Todo termina en juicio?',
+      respuesta:
+        'En familia, por lo general no: la mayoría de los casos se resuelven en mediación. Un acuerdo homologado tiene la misma fuerza que una sentencia y llega mucho antes.',
+    },
+  ],
+
+  whatsappMensaje:
+    'Hola, quería hacer una consulta por un tema de familia. Les cuento mi situación:',
+  cta: {
+    titulo: 'Contanos desde cuándo viene el problema',
+    texto:
+      'Escribinos por WhatsApp y contanos qué está pasando y hace cuánto. Si es un caso de alimentos, la primera consulta no se cobra.',
+    boton: 'Consultar por WhatsApp',
+  },
+};

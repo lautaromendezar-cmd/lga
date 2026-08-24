@@ -1,0 +1,158 @@
+import { areasPublicadas } from './areas';
+
+/** URL canónica. Se puede sobreescribir por entorno sin tocar el código. */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.legalgroupabogados.com.ar'
+).replace(/\/$/, '');
+
+export const nav = [
+  { href: '/', label: 'Inicio' },
+  ...areasPublicadas.map((a) => ({ href: `/${a.slug}`, label: a.nombre })),
+  { href: '/estudio', label: 'El estudio' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+/** Copy del home. Todo lo de acá es verificable contra el cuestionario. */
+export const home = {
+  title: 'Legal Group Abogados | Estudio jurídico en CABA y Provincia de Buenos Aires',
+  description:
+    'Estudio jurídico en Puerto Madero, CABA. Penal, familia y civil en CABA, Provincia de Buenos Aires y fuero federal. Cuatro abogados trabajan cada causa, seguimiento semanal y guardia fuera de horario en penal.',
+  keywords: [
+    'estudio jurídico caba',
+    'abogados puerto madero',
+    'legal group abogados',
+    'estudio jurídico provincia de buenos aires',
+    'abogados fuero federal',
+    'consulta con abogado por videollamada',
+  ],
+
+  hero: {
+    /** El H1 dice algo verificable: cuatro abogados por causa. */
+    titulo: 'Cuatro abogados trabajan tu causa. No uno.',
+    entrada:
+      'Estudio jurídico en CABA y Provincia de Buenos Aires. Penal, familia y civil, con una actualización del expediente todas las semanas y guardia fuera de horario cuando hay una detención.',
+    ctaPrimario: 'Consultar por WhatsApp',
+    ctaSecundario: 'Ver las áreas',
+    mensajeWhatsapp: 'Hola, quería hacer una consulta con el estudio.',
+  },
+
+  /** Barra de credibilidad, debajo del hero. Sólo datos duros. */
+  credibilidad: [
+    { valor: 'CABA · Provincia · Federal', etiqueta: 'Fueros en los que litigamos' },
+    { valor: 'Presencial y videollamada', etiqueta: 'Modalidad de atención' },
+    { valor: 'Lunes a viernes, 10 a 18 h', etiqueta: 'Horario de atención' },
+    { valor: 'Guardia en penal', etiqueta: 'Fuera de horario' },
+  ],
+
+  areasSeccion: {
+    indice: '01',
+    titulo: 'Áreas de práctica',
+    entrada:
+      'Tres áreas y un mismo criterio: los cuatro abogados del estudio intervienen en cada causa, sin importar el fuero.',
+  },
+
+  trabajoSeccion: {
+    indice: '02',
+    titulo: 'Cómo trabajamos',
+    entrada:
+      'Lo que la mayoría de las webs de estudios no dice: cuánto cuesta la consulta, qué pasa el primer día y cada cuánto te enteramos.',
+  },
+
+  equipoSeccion: {
+    indice: '03',
+    titulo: 'El equipo',
+    entrada:
+      'Legal Group Abogados es la fusión de dos estudios jurídicos. Somos cuatro y trabajamos las causas en conjunto.',
+    cta: 'Conocer el estudio',
+  },
+
+  casoSeccion: {
+    indice: '04',
+    titulo: 'Un caso',
+  },
+
+  faqSeccion: {
+    indice: '05',
+    titulo: 'Preguntas frecuentes',
+    entrada: 'Las dudas que frenan a alguien antes de escribir.',
+  },
+
+  ctaFinal: {
+    titulo: 'Contanos qué te está pasando',
+    texto:
+      'Escribinos por WhatsApp. Te decimos si es un caso que podemos tomar, en qué fuero tramita y cómo sería el esquema de honorarios, antes de que asumas ningún compromiso.',
+    boton: 'Escribir por WhatsApp',
+  },
+};
+
+/** Aviso legal. Requerido por Google Ads para anunciar servicios profesionales. */
+export const avisoLegal = {
+  title: 'Aviso legal y política de privacidad | Legal Group Abogados',
+  description:
+    'Aviso legal, condiciones de uso y política de privacidad del sitio de Legal Group Abogados.',
+  actualizado: 'agosto de 2026',
+  bloques: [
+    {
+      titulo: 'Titular del sitio',
+      parrafos: [
+        'Este sitio pertenece a Legal Group Abogados, estudio jurídico con domicilio en Av. Alicia Moreau de Justo 846, Ciudad Autónoma de Buenos Aires, República Argentina.',
+        'Los datos de matrícula y colegio profesional de cada integrante del estudio están publicados en la página del estudio. {{FALTA: matrículas de los cuatro profesionales}}',
+      ],
+    },
+    {
+      titulo: 'Alcance de la información publicada',
+      parrafos: [
+        'El contenido de este sitio tiene finalidad informativa. No constituye asesoramiento legal ni genera relación profesional entre quien lo lee y el estudio.',
+        'Ninguna consulta enviada por este sitio, por WhatsApp o por teléfono genera por sí sola una relación de abogado y cliente. Esa relación se formaliza únicamente por acuerdo expreso entre las partes.',
+        'Los resultados obtenidos en casos anteriores no garantizan ni anticipan resultados en casos futuros. Cada caso depende de sus propias circunstancias, del fuero interviniente y de la prueba disponible.',
+      ],
+    },
+    {
+      titulo: 'Publicidad de servicios jurídicos',
+      parrafos: [
+        'Este sitio se publica en cumplimiento de las normas de ética profesional aplicables a la publicidad de servicios jurídicos en la República Argentina. No contiene promesas de resultado, comparaciones con otros profesionales ni ofrecimientos que puedan inducir a error.',
+      ],
+    },
+    {
+      titulo: 'Datos personales',
+      parrafos: [
+        'Este sitio no tiene formularios ni base de datos propia: no almacenamos información de los visitantes en un servidor del estudio.',
+        'El contacto se realiza a través de WhatsApp y de llamada telefónica. Los datos que compartas por esos medios quedan sujetos a las políticas de privacidad de los servicios correspondientes y son tratados por el estudio con la confidencialidad propia del secreto profesional.',
+        'Podés solicitar en cualquier momento el acceso, la rectificación o la supresión de los datos que hayas compartido con el estudio, escribiendo por los canales de contacto publicados.',
+        'La Agencia de Acceso a la Información Pública, en su carácter de órgano de control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.',
+      ],
+    },
+    {
+      titulo: 'Cookies y medición',
+      parrafos: [
+        'Este sitio puede utilizar cookies y tecnologías de medición de terceros, como Google Analytics y Google Ads, con el fin de entender cómo se navega el sitio y medir el rendimiento de las campañas publicitarias.',
+        'Esas herramientas registran datos de navegación de forma agregada. Podés bloquear o eliminar las cookies desde la configuración de tu navegador; el sitio sigue funcionando igual sin ellas.',
+      ],
+    },
+    {
+      titulo: 'Propiedad intelectual',
+      parrafos: [
+        'Los textos, el logotipo, las fotografías y el diseño de este sitio son propiedad de Legal Group Abogados y no pueden reproducirse sin autorización.',
+      ],
+    },
+  ],
+};
+
+export const contacto = {
+  title: 'Contacto | Legal Group Abogados en Puerto Madero, CABA',
+  description:
+    'Av. Alicia Moreau de Justo 846, CABA. Lunes a viernes de 10 a 18 h, con guardia fuera de horario en penal. Atención presencial y por videollamada. WhatsApp 11 3019-4545.',
+  h1: 'Escribinos por WhatsApp o vení al estudio',
+  entrada:
+    'El canal que preferimos es WhatsApp: es el más rápido y el que efectivamente miramos. Si querés venir al estudio, avisanos antes así coordinamos el horario.',
+  mensajeWhatsapp: 'Hola, quería coordinar una consulta con el estudio.',
+};
+
+export const estudioPagina = {
+  title: 'El estudio y el equipo | Legal Group Abogados',
+  description:
+    'Legal Group Abogados es la fusión de dos estudios jurídicos. Cuatro abogados que trabajan cada causa en conjunto, en CABA, Provincia de Buenos Aires y fuero federal.',
+  h1: 'Un estudio nuevo, con cuatro abogados que no lo son',
+  entrada:
+    'Legal Group Abogados nació de la fusión de dos estudios jurídicos. Preferimos decirlo antes de que lo preguntes: el estudio es nuevo, la experiencia de quienes lo integran no.',
+};
