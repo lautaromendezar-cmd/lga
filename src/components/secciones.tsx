@@ -29,6 +29,7 @@ export function Hero({
   acciones,
   pie,
   compacto = false,
+  grande = false,
 }: {
   eyebrow?: string;
   h1: string;
@@ -43,6 +44,9 @@ export function Hero({
   pie?: ReactNode;
   /** Los heros internos no ocupan la pantalla entera. */
   compacto?: boolean;
+  /** Sólo el home: el H1 es corto y se banca la escala display. Los H1 de las
+      áreas llevan la keyword y son más largos: a esa escala se harían 4 líneas. */
+  grande?: boolean;
 }) {
   return (
     <HeroReveal>
@@ -122,7 +126,9 @@ export function Hero({
 
           <h1
             data-hero-titulo
-            className="max-w-[18ch] text-[length:var(--text-h1)] text-white"
+            className={`max-w-[18ch] text-white ${
+              grande ? 'text-[length:var(--text-display)]' : 'text-[length:var(--text-h1)]'
+            }`}
           >
             {h1}
           </h1>
@@ -169,7 +175,7 @@ export function BarraCredibilidad({
   items: readonly { valor: string; etiqueta: string }[];
 }) {
   return (
-    <section aria-label="Datos del estudio" className="border-b border-line bg-bone">
+    <section aria-label="Datos del estudio" className="lga-trama-clara border-b border-line bg-bone">
       <div className="lga-container">
         <dl className="grid divide-y divide-[--color-line] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
           {items.map((item, i) => (
@@ -264,7 +270,7 @@ export function BloqueCta({
 export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
   if (!caso) return null;
   return (
-    <section className="border-y border-line bg-bone">
+    <section className="lga-trama-clara border-y border-line bg-bone">
       <div className="lga-container py-24 lg:py-32">
         <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
           <div>

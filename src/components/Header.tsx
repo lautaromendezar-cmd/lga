@@ -198,15 +198,15 @@ export function Header() {
       >
         <nav aria-label="Menú" className="lga-container">
           <ul className="flex flex-col gap-1">
-            {nav.map((item, i) => (
+            {nav.map((item) => (
               <li key={item.href} className="overflow-hidden">
                 <Link
                   href={item.href}
                   data-menu-item
                   tabIndex={abierto ? 0 : -1}
-                  className="flex items-baseline gap-5 py-2 lga-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
+                  className="flex items-center gap-5 py-2 lga-display text-[clamp(2rem,10vw,3.25rem)] text-white transition-colors hover:text-gold"
                 >
-                  <span className="lga-index shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <span aria-hidden="true" className="h-[7px] w-[7px] shrink-0 rotate-45 bg-gold" />
                   {item.label}
                 </Link>
               </li>

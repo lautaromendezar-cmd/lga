@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { inter, krub } from '@/lib/fonts';
+import { archivo, krub } from '@/lib/fonts';
 import { GTM_ID } from '@/lib/tracking';
 import { home } from '@/data/sitio';
 import { SITE_URL } from '@/lib/site-url';
@@ -92,7 +92,7 @@ const SCRIPT_ARRANQUE = `(function(){
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={`${inter.variable} ${krub.variable}`}>
+    <html lang="es-AR" className={`${archivo.variable} ${krub.variable}`}>
       <body>
         {/* Primer nodo del body: corre antes de que se parsee el contenido. */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_ARRANQUE }} />

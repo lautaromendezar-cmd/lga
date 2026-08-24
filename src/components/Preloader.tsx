@@ -193,11 +193,11 @@ export function Preloader() {
         </g>
 
         {/* La firma sí es texto: es la única parte del lockup que se lee como
-            palabra y no como marca. Va en la Inter del sitio, en bold y muy
-            espaciada, que es como está armada la firma del logo original.
-            Los cuerpos son chicos a propósito: Inter en mayúsculas es bastante
-            más ancha que la serif que había antes, y con 30px "LEGAL GROUP" se
-            salía del viewBox y se comía la L y la P. */}
+            palabra y no como marca. Va en la fuente display del sitio (hoy
+            Archivo), en bold y muy espaciada, que es como está armada la firma
+            del logo original. Los cuerpos son chicos a propósito: una grotesca
+            en mayúsculas es bastante más ancha que una serif, y con 30px
+            "LEGAL GROUP" se salía del viewBox y se comía la L y la P. */}
         <g data-firma fill="#FFFFFF" fontFamily="var(--font-display), sans-serif" fontWeight="700">
           <text x="120" y="312" fontSize="22" textAnchor="middle" style={{ letterSpacing: '0.2em' }}>
             {'LEGAL GROUP'.split('').map((c, i) => (

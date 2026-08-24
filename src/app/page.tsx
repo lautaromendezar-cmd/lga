@@ -44,6 +44,7 @@ export default function Home() {
         imagen="/images/hero-puerto-madero.webp"
         video="/video/puerto-madero.mp4"
         prioridad
+        grande
         acciones={
           <>
             <span data-hero-cta className="inline-block">
@@ -103,7 +104,7 @@ export default function Home() {
       </section>
 
       {/* Equipo */}
-      <section aria-labelledby="equipo-titulo" className="border-t border-line bg-bone">
+      <section aria-labelledby="equipo-titulo" className="lga-trama-clara border-t border-line bg-bone">
         <div className="lga-container py-24 lg:py-32">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <EncabezadoSeccion

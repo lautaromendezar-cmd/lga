@@ -10,7 +10,7 @@ import type { Faq as FaqItem } from '@/data/types';
 /* ------------------------------------------------------------------ */
 
 const BASE_BOTON =
-  'group relative inline-flex items-center gap-3 px-8 py-[1.1rem] font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 rounded-xs';
+  'group relative inline-flex items-center gap-3 px-8 py-[1.1rem] font-display text-[0.78rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 rounded-xs active:translate-y-[1px]';
 
 const VARIANTES = {
   /** CTA principal sobre fondo claro. */

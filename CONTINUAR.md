@@ -82,9 +82,14 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 
 ### Diseño
 
-- **Tipografía: Inter (títulos y UI) + Krub (cuerpo).** Se cambió a pedido tuyo:
-  Cormorant Garamond leía como plantilla. La regla del par: lo que se *lee* de
-  corrido va en Krub, lo que se *usa* (botón, rótulo, navegación) va en Inter.
+- **Tipografía: Archivo (títulos y UI, semi-expandida en titulares) + Krub
+  (cuerpo).** Historia: Cormorant Garamond leía como plantilla → Inter → Archivo
+  (24/8/2026, pase con `redesign-existing-projects`: Inter era lo que hacía leer
+  el sitio como genérico). Archivo entra por `next/font/google` pero se sirve
+  self-hosted desde el build; el eje `wdth` va en 112 vía
+  `font-variation-settings` en los h1-h4 y `.lga-display` (la UI chica queda en
+  ancho normal). La regla del par sigue: lo que se *lee* de corrido va en Krub,
+  lo que se *usa* (botón, rótulo, navegación) va en Archivo.
 - **Paleta del logo real**, con los contrastes calculados. Hay **tres dorados**
   porque `#C8973F` da 2,5:1 sobre blanco y no sirve como color de texto.
 - **El isologo son paths SVG**, no texto. Antes dependía de la fuente del sitio,
@@ -98,6 +103,13 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   marcador), "Cómo trabajamos" pasó de tres tarjetas iguales a lista vertical,
   y la entrada del hero bajó de ~30 a ~23 palabras. Cero em-dashes en texto
   visible (salvo el guion de dato pendiente, que es deliberado).
+- **Pase de pulido con `redesign-existing-projects` (mismo día):** Inter →
+  Archivo semi-expandida (ver Tipografía), H1 del home a escala display (prop
+  `grande` del Hero; los H1 de área quedan en h1 porque llevan la keyword y son
+  largos), trama de puntos clara (`.lga-trama-clara`) en las secciones bone
+  (credibilidad, equipo, caso), feedback táctil `active:translate-y-[1px]` en
+  los botones, y el menú mobile perdió su numeración 01/02 (rombo dorado en su
+  lugar).
 - **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
 - Seis texturas de fondo generadas con IA, con sus prompts en
   `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el
