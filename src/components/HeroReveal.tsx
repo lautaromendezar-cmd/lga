@@ -38,16 +38,21 @@ export function HeroReveal({ children }: { children: ReactNode }) {
       const palabras = titulo ? partirEnPalabras(titulo) : [];
       gsap.set(palabras, { yPercent: 108 });
       gsap.set(titulo ?? [], { opacity: 1 });
-      gsap.set(q('[data-hero-sub], [data-hero-cta], [data-hero-dato]'), { opacity: 0, y: 26 });
+
+      // Nada de opacidad acá: estos elementos ya están pintados desde el CSS y
+      // sólo se desplazan. Es lo que mantiene el LCP en ~0,5 s en vez de
+      // atarlo a que termine el preloader. El desplazamiento inicial también
+      // lo pone el CSS, así que no hay salto entre el primer paint y el tween.
+      gsap.set(q('[data-hero-sub], [data-hero-cta], [data-hero-dato]'), { y: 26 });
 
       let tl: gsap.core.Timeline | null = null;
 
       esperarPreloader().then(() => {
         tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
         tl.to(palabras, { yPercent: 0, duration: 1.15, stagger: 0.055 })
-          .to(q('[data-hero-sub]'), { opacity: 1, y: 0, duration: 0.9 }, 0.35)
-          .to(q('[data-hero-cta]'), { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.5)
-          .to(q('[data-hero-dato]'), { opacity: 1, y: 0, duration: 0.8, stagger: 0.06 }, 0.62);
+          .to(q('[data-hero-sub]'), { y: 0, duration: 0.9 }, 0.35)
+          .to(q('[data-hero-cta]'), { y: 0, duration: 0.8, stagger: 0.08 }, 0.5)
+          .to(q('[data-hero-dato]'), { y: 0, duration: 0.8, stagger: 0.06 }, 0.62);
       });
 
       // Parallax del fondo: se mueve la mitad que el scroll.

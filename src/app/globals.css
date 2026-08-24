@@ -360,19 +360,35 @@ html.preloader-on body {
    Mismo criterio que los reveals: lo oculta la clase `js-anim`, que la
    pone el script del <head>. Si ese script no corre, o si corre su
    respaldo a los 3,5 s, el hero está visible. Nunca al revés.
+
+   OJO con el LCP. Sólo el H1 arranca en opacity 0, y por un motivo
+   concreto: el JS lo parte en palabras dentro de cajas con overflow
+   hidden, y sin ocultarlo antes se ve un parpadeo del título entero.
+
+   El resto del hero se mueve SÓLO con transform, nunca con opacidad.
+   Un elemento en opacity 0 no cuenta como pintado, así que si la bajada
+   del hero esperara a la animación, el LCP se iría a donde termine el
+   preloader. Medido: con la bajada en opacity 0 el LCP de /penal era
+   2608 ms; pintándola de entrada, ~500 ms. El preloader tapa igual todo
+   esto durante su animación, así que no se pierde nada visualmente.
    ------------------------------------------------------------------ */
-html.js-anim [data-hero-titulo],
-html.js-anim [data-hero-sub],
-html.js-anim [data-hero-cta],
-html.js-anim [data-hero-dato] {
+html.js-anim [data-hero-titulo] {
   opacity: 0;
 }
 
+html.js-anim [data-hero-sub],
+html.js-anim [data-hero-cta],
+html.js-anim [data-hero-dato] {
+  transform: translateY(26px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html.js-anim [data-hero-titulo],
+  html.js-anim [data-hero-titulo] {
+    opacity: 1;
+  }
   html.js-anim [data-hero-sub],
   html.js-anim [data-hero-cta],
   html.js-anim [data-hero-dato] {
-    opacity: 1;
+    transform: none;
   }
 }
