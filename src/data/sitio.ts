@@ -1,9 +1,8 @@
 import { areasPublicadas } from './areas';
 
-/** URL canónica. Se puede sobreescribir por entorno sin tocar el código. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.legalgroupabogados.com.ar'
-).replace(/\/$/, '');
+// La URL canónica NO vive acá: este archivo lo importa el Header (cliente) por
+// `nav`, así que termina entero en el bundle del navegador. Está en
+// `src/lib/site-url.ts`, que sólo importan Server Components.
 
 export const nav = [
   { href: '/', label: 'Inicio' },

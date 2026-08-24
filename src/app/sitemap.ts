@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/data/sitio';
+import { SITE_URL } from '@/lib/site-url';
 import { areasPublicadas } from '@/data/areas';
 
 /**

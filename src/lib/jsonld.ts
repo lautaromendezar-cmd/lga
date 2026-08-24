@@ -1,7 +1,7 @@
 import { estudio } from '@/data/estudio';
 import { equipo } from '@/data/equipo';
 import { areasPublicadas } from '@/data/areas';
-import { SITE_URL } from '@/data/sitio';
+import { SITE_URL } from '@/lib/site-url';
 import type { Faq, Profesional } from '@/data/types';
 
 const esFalta = (v: string) => v.startsWith('{{FALTA');

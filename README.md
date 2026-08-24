@@ -95,10 +95,20 @@ desarrollo). Ninguna es obligatoria: sin ellas el sitio compila y funciona.
 | Variable | Para qué | Si falta |
 | --- | --- | --- |
 | `NEXT_PUBLIC_GTM_ID` | ID del contenedor de Google Tag Manager (`GTM-XXXXXXX`) | No se inyecta GTM y `trackEvent()` no hace nada |
-| `NEXT_PUBLIC_SITE_URL` | URL canónica, sin barra final | Usa `https://www.legalgroupabogados.com.ar` |
+| `NEXT_PUBLIC_SITE_URL` | URL canónica, sin barra final | Usa el dominio de producción del proyecto en Vercel; si tampoco está, `https://www.legalgroupabogados.com.ar` |
 
 **No hay ningún ID hardcodeado en el código.** Si el estudio cambia de cuenta de
 Ads o de contenedor, se cambia la variable y se redespliega.
+
+> **En Vercel: o le ponés un valor real a `NEXT_PUBLIC_SITE_URL`, o no crees la
+> variable.** Crearla vacía equivale a `""`, y eso ya volteó un deploy:
+> `new URL('')` tira `ERR_INVALID_URL` y el build muere en `/_not-found`.
+>
+> El resolvedor está en [`src/lib/site-url.ts`](./src/lib/site-url.ts) y ahora
+> aguanta cualquier valor sin tirar. El orden es: la variable, si trae algo
+> parseable → el dominio de producción del proyecto en Vercel → el dominio
+> previsto. Ese orden importa: mientras el dominio del estudio no exista, un
+> canonical al `.vercel.app` es mejor que uno a un dominio que no resuelve.
 
 ---
 
