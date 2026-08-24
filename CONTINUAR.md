@@ -1,12 +1,24 @@
 # Continuar desde otra máquina
 
-Estado al **24 de agosto de 2026**. Este archivo es el punto de entrada: leelo
-antes que el README.
+Estado al **24 de agosto de 2026, fin del día**. Este archivo es el punto de
+entrada: leelo antes que el README.
 
 - **Repo:** https://github.com/lautaromendezar-cmd/lga — rama `main`, **público**
 - **Online:** https://lga-beta.vercel.app (Vercel, proyecto `lga`, push a `main` redespliega)
-- **Local:** `Desktop/Claude/lga-group`
+- **Local:** `Desktop/Claude/lga-group` en la PC original; `Desktop/Claude/lga` en la otra
 - **Cliente:** Legal Group Abogados (LGA), estudio jurídico en Puerto Madero, CABA
+
+**Lo último que pasó (24/8, sesión completa):** rediseño visual en 7 commits
+(`70ef04a` → `f1da16a`), guiado por las skills `design-taste-frontend` y
+`redesign-existing-projects` más cinco rondas de devolución de Lautaro. El
+detalle está abajo en "Diseño", tanda por tanda. Resumen brutal: Satoshi en
+vez de Inter, gris en vez de crema, sin pin horizontal, sin marquee, sin
+cursor custom, sin numeración de secciones, sin rombos decorativos, sin trama
+sobre claro, preloader a ~1,4 s, home y páginas internas con los mismos
+patrones (grilla asimétrica de áreas, splits con encabezado sticky, FAQ en
+dos columnas). Cada tanda pasó los 191 chequeos y está deployada. **El diseño
+está completo y consistente**; lo que falta es contenido del cliente
+(PENDIENTES.md) e infraestructura (GTM, dominio, Search Console).
 
 ---
 
@@ -224,6 +236,10 @@ reporta fallos que ya arreglaste. Va `taskkill /T`. Síntoma: el build dice
 
 **No uses el puerto 3000**: suele estar ocupado por el preview de otro proyecto.
 `npm run check` usa el 3210.
+
+**`npm run check` puede fallar en frío** con "No levantó el servidor en el
+puerto 3210" si el build no está cacheado (la primera vez en una máquina
+nueva). Corré `npm run build` primero, o simplemente reintentá.
 
 **El preloader se llevaba el LCP.** Revelar el hero con `opacity: 0 → 1` después
 del preloader ata el LCP al preloader: un elemento transparente no cuenta como
