@@ -6,7 +6,7 @@ import { equipo } from '@/data/equipo';
 import { personaJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero, BloqueCta, ComoTrabajamos } from '@/components/secciones';
-import { EncabezadoSeccion, Pendiente, esPendiente, MarqueeFueros } from '@/components/ui';
+import { EncabezadoSeccion, Pendiente, esPendiente } from '@/components/ui';
 import { CtaSticky } from '@/components/CtaSticky';
 import { Footer } from '@/components/Footer';
 
@@ -50,8 +50,6 @@ export default function PaginaEstudio() {
           </div>
         </div>
       </section>
-
-      <MarqueeFueros />
 
       {/* Equipo, en fichas completas */}
       <section aria-labelledby="equipo-titulo" className="border-b border-line bg-bone">

@@ -10,12 +10,17 @@
    Contraste (calculado, no estimado, sobre WCAG 2.1):
      ink / white .............. 19.0 : 1
      slate / white ............  8.8 : 1
-     slate / bone .............  7.9 : 1
+     slate / bone .............  8.0 : 1
      gold / ink ...............  7.2 : 1   ← el dorado SÓLO respira sobre negro
      gold / white .............  2.5 : 1   ← NO es color de texto sobre blanco
      gold-d / white ...........  3.8 : 1   ← alcanza para texto grande (≥24px)
      gold-ink / white .........  5.2 : 1   ← el único dorado apto para texto chico
-     gold-ink / bone ..........  4.6 : 1
+     gold-ink / bone ..........  4.9 : 1
+
+   `bone` ya no es crema: es un gris neutro apenas tintado (#f4f4f5). El crema
+   original (#f5f3ef) le parecía sucio a Lautaro contra el blanco. El nombre
+   del token se mantiene para no tocar cuarenta clases. `line` acompañó el
+   cambio: de beige (#e4e1db) a gris neutro (#e4e4e7).
 
    Por eso hay tres dorados y no uno: `gold` es acento gráfico (líneas,
    bordes, rombos, números), `gold-d` es hover y texto grande, y `gold-ink`
@@ -23,20 +28,19 @@
    ------------------------------------------------------------------ */
 @theme {
   --color-white: #ffffff;
-  --color-bone: #f5f3ef;
+  --color-bone: #f4f4f5;
   --color-ink: #101012;
   --color-ink-soft: #1c1b19;
   --color-slate: #4a4a4f;
-  --color-line: #e4e1db;
+  --color-line: #e4e4e7;
   --color-line-dark: #2a2a2d;
   --color-gold: #c8973f;
   --color-gold-d: #a87b2c;
   --color-gold-ink: #8a6420;
 
-  /* Archivo para títulos y UI, Krub para el cuerpo de texto.
-     El contraste no lo da una serif: lo dan el peso, la escala, el tracking y
-     el ancho (los titulares van semi-expandidos, la UI chica en ancho normal). */
-  --font-display: var(--font-archivo), 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Satoshi para títulos y UI, Krub para el cuerpo de texto.
+     El contraste no lo da una serif: lo dan el peso, la escala y el tracking. */
+  --font-display: var(--font-satoshi), 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: var(--font-krub), 'Krub', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Escala tipográfica fluida. Los títulos usan clamp para no depender de
@@ -94,25 +98,24 @@
     font-feature-settings: 'kern' 1;
   }
 
-  /* Archivo en bold y semi-expandida (eje wdth de la variable): es lo que le
-     da aplomo institucional al titular. El tracking va menos cerrado que con
-     Inter: una letra ancha con tracking muy negativo se atropella. */
+  /* Satoshi en bold con el tracking apenas cerrado. En una grotesca el
+     tracking por defecto queda suelto a cuerpos grandes; con Satoshi alcanza
+     menos corrección que con Inter. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-variation-settings: 'wdth' 112;
     line-height: 1.06;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
     margin: 0;
   }
 
   h3,
   h4 {
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     line-height: 1.2;
   }
 
@@ -205,7 +208,6 @@
   .lga-display {
     font-family: var(--font-display);
     font-weight: 700;
-    font-variation-settings: 'wdth' 112;
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
@@ -285,29 +287,6 @@ html.preloader-on [data-preloader] {
 /* Mientras el preloader está arriba, el body no scrollea. */
 html.preloader-on body {
   overflow: hidden;
-}
-
-/* ------------------------------------------------------------------
-   Marquee de fueros. CSS puro: sin JS y sin costo en el scroll.
-   ------------------------------------------------------------------ */
-.lga-marquee {
-  display: flex;
-  width: max-content;
-  animation: lga-desplazar 34s linear infinite;
-}
-@keyframes lga-desplazar {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    /* Dos copias idénticas del contenido: al -50% el loop es invisible. */
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lga-marquee {
-    animation: none;
-  }
 }
 
 /* ------------------------------------------------------------------

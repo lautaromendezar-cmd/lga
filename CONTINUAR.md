@@ -117,6 +117,19 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   Component sin GSAP. "Cómo trabajamos" en el home pasó a split con encabezado
   sticky y honorarios como panel bone. La barra de credibilidad destaca la
   guardia (flag `destacada` en los datos).
+- **Overhaul visual, tanda 3 — correcciones de Lautaro sobre la 2 (mismo
+  día):** Archivo no convenció ("no me gusta el estilo y me parece enorme") →
+  **Satoshi variable** (self-hosted, `public/fonts/satoshi-var.woff2`,
+  licencia Fontshare) y las escalas grandes se revirtieron (hero y CTA final a
+  su tamaño). Las 4 tarjetas de credibilidad ("feas") son ahora una **tira de
+  una línea** con rombos y etiquetas sr-only. El **marquee de fueros se
+  eliminó del sitio** ("no tiene nada que ver con este tipo de web").
+  `bone` dejó de ser crema: es **gris neutro #f4f4f5** (el token conserva el
+  nombre), `line` acompañó (#e4e4e7), y el home alterna blanco/gris a
+  propósito (áreas y equipo en blanco; cómo trabajamos y caso en gris con
+  borde) para que las secciones no se fundan. Las texturas de los paneles de
+  áreas se ven más (opacity 60, capa más suelta arriba). La línea suelta antes
+  de la FAQ era su border-t: eliminado.
 - **Overhaul visual, tanda 2 (mismo día):** el panel de fotos del equipo lleva
   un marco dorado desfasado detrás (sólo desktop) y la lista de nombres cambió
   el numeral por el rombo (dorado en el activo); la FAQ del home corre

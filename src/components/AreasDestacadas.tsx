@@ -46,13 +46,16 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
           alt=""
           fill
           sizes={grande ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'}
-          className="object-cover opacity-45 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          className="object-cover opacity-60 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           aria-hidden="true"
         />
       )}
+      {/* La capa afloja arriba a propósito: la textura tiene que verse como
+          imagen, no como negro apenas manchado. Abajo sigue opaca porque ahí
+          apoya el texto. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"
+        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"
       />
       <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 

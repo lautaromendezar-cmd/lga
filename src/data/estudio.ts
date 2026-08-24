@@ -41,8 +41,6 @@ export const estudio = {
   cobertura: {
     titulo: 'CABA y Provincia de Buenos Aires',
     fueros: ['Fuero de CABA', 'Fuero de Provincia de Buenos Aires', 'Fuero federal'],
-    /** Marquee dorado del home */
-    fuerosCorto: ['CABA', 'Provincia de Buenos Aires', 'Federal'],
     otrasProvincias:
       'Tomamos casos de otras provincias sólo cuando son federales. En causas ordinarias litigamos donde tenemos matrícula.',
   },

@@ -1,26 +1,24 @@
-import { Archivo } from 'next/font/google';
 import localFont from 'next/font/local';
 
 /**
- * Archivo para títulos y UI, Krub para el cuerpo de texto.
+ * Fuentes self-hosted en /public/fonts. Nada de Google Fonts por CDN: evita un
+ * origen extra en el critical path y una request de terceros.
  *
- * Archivo entra por next/font/google, que la descarga EN EL BUILD y la sirve
- * self-hosted: en producción no hay ninguna request a Google. Es variable en
- * peso y en ancho (eje wdth): los titulares la usan semi-expandida
- * (font-variation-settings en globals.css), la UI chica queda en ancho normal.
+ * Satoshi para títulos y UI (variable: un archivo cubre 300-900), Krub para
+ * el cuerpo. Historia: Cormorant leía como plantilla → Inter era la default de
+ * media web → Archivo semi-expandida no convenció a Lautaro (24/8/2026: "no me
+ * gusta el estilo y me parece enorme"). Satoshi es el punto medio: grotesca
+ * moderna con carácter propio, sin el ancho de Archivo ni la neutralidad
+ * total de Inter. Licencia Fontshare (ITF FFL), libre para uso comercial.
  *
- * Reemplazó a Inter (24/8/2026): Inter es la fuente por defecto de media web
- * y era lo primero que hacía leer el sitio como plantilla. Archivo en bold
- * semi-expandida tiene el aplomo institucional que pide un estudio jurídico.
- *
- * Krub no es variable, así que van dos cortes self-hosted en /public/fonts.
+ * Krub no es variable, así que van dos cortes.
  */
-export const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+export const satoshi = localFont({
+  src: [{ path: '../../public/fonts/satoshi-var.woff2', weight: '300 900', style: 'normal' }],
+  variable: '--font-satoshi',
   display: 'swap',
   fallback: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 });
 
 export const krub = localFont({

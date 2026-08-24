@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Magnetico } from './Magnetico';
 import { WhatsappLink } from './ContactoLinks';
-import { estudio } from '@/data/estudio';
 import type { Faq as FaqItem } from '@/data/types';
 
 /* ------------------------------------------------------------------ */
@@ -148,46 +147,6 @@ export function ListaFaq({ items }: { items: FaqItem[] }) {
           </div>
         </details>
       ))}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Marquee de fueros                                                   */
-/* ------------------------------------------------------------------ */
-
-/**
- * Cinta con los fueros donde litiga el estudio. El contenido se duplica y la
- * animación corre hasta -50%: así el loop no tiene costura. La segunda copia es
- * aria-hidden para que el lector de pantalla no lea todo dos veces.
- */
-export function MarqueeFueros() {
-  const items = estudio.cobertura.fuerosCorto;
-  const fila = (oculto: boolean) => (
-    <div className="flex shrink-0 items-center" aria-hidden={oculto || undefined}>
-      {[0, 1, 2, 3].flatMap((rep) =>
-        items.map((f) => (
-          <span key={`${rep}-${f}`} className="flex items-center whitespace-nowrap">
-            <span className="px-8 lga-display text-[clamp(1.5rem,3.2vw,2.75rem)] text-white">
-              {f}
-            </span>
-            <span
-              aria-hidden="true"
-              className="h-[7px] w-[7px] rotate-45 bg-gold"
-              style={{ borderRadius: '1px' }}
-            />
-          </span>
-        ))
-      )}
-    </div>
-  );
-
-  return (
-    <div className="on-ink overflow-hidden border-y border-line-dark bg-ink py-8">
-      <div className="lga-marquee">
-        {fila(false)}
-        {fila(true)}
-      </div>
     </div>
   );
 }

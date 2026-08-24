@@ -29,7 +29,6 @@ export function Hero({
   acciones,
   pie,
   compacto = false,
-  grande = false,
 }: {
   eyebrow?: string;
   h1: string;
@@ -44,9 +43,6 @@ export function Hero({
   pie?: ReactNode;
   /** Los heros internos no ocupan la pantalla entera. */
   compacto?: boolean;
-  /** Sólo el home: el H1 es corto y se banca la escala display. Los H1 de las
-      áreas llevan la keyword y son más largos: a esa escala se harían 4 líneas. */
-  grande?: boolean;
 }) {
   return (
     <HeroReveal>
@@ -126,9 +122,7 @@ export function Hero({
 
           <h1
             data-hero-titulo
-            className={`max-w-[18ch] text-white ${
-              grande ? 'text-[length:var(--text-display)]' : 'text-[length:var(--text-h1)]'
-            }`}
+            className="max-w-[18ch] text-[length:var(--text-h1)] text-white"
           >
             {h1}
           </h1>
@@ -169,37 +163,34 @@ export function Hero({
 /* Barra de credibilidad                                               */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Tira fina de datos duros bajo el hero. Antes eran cuatro tarjetas en
+ * columnas con etiqueta arriba y valor abajo; a Lautaro le parecían feas y
+ * tenían razón de parecerlo: ocupaban una franja entera para decir cuatro
+ * cosas cortas. Ahora es una sola línea con los valores separados por rombos.
+ * Las etiquetas quedan para lectores de pantalla (sr-only): a la vista, los
+ * valores se explican solos.
+ */
 export function BarraCredibilidad({
   items,
 }: {
   items: readonly { valor: string; etiqueta: string; destacada?: boolean }[];
 }) {
   return (
-    <section aria-label="Datos del estudio" className="lga-trama-clara border-b border-line bg-bone">
+    <section aria-label="Datos del estudio" className="border-b border-line bg-white">
       <div className="lga-container">
-        <dl className="grid divide-y divide-[--color-line] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
-          {items.map((item, i) => (
-            <div
-              key={item.etiqueta}
-              data-anim="up"
-              className={`py-8 lg:py-10 ${
-                i > 0 ? 'sm:border-l sm:border-[--color-line] sm:pl-8' : ''
-              } ${i === 2 ? 'lg:border-l lg:border-[--color-line] lg:pl-8' : ''}`}
-            >
-              <dt className="lga-eyebrow flex items-center gap-2.5">
-                {/* El rombo marca el diferencial (la guardia): cuatro columnas
-                    idénticas dicen "todo pesa igual", y no es cierto. */}
-                {item.destacada && (
-                  <span aria-hidden="true" className="h-[5px] w-[5px] rotate-45 bg-gold" />
-                )}
-                {item.etiqueta}
-              </dt>
-              {/* Cuerpo fluido y `text-balance`: los cuatro valores tienen largos
-                  muy distintos y a 1.5rem fijos uno entraba en una línea, otro en
-                  dos y a "10 a 18 h" le quedaba la "h" sola abajo. Balanceado,
-                  los cuatro bloques quedan parejos. */}
+        <dl className="flex flex-wrap items-center gap-x-9 gap-y-2.5 py-5 lg:py-6">
+          {items.map((item) => (
+            <div key={item.etiqueta} data-anim="up" className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className={`h-[5px] w-[5px] shrink-0 rotate-45 ${
+                  item.destacada ? 'bg-gold' : 'bg-ink/20'
+                }`}
+              />
+              <dt className="sr-only">{item.etiqueta}</dt>
               <dd
-                className={`mt-3 lga-display text-[clamp(1rem,0.86rem+0.48vw,1.3rem)] leading-snug text-balance ${
+                className={`font-display text-[0.92rem] font-semibold ${
                   item.destacada ? 'text-gold-ink' : 'text-ink'
                 }`}
               >
@@ -246,9 +237,7 @@ export function BloqueCta({
 
       <div className="lga-container relative py-24 lg:py-32">
         <div className="max-w-3xl">
-          {/* Escala h1: es el último momento de conversión de la página y tiene
-              que pesar más que cualquier encabezado intermedio. */}
-          <h2 data-anim="up" className="text-[length:var(--text-h1)] text-white">
+          <h2 data-anim="up" className="text-[length:var(--text-h2)] text-white">
             {titulo}
           </h2>
           <p
