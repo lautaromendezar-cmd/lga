@@ -1,0 +1,243 @@
+# Legal Group Abogados
+
+Sitio institucional del estudio jurídico Legal Group Abogados (CABA).
+
+Cada área de práctica es una **landing autónoma**: tiene su H1, su title, su meta
+description, su set de keywords y su mensaje de WhatsApp prellenado, para que
+pueda ser destino de una campaña de Google Ads sin canibalizar a las otras.
+
+---
+
+## Levantar el proyecto
+
+```bash
+npm install
+cp .env.example .env.local     # completar si hace falta
+npm run dev                    # http://localhost:3000
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm start` | Sirve el build |
+| `npm run typecheck` | TypeScript sin emitir |
+| `npm run lint` | ESLint |
+| `npm run check` | **Chequeos automáticos del HTML servido** (ver abajo) |
+| `npm run og` | Regenera las imágenes Open Graph |
+
+### `npm run check`
+
+Levanta el build en el puerto **3210** (el 3000 suele estar ocupado por otro
+proyecto), pide cada página y verifica lo que se rompe sin verse: un solo H1 por
+página, jerarquía de encabezados, canonical, `og:image`, `noindex` donde
+corresponde, JSON-LD que parsee, `alt` en todas las imágenes, que ningún
+`{{FALTA}}` llegue a una página publicada, que el contenido esté en el HTML del
+servidor y no dependa del JS, y que cada área tenga metadata y mensaje de
+WhatsApp propios.
+
+Son 191 chequeos. Si alguno falla, sale con código 1.
+
+---
+
+## Editar el contenido
+
+**Todo el copy vive en `src/data/`.** Los componentes no tienen texto
+hardcodeado: para cambiar una palabra no hace falta abrir un `.tsx`.
+
+```
+src/data/
+├── estudio.ts       Datos del estudio: dirección, contacto, horarios, fueros,
+│                    cómo trabajan, honorarios y la FAQ transversal del home.
+├── equipo.ts        Los cuatro profesionales: nombre, rol, matrícula, bio, foto.
+├── sitio.ts         Navegación, copy del home, aviso legal, contacto, /estudio.
+├── types.ts         Los tipos. Leer esto primero para entender la forma de un área.
+└── areas/
+    ├── penal.ts
+    ├── familia.ts
+    ├── civil.ts
+    ├── previsional.ts
+    └── index.ts     Registro de áreas.
+```
+
+### Agregar un área nueva
+
+1. Copiar `src/data/areas/civil.ts` y adaptarlo.
+2. Sumarlo al array `areas` de `src/data/areas/index.ts`.
+
+Listo: la ruta `/loquesea`, el menú, el footer, el sitemap y el JSON-LD salen
+solos. No hay que duplicar ninguna página.
+
+### Publicar el área previsional
+
+`/previsional` existe como ruta pero está apagada: fuera del menú, fuera del
+sitemap, bloqueada en `robots.txt` y con `noindex`. El cliente no completó esa
+sección del cuestionario.
+
+Para encenderla: reemplazar los `{{FALTA}}` de `src/data/areas/previsional.ts` y
+poner `publicada: true`. Nada más.
+
+### Los `{{FALTA}}`
+
+Cuando un dato no lo pasó el cliente, el valor es la cadena
+`{{FALTA: descripción}}`. En desarrollo se ven resaltados en dorado; en
+producción se renderizan como un guion discreto, así no le aparecen al visitante.
+
+El listado completo está en [`PENDIENTES.md`](./PENDIENTES.md).
+
+---
+
+## Variables de entorno
+
+Configurar en Vercel → Settings → Environment Variables (y en `.env.local` para
+desarrollo). Ninguna es obligatoria: sin ellas el sitio compila y funciona.
+
+| Variable | Para qué | Si falta |
+| --- | --- | --- |
+| `NEXT_PUBLIC_GTM_ID` | ID del contenedor de Google Tag Manager (`GTM-XXXXXXX`) | No se inyecta GTM y `trackEvent()` no hace nada |
+| `NEXT_PUBLIC_SITE_URL` | URL canónica, sin barra final | Usa `https://www.legalgroupabogados.com.ar` |
+
+**No hay ningún ID hardcodeado en el código.** Si el estudio cambia de cuenta de
+Ads o de contenedor, se cambia la variable y se redespliega.
+
+---
+
+## Medición
+
+Todos los clicks de contacto pasan por un único helper, `trackEvent()` en
+[`src/lib/tracking.ts`](./src/lib/tracking.ts), que empuja al `dataLayer` de GTM.
+Los componentes no llaman a `gtag` ni conocen ningún ID.
+
+Cada link de contacto lleva `data-track="whatsapp|tel|mail|instagram"` y dispara
+el evento `contacto_click` con:
+
+| Parámetro | Ejemplo | Para qué sirve |
+| --- | --- | --- |
+| `canal_contacto` | `whatsapp` | Qué canal usó |
+| `area_origen` | `penal` | **De qué landing salió** — es lo que permite optimizar la campaña por área |
+| `ubicacion_cta` | `hero`, `cta-final`, `sticky-mobile`, `header`, `footer` | Qué CTA convirtió |
+
+### Configurar la conversión en GTM
+
+1. Crear un disparador de **evento personalizado** con nombre `contacto_click`.
+2. Crear variables de capa de datos para `canal_contacto`, `area_origen` y
+   `ubicacion_cta`.
+3. Etiqueta de conversión de Google Ads con ese disparador.
+
+> **Ojo con la acción de conversión.** No usar "Clic saliente" como conversión
+> principal: cuenta cualquier link externo, incluido el crédito del pie, e infla
+> los números. Usar el evento `contacto_click` filtrado por `canal_contacto`.
+
+### Atribución de campaña en WhatsApp
+
+`wa.me` no acepta parámetros propios más allá de `text`, así que los UTM de la
+URL de aterrizaje se agregan **dentro del mensaje**, como una línea corta al pie:
+
+```
+Hola, necesito un abogado penalista. …
+
+—
+Ref. web: google / cpc / penal-caba
+```
+
+De esa forma el estudio ve de qué campaña vino cada consulta sin depender de
+ninguna herramienta. Se toman `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid` y
+`msclkid`.
+
+---
+
+## Imágenes
+
+### Fotos del equipo — `public/images/equipo/`
+
+Son las reales que mandó el estudio. Falta la de la Dra. Barraza: mientras tanto
+se muestra un bloque con sus iniciales.
+
+### Texturas de fondo — `public/images/generated/`
+
+Generadas con IA (Higgsfield, Nano Banana Pro). **Ninguna tiene personas y
+ninguna muestra el edificio ni la oficina del estudio**, porque no se puede
+presentar como propio un lugar que no existe ni poner una cara inventada en la
+web de un estudio jurídico.
+
+Los prompts exactos de cada una están en
+[`public/images/generated/MANIFEST.md`](./public/images/generated/MANIFEST.md),
+para poder regenerarlas o reemplazarlas por fotografía real más adelante.
+
+### Open Graph — `public/images/og/`
+
+Se generan con `npm run og`: una plantilla HTML renderizada con Chrome headless a
+1200×630, usando las mismas fuentes self-hosted del sitio.
+
+No se usa `next/og` porque su motor (Satori) no lee `woff2` y habría que meter
+~2 MB de TTF en una función serverless para dibujar seis imágenes que no cambian.
+Así son archivos estáticos, con cero costo en runtime.
+
+Se corre a mano cuando cambia un título o el logo. Si Chrome no está en la ruta
+habitual, definir `CHROME_PATH`.
+
+---
+
+## Decisiones que conviene conocer antes de tocar
+
+### El contenido nunca se oculta desde el CSS base
+
+Los reveals arrancan en `opacity: 0` sólo cuando la clase `js-anim` está en
+`<html>`, y esa clase la pone un script inline en el `<head>` que confirma que
+hay JS y que el visitante no pidió menos movimiento.
+
+Ese mismo script tiene un **respaldo a los 3,5 s**: si la app de React nunca
+montó (error de red, extensión que la rompe), apaga las clases y devuelve la
+página a su estado visible. El respaldo vive ahí y no dentro del bundle, porque
+un respaldo dentro del JS que puede no correr no es un respaldo.
+
+Misma lógica para el preloader: el overlay arranca en `display: none` y sólo lo
+enciende ese script. Si no corre, no hay overlay. Nunca al revés.
+
+### El dorado no es un color de texto sobre blanco
+
+Hay tres dorados y no uno, con el contraste calculado (está en el comentario de
+`src/app/globals.css`):
+
+| Token | Contraste sobre blanco | Para qué |
+| --- | --- | --- |
+| `gold` `#C8973F` | 2,5 : 1 | **Sólo acento gráfico** (líneas, bordes, rombos) y texto sobre negro |
+| `gold-d` `#A87B2C` | 3,8 : 1 | Hover y texto grande (≥ 24 px) |
+| `gold-ink` `#8A6420` | 5,2 : 1 | El único apto para texto chico sobre blanco |
+
+Sobre el negro `ink`, `gold` da 7,2 : 1 y ahí sí se puede usar en cuerpo chico.
+
+### Las páginas son Server Components
+
+Sólo son cliente los componentes que animan o miden. Un CTA a WhatsApp, por
+ejemplo, es un Server Component que compone adentro el link cliente: la página
+no se vuelve cliente por tener un botón.
+
+Toda animación va dentro de `useGSAP` con `scope`, nunca en un `useEffect` con
+`gsap.context()` a mano.
+
+### Los reveals por scroll no requieren componentes cliente
+
+Un `<ScrollReveals />` montado en el layout batchea todos los `[data-anim]` con
+`ScrollTrigger.batch()`. Para que un bloque aparezca alcanza con escribirle
+`data-anim="up"` en cualquier Server Component.
+
+---
+
+## Deploy en Vercel
+
+1. Importar el repo. Vercel detecta Next.js: **no hace falta configurar nada**.
+2. Cargar las variables de entorno de la tabla de arriba.
+3. Apuntar el dominio y confirmar que `NEXT_PUBLIC_SITE_URL` coincide con el
+   host canónico (con o sin `www`, pero uno solo).
+
+No hay `vercel.json`: el proyecto no necesita redirects ni headers propios.
+
+### Antes de publicar
+
+- [ ] **Verificar el número de WhatsApp con el cliente.** El cuestionario dice
+      `113-019-4545`; en el sitio está como `+54 9 11 3019-4545`. Si el prefijo
+      está mal, todos los CTA del sitio caen en la nada.
+- [ ] Completar las matrículas de los cuatro profesionales (ver `PENDIENTES.md`).
+- [ ] Crear la ficha de Google Business y sumar el mapa a `/contacto`.
+- [ ] Cargar el sitemap en Search Console.
