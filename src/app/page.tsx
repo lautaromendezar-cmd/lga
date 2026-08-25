@@ -32,7 +32,7 @@ export default function Home() {
           a cargar (conexión lenta, ahorro de datos, reduced-motion) se ve la
           misma escena quieta, sin salto de una cosa a otra. */}
       <Hero
-        eyebrow={estudio.claim}
+        eyebrow={home.hero.eyebrow}
         h1={home.hero.titulo}
         entrada={home.hero.entrada}
         imagen="/images/hero-puerto-madero.webp"
@@ -101,24 +101,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Caso real de penal */}
-      <BloqueCaso caso={penal.caso} />
-
-      <div className="lga-container -mt-10 pb-14 lg:pb-16">
-        <p data-anim="up" className="text-sm text-slate">
-          Este caso corresponde al área penal.{' '}
-          <Link href="/penal" className="border-b border-gold/60 text-gold-ink hover:border-gold-ink">
-            Ver cómo trabajamos en penal
-          </Link>
-          .
-        </p>
-      </div>
+      {/* Caso real de penal. La aclaración de área va DENTRO del bloque, como
+          cierre de la prosa: suelta entre el gris y la FAQ leía como nota al
+          pie perdida de otra sección. */}
+      <BloqueCaso
+        caso={penal.caso}
+        pie={
+          <>
+            Este caso corresponde al área penal.{' '}
+            <Link
+              href="/penal"
+              className="border-b border-gold/60 text-gold-ink hover:border-gold-ink"
+            >
+              Ver cómo trabajamos en penal
+            </Link>
+            .
+          </>
+        }
+      />
 
       {/* FAQ transversal. Sin border-t: el borde inferior del bloque del caso
           ya separa, y una línea suelta flotando entre dos paddings parecía
           un error (lo era). */}
       <section aria-labelledby="faq-titulo">
-        <div className="lga-container pb-24 pt-8 lg:pb-32 lg:pt-10">
+        <div className="lga-container py-24 lg:py-32">
           {/* Dos columnas alineadas arriba: el título acompaña a las preguntas
               en vez de flotar suelto encima de ellas. */}
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">

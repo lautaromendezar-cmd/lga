@@ -26,6 +26,11 @@ export const home = {
   ],
 
   hero: {
+    /* La bajada y la barra de credibilidad ya dicen CABA/Provincia/Federal,
+       cada una con su función. El eyebrow decía lo mismo por tercera vez en
+       pantalla y media: ahora aporta el dato que no estaba, la ubicación
+       real del estudio (Av. Alicia Moreau de Justo 846 es Puerto Madero). */
+    eyebrow: 'Estudio jurídico en Puerto Madero',
     /** El H1 dice algo verificable: cuatro abogados por causa. */
     titulo: 'Cuatro abogados trabajan tu causa. No uno.',
     entrada:

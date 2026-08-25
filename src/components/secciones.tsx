@@ -310,8 +310,11 @@ export function BloqueCta({
 /**
  * Bloque de caso real. Devuelve `null` si el área todavía no tiene uno: es la
  * regla del proyecto, antes que inventar un caso de éxito.
+ *
+ * `pie` cierra la columna de prosa. Lo usa el home para decir de qué área es
+ * el caso y enlazarla; en la página del área sobra, ahí ya estás en penal.
  */
-export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
+export function BloqueCaso({ caso, pie }: { caso: CasoReal | null; pie?: ReactNode }) {
   if (!caso) return null;
   return (
     <section className="border-y border-line bg-bone">
@@ -327,6 +330,7 @@ export function BloqueCaso({ caso }: { caso: CasoReal | null }) {
             {caso.parrafos.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
+            {pie && <div className="mt-8 text-sm text-slate">{pie}</div>}
           </div>
         </div>
       </div>
