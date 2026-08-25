@@ -115,9 +115,11 @@ export function Hero({
             </p>
           )}
 
+          {/* 20ch y no 18: General Sans es más ancha que Satoshi y con 18ch el
+              H1 del home pasaba de dos líneas a tres. */}
           <h1
             data-hero-titulo
-            className="max-w-[18ch] text-[length:var(--text-h1)] text-white"
+            className="max-w-[20ch] text-[length:var(--text-h1)] text-white"
           >
             {h1}
           </h1>

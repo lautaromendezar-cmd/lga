@@ -133,7 +133,7 @@ const PIEZAS = [
 const plantilla = (pieza) => `<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <style>
-  @font-face { font-family: 'Inter'; src: url('${url('public/fonts/inter-var.woff2')}') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'General Sans'; src: url('${url('public/fonts/general-sans-var.woff2')}') format('woff2'); font-weight: 200 700; }
   @font-face { font-family: 'Krub'; src: url('${url('public/fonts/krub-400.woff2')}') format('woff2'); font-weight: 400; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #101012; }
@@ -142,12 +142,12 @@ const plantilla = (pieza) => `<!doctype html>
   .velo { position: absolute; inset: 0; background: linear-gradient(105deg, #101012 32%, rgba(16,16,18,0.72) 100%); }
   .trama { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 4px 4px; }
   .fila { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
-  .kicker { font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #C8973F; display: flex; align-items: center; gap: 16px; }
+  .kicker { font-family: 'General Sans', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #C8973F; display: flex; align-items: center; gap: 16px; }
   .kicker::before { content: ''; width: 44px; height: 1px; background: #C8973F; }
-  h1 { position: relative; font-family: Inter, sans-serif; font-weight: 700; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
+  h1 { position: relative; font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
   .pie { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #2A2A2D; padding-top: 26px; }
   .pie span { font-family: Krub, sans-serif; font-size: 17px; color: #b6b6bb; }
-  .marca { font-family: Inter, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+  .marca { font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
   .marca em { display: block; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.46em; color: #C8973F; margin-top: 7px; }
 </style></head>
 <body>

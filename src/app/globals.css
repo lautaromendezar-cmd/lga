@@ -38,9 +38,9 @@
   --color-gold-d: #a87b2c;
   --color-gold-ink: #8a6420;
 
-  /* Satoshi para títulos y UI, Krub para el cuerpo de texto.
+  /* General Sans para títulos y UI, Krub para el cuerpo de texto.
      El contraste no lo da una serif: lo dan el peso, la escala y el tracking. */
-  --font-display: var(--font-satoshi), 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-general-sans), 'General Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: var(--font-krub), 'Krub', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Escala tipográfica fluida. Los títulos usan clamp para no depender de
@@ -98,9 +98,9 @@
     font-feature-settings: 'kern' 1;
   }
 
-  /* Satoshi en bold con el tracking apenas cerrado. En una grotesca el
-     tracking por defecto queda suelto a cuerpos grandes; con Satoshi alcanza
-     menos corrección que con Inter. */
+  /* La display en bold con el tracking apenas cerrado. En una grotesca el
+     tracking por defecto queda suelto a cuerpos grandes; a General Sans le
+     alcanza la misma corrección que llevaba Satoshi. */
   h1,
   h2,
   h3,

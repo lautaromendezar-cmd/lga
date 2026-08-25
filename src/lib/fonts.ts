@@ -4,18 +4,22 @@ import localFont from 'next/font/local';
  * Fuentes self-hosted en /public/fonts. Nada de Google Fonts por CDN: evita un
  * origen extra en el critical path y una request de terceros.
  *
- * Satoshi para títulos y UI (variable: un archivo cubre 300-900), Krub para
- * el cuerpo. Historia: Cormorant leía como plantilla → Inter era la default de
- * media web → Archivo semi-expandida no convenció a Lautaro (24/8/2026: "no me
- * gusta el estilo y me parece enorme"). Satoshi es el punto medio: grotesca
- * moderna con carácter propio, sin el ancho de Archivo ni la neutralidad
- * total de Inter. Licencia Fontshare (ITF FFL), libre para uso comercial.
+ * General Sans para títulos y UI (variable: un archivo cubre 200-700), Krub
+ * para el cuerpo. Historia: Cormorant leía como plantilla → Inter era la
+ * default de media web → Archivo semi-expandida no convenció a Lautaro
+ * (24/8/2026: "no me gusta el estilo y me parece enorme") → Satoshi aguantó un
+ * día → Lautaro pidió Aeonik (25/8/2026), que es paga (CoType Foundry), y
+ * eligió General Sans como la alternativa gratuita más parecida: grotesca
+ * geométrica moderna, de la misma fundición y licencia que Satoshi
+ * (Fontshare, ITF FFL, libre para uso comercial).
  *
  * Krub no es variable, así que van dos cortes.
  */
-export const satoshi = localFont({
-  src: [{ path: '../../public/fonts/satoshi-var.woff2', weight: '300 900', style: 'normal' }],
-  variable: '--font-satoshi',
+export const generalSans = localFont({
+  src: [
+    { path: '../../public/fonts/general-sans-var.woff2', weight: '200 700', style: 'normal' },
+  ],
+  variable: '--font-general-sans',
   display: 'swap',
   fallback: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
   adjustFontFallback: 'Arial',
