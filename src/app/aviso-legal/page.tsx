@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { avisoLegal } from '@/data/sitio';
 import { estudio } from '@/data/estudio';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
@@ -29,9 +30,23 @@ function Parrafo({ texto }: { texto: string }) {
 export default function PaginaAvisoLegal() {
   return (
     <>
-      {/* Sin hero de imagen: es una página de lectura, no una landing. */}
-      <header className="on-ink border-b border-line-dark bg-ink pb-16 pt-40 lg:pb-20 lg:pt-48">
-        <div className="lga-container-narrow">
+      {/* No es un hero de landing —es una página de lectura y por eso la
+          cabecera es baja—, pero tampoco tiene por qué ser un rectángulo negro:
+          lleva la misma fotografía de escritorio que /estudio, con el velo
+          lateral. */}
+      <header className="on-ink relative overflow-hidden border-b border-line-dark bg-ink pb-16 pt-40 lg:pb-20 lg:pt-48">
+        <Image
+          src="/images/generated/estudio-escritorio.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-left lg:object-center"
+          aria-hidden="true"
+        />
+        <div aria-hidden="true" className="lga-velo-lateral absolute inset-0" />
+        <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
+
+        <div className="lga-container-narrow relative">
           <p className="lga-index mb-6 flex items-center gap-4">
             <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
             Información legal

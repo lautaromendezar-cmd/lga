@@ -31,7 +31,7 @@ export default function PaginaContacto() {
         eyebrow="Contacto"
         h1={contacto.h1}
         entrada={contacto.entrada}
-        imagen="/images/generated/contacto-textura.webp"
+        imagen="/images/generated/contacto-agenda.webp"
         prioridad
         compacto
         acciones={

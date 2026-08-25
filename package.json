@@ -9,6 +9,7 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "check": "node tools/check.mjs --auto",
+    "contraste": "node tools/contraste-secciones.mjs",
     "og": "node tools/og.mjs"
   },
   "dependencies": {

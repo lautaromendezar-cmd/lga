@@ -31,7 +31,7 @@ export const civil: Area = {
   resumen:
     'Sucesiones, accidentes y reclamos. Muchos se resuelven en mediación, sin llegar a juicio.',
   urgencia: null,
-  imagen: '/images/generated/area-civil.webp',
+  imagen: '/images/generated/civil-expedientes.webp',
   imagenAlt: '',
 
   casos: [

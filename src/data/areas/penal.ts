@@ -36,7 +36,7 @@ export const penal: Area = {
     detalle:
       'Una detención no espera al lunes a las 10. En penal atendemos fuera del horario de oficina.',
   },
-  imagen: '/images/generated/area-penal.webp',
+  imagen: '/images/generated/penal-expediente.webp',
   imagenAlt: '',
 
   casos: [

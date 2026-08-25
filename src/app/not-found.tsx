@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { areasPublicadas } from '@/data/areas';
 import { estudio } from '@/data/estudio';
 import { BotonWhatsapp } from '@/components/ui';
@@ -12,8 +13,22 @@ export const metadata = {
 export default function NoEncontrada() {
   return (
     <>
-      <section className="on-ink lga-trama flex min-h-[80svh] flex-col justify-center bg-ink pt-32">
-        <div className="lga-container py-20">
+      <section className="on-ink relative flex min-h-[80svh] flex-col justify-center overflow-hidden bg-ink pt-32">
+        {/* El 404 también era negro plano. Lleva el expediente atado: es la
+            imagen con más carácter y acá no compite con ninguna otra, porque
+            el bloque de CTA no aparece en esta página. */}
+        <Image
+          src="/images/generated/penal-expediente.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-left lg:object-center"
+          aria-hidden="true"
+        />
+        <div aria-hidden="true" className="lga-velo-lateral absolute inset-0" />
+        <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
+
+        <div className="lga-container relative py-20">
           <p className="lga-index mb-8 flex items-center gap-4">
             <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
             Error 404

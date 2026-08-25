@@ -35,9 +35,15 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
       href={`/${area.slug}`}
       data-anim="up"
       className={`group on-ink relative flex flex-col justify-end overflow-hidden rounded-xs bg-ink p-7 lg:p-9 ${
+        /* El `min-h` del panel GRANDE no manda nada: con `row-span-2` su alto
+           sale de los dos chicos más el gap, y los chicos salen de su propio
+           contenido (274px de texto + padding). Medido, quedaban en 346px con
+           72px libres, o sea que la foto no llegaba a verse. El único resorte
+           real es subirle el mínimo a los CHICOS por encima de su alto natural:
+           a 380 la banda libre pasa de 72 a 106px y el grande acompaña solo. */
         grande
           ? 'min-h-[440px] lg:col-span-2 lg:row-span-2 lg:min-h-[560px] lg:p-12'
-          : 'min-h-[340px] lg:min-h-[272px]'
+          : 'min-h-[340px] lg:min-h-[380px]'
       }`}
     >
       {area.imagen && (
@@ -46,16 +52,17 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
           alt=""
           fill
           sizes={grande ? '(min-width: 1024px) 66vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'}
-          className="object-cover opacity-60 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           aria-hidden="true"
         />
       )}
-      {/* La capa afloja arriba a propósito: la textura tiene que verse como
-          imagen, no como negro apenas manchado. Abajo sigue opaca porque ahí
-          apoya el texto. */}
+      {/* La imagen va a opacidad plena: antes iba a 60 y eso, sobre texturas
+          que ya eran casi negras, dejaba el panel en negro apenas manchado.
+          El velo tapa abajo, que es donde apoya el texto, y afloja arriba a la
+          derecha para que se vea el expediente. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"
+        className={`${grande ? 'lga-velo' : 'lga-velo-denso'} absolute inset-0`}
       />
       <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 

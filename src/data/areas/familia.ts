@@ -32,7 +32,7 @@ export const familia: Area = {
   resumen:
     'Alimentos, régimen de comunicación y divorcio. Consulta sin cargo en alimentos y plan de pago en el resto.',
   urgencia: null,
-  imagen: '/images/generated/area-familia.webp',
+  imagen: '/images/generated/familia-carpeta.webp',
   imagenAlt: '',
 
   casos: [

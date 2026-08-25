@@ -152,7 +152,7 @@ const plantilla = (pieza) => `<!doctype html>
 </style></head>
 <body>
   <div class="lienzo">
-    <img class="textura" src="${url('public/images/generated/bloque-cta.webp')}" alt="">
+    <img class="textura" src="${url('public/images/generated/cta-pliego.webp')}" alt="">
     <div class="velo"></div>
     <div class="trama"></div>
 

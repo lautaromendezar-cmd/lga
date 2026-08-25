@@ -184,8 +184,14 @@
   .on-ink .lga-index {
     color: var(--color-gold);
   }
-  /* Sobre video, el dorado chico no llega a AA: un reflejo del propio video se
-     le mete detrás. Se cambia el color del texto en vez de apagar la imagen. */
+  /* Sobre imagen, el dorado chico no llega a AA: se le mete detrás un reflejo
+     del video o el papel iluminado de la foto. Y no alcanza con subir el velo:
+     el dorado a 11px exige 4,5:1, o sea que el fondo debajo no puede pasar de
+     0,038 de luminancia, y el eyebrow queda arriba del bloque de texto, donde
+     el velo tiene que estar flojo para que la foto se vea. Medido en mobile:
+     0,256 en /penal. Se cambia el color del texto en vez de apagar la imagen.
+     La línea dorada al lado sigue siendo dorada, así que el acento no se
+     pierde: es decorativa y no tiene mínimo de contraste. */
   .on-ink .lga-index.lga-index-blanco {
     color: #ffffff;
   }
@@ -343,6 +349,131 @@ html.preloader-on body {
 .lga-trama {
   background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
   background-size: 4px 4px;
+}
+
+/* ------------------------------------------------------------------
+   Velos de las secciones oscuras con imagen
+
+   Antes había una capa pareja de `bg-ink/55` a `bg-ink/75` sobre toda la
+   sección. Con imágenes que ya venían casi negras (las texturas viejas tenían
+   luminancia media 0,011 a 0,060) el resultado era negro y nada más: la imagen
+   no aportaba nada y encima pesaba. Era la queja de Lautaro y era literal.
+
+   El criterio ahora es al revés: la imagen va a opacidad plena y el velo tapa
+   SÓLO donde apoya el texto. Por eso son gradientes direccionales y no una
+   capa uniforme — la mitad que no lleva texto queda casi limpia y la sección
+   se lee como fotografía.
+
+   Los números no son a ojo: se miden con `tools/contraste-secciones.mjs`, que
+   recorre las nueve páginas, esconde el texto, saca captura y busca el pixel
+   MÁS CLARO debajo de cada bloque. El peor caso, no el promedio.
+
+   OJO con el mínimo real. El texto blanco sobre negro aguanta hasta 0,30 de
+   luminancia de fondo para 3:1, pero la bajada de los heros va en #c4c4c9 y
+   necesita 4,5:1: el fondo debajo NO puede pasar de 0,084. Es mucho más
+   exigente de lo que parece, y es lo que fija la opacidad del piso.
+
+   `--ink-rgb` duplica `--color-ink` en canales sueltos porque un token de
+   Tailwind es un hex y no se le puede aplicar alfa dentro de un gradiente.
+   Si cambia uno, cambia el otro.
+   ------------------------------------------------------------------ */
+:root {
+  --ink-rgb: 16 16 18; /* = var(--color-ink), #101012 */
+}
+
+/* Texto abajo a la izquierda: heros y panel grande de áreas.
+
+   Mobile y desktop no pueden llevar el mismo velo, y no es cuestión de grados.
+   En un hero de 390x844, `object-cover` sobre una foto apaisada muestra una
+   franja vertical del 26% del ancho: el sujeto ocupa la tira entera y no queda
+   zona oscura donde apoyar el texto. Además el texto cruza todo el ancho, así
+   que el gradiente lateral no sirve para nada. Por eso en mobile el velo es
+   sólo vertical y llega casi opaco hasta el 62%: la foto se ve como una banda
+   arriba. Medido, cualquier cosa más floja rompía el H1 de /familia (1,67:1).
+
+   El que fija el techo es el eyebrow: va en dorado #c8973f a 11px, o sea 4,5:1,
+   y eso exige que el fondo debajo no pase de 0,038 de luminancia. Es el texto
+   más exigente del sitio, más que la bajada. */
+.lga-velo {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--ink-rgb) / 0.97) 0%,
+    rgb(var(--ink-rgb) / 0.96) 62%,
+    rgb(var(--ink-rgb) / 0.66) 80%,
+    rgb(var(--ink-rgb) / 0.25) 93%,
+    transparent 100%
+  );
+}
+@media (min-width: 1024px) {
+  /* En desktop entra la foto entera y el H1 sube: el velo puede aflojar mucho
+     antes, y se le suma el lateral para la columna de texto. */
+  .lga-velo {
+    background-image:
+      linear-gradient(
+        to top,
+        rgb(var(--ink-rgb) / 0.96) 0%,
+        rgb(var(--ink-rgb) / 0.93) 32%,
+        rgb(var(--ink-rgb) / 0.62) 58%,
+        rgb(var(--ink-rgb) / 0.12) 80%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        rgb(var(--ink-rgb) / 0.62) 0%,
+        rgb(var(--ink-rgb) / 0.28) 42%,
+        transparent 70%
+      );
+  }
+}
+
+/* Paneles chicos de la grilla de áreas. Adentro entran un h3, un párrafo, tres
+   chips de casos y el enlace: el texto ocupa casi todo el panel, así que no hay
+   margen para aflojar el velo como en el panel grande. Los chips son el peor
+   caso de contraste de todo el sitio —#a5a5aa a 12px necesitan que el fondo no
+   pase de 0,045— y son los que fijan estos números.
+
+   Con los paneles a 272px la foto no llegaba a verse; a 320 entra una banda
+   arriba. El velo tapa entero hasta el 64%, que es donde arranca el h3. */
+.lga-velo-denso {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--ink-rgb) / 0.97) 0%,
+    rgb(var(--ink-rgb) / 0.96) 64%,
+    rgb(var(--ink-rgb) / 0.42) 86%,
+    transparent 100%
+  );
+}
+
+/* Texto a la izquierda ocupando todo el alto: bloque de CTA, cabecera de aviso
+   legal y 404. Acá el velo es lateral y el sujeto de la foto queda entero a la
+   derecha.
+
+   En mobile el gradiente lateral NO sirve y no es cuestión de subirle un
+   número: el texto cruza todo el ancho, así que no queda mitad libre donde
+   esconder la imagen. Debajo de 1024 va un piso parejo y fuerte, y las
+   imágenes de estos bloques se recortan con `object-left`, que es su mitad
+   oscura. Se ve menos foto que en desktop, sí: en un teléfono el CTA legible
+   vale más que el fondo, y sigue siendo más de lo que se veía antes. */
+.lga-velo-lateral {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--ink-rgb) / 0.9) 0%,
+    rgb(var(--ink-rgb) / 0.9) 68%,
+    rgb(var(--ink-rgb) / 0.5) 88%,
+    rgb(var(--ink-rgb) / 0.25) 100%
+  );
+}
+@media (min-width: 1024px) {
+  .lga-velo-lateral {
+    background-image: linear-gradient(
+      to right,
+      rgb(var(--ink-rgb) / 0.95) 0%,
+      rgb(var(--ink-rgb) / 0.88) 38%,
+      rgb(var(--ink-rgb) / 0.45) 62%,
+      rgb(var(--ink-rgb) / 0.1) 85%,
+      transparent 100%
+    );
+  }
 }
 
 /* ------------------------------------------------------------------

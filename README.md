@@ -28,10 +28,12 @@ npm run dev                    # http://localhost:3000
 | `npm run typecheck` | TypeScript sin emitir |
 | `npm run lint` | ESLint |
 | `npm run check` | **Chequeos automáticos del HTML servido** (ver abajo) |
+| `npm run contraste` | **Contraste de las secciones oscuras con foto** (ver abajo) |
 | `npm run og` | Regenera las imágenes Open Graph |
 
-Además, `node tools/contraste.mjs` mide el contraste del hero cuadro por cuadro
-del video (necesita `npm i --no-save puppeteer-core sharp`).
+Además, `node tools/contraste.mjs` mide el contraste del hero del home cuadro por
+cuadro del video. Las dos herramientas de contraste necesitan
+`npm i --no-save puppeteer-core sharp`.
 
 ### `npm run check`
 
@@ -44,6 +46,27 @@ servidor y no dependa del JS, y que cada área tenga metadata y mensaje de
 WhatsApp propios.
 
 Son 191 chequeos. Si alguno falla, sale con código 1.
+
+### `npm run contraste`
+
+Necesita el server ya levantado en el 3210 (`npm run build && npx next start -p
+3210`). Recorre las nueve páginas en dos anchos, busca todas las secciones
+oscuras que tengan una fotografía de fondo, esconde el texto, saca captura y
+mide el **pixel más claro debajo de cada renglón**: el peor caso, no el
+promedio. Son 260 bloques y el peor caso actual es 3,92:1 contra un mínimo de 3.
+
+**Es obligatorio correrlo si se toca un velo, una imagen de fondo o un color de
+texto sobre oscuro.** Cambiar cualquiera de esas tres cosas mueve el contraste
+de treinta bloques a la vez y a ojo no se ve cuál se cayó.
+
+Tres cosas que hace y que no son obvias, cada una porque dio un resultado falso:
+recorre todo el desplazamiento del parallax (medir un solo estado daba 3,05:1 y
+3,92:1 en corridas distintas), mide el rectángulo del texto con `Range` y no la
+caja del elemento (un `<p>` corto ocupa todo el ancho del contenedor y se comía
+la parte iluminada de la foto donde no hay ni una letra), y esconde los
+elementos `position: fixed` antes de capturar (en una captura de página completa
+el navegador los estampa sobre el documento, y el botón dorado del header
+aparecía como fondo en medio del hero).
 
 ---
 
@@ -170,16 +193,30 @@ ninguna herramienta. Se toman `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid` y
 Son las reales que mandó el estudio. Falta la de la Dra. Barraza: mientras tanto
 se muestra un bloque con sus iniciales.
 
-### Texturas de fondo — `public/images/generated/`
+### Fotografías de fondo — `public/images/generated/`
 
-Generadas con IA (Higgsfield, Nano Banana Pro). **Ninguna tiene personas y
-ninguna muestra el edificio ni la oficina del estudio**, porque no se puede
-presentar como propio un lugar que no existe ni poner una cara inventada en la
-web de un estudio jurídico.
+Generadas con IA (Higgsfield, Nano Banana 2). Son naturaleza muerta del oficio:
+expedientes, carpetas, una lapicera sobre un pliego, un escritorio. **Ninguna
+tiene personas y ninguna muestra el edificio ni la oficina del estudio**, porque
+no se puede presentar como propio un lugar que no existe ni poner una cara
+inventada en la web de un estudio jurídico. Y **ninguna tiene texto legible**: un
+documento escrito por IA son garabatos, y un papel con letras inventadas en la
+web de un abogado es peor que no tener foto.
 
-Los prompts exactos de cada una están en
+Antes de agosto de 2026 acá había seis texturas abstractas —mármol negro, acero,
+hormigón— pedidas explícitamente oscuras y de bajo detalle. Se veían tan poco
+(luminancia media 0,011 a 0,060) que las secciones leían como negro plano. El
+MANIFEST cuenta el cambio entero.
+
+Los prompts exactos, el brillo aplicado a cada una y las mediciones están en
 [`public/images/generated/MANIFEST.md`](./public/images/generated/MANIFEST.md),
 para poder regenerarlas o reemplazarlas por fotografía real más adelante.
+
+> **La imagen no se apaga para que entre el texto.** Va a opacidad plena y el
+> velo la tapa sólo donde apoya el texto, con gradientes direccionales. Los
+> números están en `.lga-velo`, `.lga-velo-lateral` y `.lga-velo-denso` de
+> `globals.css`, cada uno con el porqué. Bajar la opacidad de la imagen o poner
+> una capa pareja es exactamente lo que había antes y es lo que la volvía negra.
 
 ### Open Graph — `public/images/og/`
 

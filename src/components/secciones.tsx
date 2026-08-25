@@ -11,8 +11,8 @@ import type { CasoReal } from '@/data/types';
 /* ------------------------------------------------------------------ */
 
 /**
- * Hero común a todas las páginas: bloque negro con textura, H1 grande
- * y CTA sobre el pliegue.
+ * Hero común a todas las páginas: fotografía de fondo, H1 grande y CTA sobre
+ * el pliegue.
  *
  * Es Server Component. `HeroReveal` es el único cliente y sólo anima lo que
  * encuentra marcado con `data-hero-*`: el H1 sale renderizado en el servidor,
@@ -70,7 +70,7 @@ export function Hero({
               fill
               priority={prioridad}
               sizes="100vw"
-              className={`object-cover ${video ? 'opacity-95' : 'opacity-70'}`}
+              className={`object-cover ${video ? 'opacity-95' : ''}`}
               aria-hidden="true"
             />
             {/* El video va encima y usa esa misma imagen de póster: si no llega
@@ -96,16 +96,14 @@ export function Hero({
              medir el peor cuadro de TODO el loop antes de tocar este número. */
           <div aria-hidden="true" className="absolute inset-0 bg-ink/75" />
         ) : (
-          <>
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/85 to-ink/35"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[84%] bg-gradient-to-t from-ink via-ink/95 to-transparent"
-            />
-          </>
+          /* Velo direccional, no capa pareja. Antes eran estos dos gradientes
+             apilados —uno a 85% de ink sobre TODA la sección y otro a 95% sobre
+             el 84% de abajo— encima de una imagen ya bajada a opacidad 70. Con
+             texturas que de por sí tenían luminancia media 0,03 el resultado
+             era negro plano y la imagen no se veía: era la queja de Lautaro.
+             Ahora la imagen va entera y sólo se tapa donde apoya el texto.
+             Los stops están en `.lga-velo`, con la explicación del mínimo. */
+          <div aria-hidden="true" className="lga-velo absolute inset-0" />
         )}
         <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
@@ -113,7 +111,7 @@ export function Hero({
           {eyebrow && (
             <p
               data-hero-dato
-              className={`lga-index mb-7 flex items-center gap-4 ${video ? 'lga-index-blanco' : ''}`}
+              className={`lga-index mb-7 flex items-center gap-4 ${imagen ? 'lga-index-blanco' : ''}`}
             >
               <span aria-hidden="true" className="inline-block h-px w-10 bg-gold" />
               {eyebrow}
@@ -219,15 +217,21 @@ export function BloqueCta({
 }) {
   return (
     <section className="on-ink relative overflow-hidden bg-ink">
+      {/* El texto de este bloque ocupa la izquierda de punta a punta en alto,
+          así que el velo es lateral: el pliego y la lapicera quedan enteros a
+          la derecha. Antes la imagen iba a opacidad 55 con una capa de ink/55
+          encima, sobre una textura de mármol de luminancia media 0,011 — o sea
+          negro sobre negro sobre negro. */}
       <Image
-        src="/images/generated/bloque-cta.webp"
+        src="/images/generated/cta-pliego.webp"
         alt=""
         fill
         sizes="100vw"
-        className="object-cover opacity-55"
+        className="object-cover object-left lg:object-center"
         aria-hidden="true"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-ink/55" />
+      <div aria-hidden="true" className="lga-velo-lateral absolute inset-0" />
+      <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
       <div className="lga-container relative py-24 lg:py-32">
         <div className="max-w-3xl">

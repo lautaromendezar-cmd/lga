@@ -16,8 +16,14 @@ vez de Inter, gris en vez de crema, sin pin horizontal, sin marquee, sin
 cursor custom, sin numeración de secciones, sin rombos decorativos, sin trama
 sobre claro, preloader a ~1,4 s, home y páginas internas con los mismos
 patrones (grilla asimétrica de áreas, splits con encabezado sticky, FAQ en
-dos columnas). Cada tanda pasó los 191 chequeos y está deployada. **El diseño
-está completo y consistente**; lo que falta es contenido del cliente
+dos columnas). Cada tanda pasó los 191 chequeos y está deployada.
+
+**Y después, la tanda 6:** las secciones oscuras dejaron de ser negras. Las seis
+texturas abstractas se reemplazaron por fotografía con asunto y la capa pareja
+pasó a velo direccional. Ver "Diseño" más abajo. Trajo una herramienta nueva,
+`npm run contraste`, que mide 260 bloques de texto sobre imagen.
+
+**El diseño está completo y consistente**; lo que falta es contenido del cliente
 (PENDIENTES.md) e infraestructura (GTM, dominio, Search Console).
 
 ---
@@ -60,6 +66,7 @@ npm run dev
 | `npm run build` | Build de producción |
 | `npm run typecheck` / `npm run lint` | TypeScript / ESLint |
 | `npm run check` | **191 chequeos sobre el HTML servido** (levanta el build en el puerto 3210) |
+| `npm run contraste` | Contraste de las secciones oscuras con foto (necesita el server en 3210) |
 | `npm run og` | Regenera las 6 imágenes Open Graph (necesita Chrome) |
 
 Las herramientas de verificación visual (`tools/contraste.mjs`) necesitan dos
@@ -167,9 +174,25 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   el footer quedaron sin tocar a propósito (están bien), y falta mirar las
   páginas internas con los mismos criterios.
 - **Video de Puerto Madero** en el hero del home, con capa pareja al 75%.
-- Seis texturas de fondo generadas con IA, con sus prompts en
-  `public/images/generated/MANIFEST.md`. **Ninguna tiene personas ni muestra el
-  edificio del estudio**, a propósito.
+- **Fotografía en todas las secciones oscuras (24/8/2026, último cambio).** Las
+  seis texturas anteriores eran primeros planos de material pedidos "oscuros y
+  de bajo detalle", con luminancia media de 0,011 a 0,060: no se veían, y
+  encima llevaban opacidad 55-70 más una capa pareja de ink al 55-75%. Lautaro:
+  *"termina siendo negro"*. Se reemplazaron por naturaleza muerta del oficio
+  (expedientes, carpetas, lapicera sobre pliego, escritorio) y **la capa pareja
+  pasó a velo direccional**: la imagen va a opacidad plena y se tapa sólo donde
+  apoya el texto. Además pusieron foto dos bloques que eran negro liso, la
+  cabecera de `/aviso-legal` y el 404. El footer quedó en negro plano a pedido.
+  El detalle, los prompts y las mediciones están en
+  `public/images/generated/MANIFEST.md`; los números de los velos, en
+  `.lga-velo`, `.lga-velo-lateral` y `.lga-velo-denso` de `globals.css`.
+  **Ninguna imagen tiene personas ni muestra el edificio del estudio**, y ninguna
+  tiene texto legible: un documento escrito por IA son garabatos.
+- El **eyebrow de los heros es blanco**, no dorado. El dorado a 11px exige 4,5:1,
+  o sea fondo por debajo de 0,038 de luminancia, y el eyebrow queda arriba del
+  bloque de texto, justo donde el velo tiene que aflojar para que se vea la foto.
+  Ya era blanco en el home por lo mismo; ahora lo es en todos. La línea dorada al
+  lado sigue dorada.
 
 ### Verificación
 
@@ -178,7 +201,14 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   JSON-LD que parsee, `alt` en todas las imágenes, que ningún `{{FALTA}}` llegue
   a una página publicada, y que el contenido esté en el HTML del servidor sin
   depender del JS.
-- `tools/contraste.mjs` → contraste del hero **cuadro por cuadro del video**.
+- `tools/contraste.mjs` → contraste del hero del home **cuadro por cuadro del
+  video**.
+- `npm run contraste` (`tools/contraste-secciones.mjs`) → **260 bloques de texto
+  sobre foto**, en las nueve páginas y en dos anchos, recorriendo todo el
+  desplazamiento del parallax. Esconde el texto, saca captura y busca el pixel
+  más claro debajo de cada renglón: el peor caso, no el promedio. Peor caso
+  actual **3,92:1** contra un mínimo de 3. Es obligatorio correrlo si se toca un
+  velo, una imagen de fondo o un color de texto sobre oscuro.
 - Lighthouse mobile (mediana de 3): **95 / 100 / 100 / 100**. Desktop: 98.
 
 ---
@@ -257,6 +287,30 @@ paths. Va en un `<g>` que envuelva.
 
 **Lighthouse remoto tiene muchísimo ruido:** tres corridas seguidas dieron 95,
 85 y 95. Siempre mediana de 3.
+
+**Una captura de página completa estampa los elementos `position: fixed` sobre
+el documento.** El header y la barra sticky de mobile —las dos con botón
+dorado— quedaban pintados en medio del hero, y el medidor de contraste los leía
+como fondo: daba luminancia 0,348 debajo de textos que en realidad apoyan sobre
+negro. 0,348 es exactamente el valor de `#c8973f`, y por ahí se descubrió.
+`contraste-secciones.mjs` los esconde antes de capturar.
+
+**Medir el contraste con la caja del elemento no sirve.** Un `<p>` de bloque con
+tres palabras ocupa igual todo el ancho del contenedor, así que su caja se come
+la mitad iluminada de la foto donde no hay una sola letra: medido así, cada
+eyebrow del sitio daba 1,03:1 y era mentira. Va con `Range.getClientRects()`,
+que devuelve una caja por renglón ajustada a los glifos.
+
+**El parallax hace que medir un solo estado dé un número al azar.** El fondo de
+los heros se mueve de yPercent 0 a 16 con el scroll: debajo de una misma palabra
+puede pasar cualquier franja de ese recorrido. Dos corridas seguidas del medidor
+dieron 3,05:1 y 3,92:1 para el mismo bloque. Hay que recorrer el desplazamiento
+entero, igual que `contraste.mjs` recorre los cuadros del video.
+
+**El `min-h` del panel grande de áreas no controla nada.** Con `row-span-2` su
+alto sale de los dos paneles chicos más el gap, y los chicos salen de su propio
+contenido. Para darle aire a la foto hay que subirle el mínimo a los CHICOS por
+encima de su alto natural; tocar el grande no hace absolutamente nada.
 
 **`.env*.local` en el `.gitignore` es muy angosto** — no cubre `.env.local.bak`
 ni ningún otro sufijo, y una copia se coló en un commit. Hoy es `.env*` con

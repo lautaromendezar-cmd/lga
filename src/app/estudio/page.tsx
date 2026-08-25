@@ -31,7 +31,7 @@ export default function PaginaEstudio() {
         eyebrow="El estudio"
         h1={estudioPagina.h1}
         entrada={estudioPagina.entrada}
-        imagen="/images/generated/hero-textura-hormigon.webp"
+        imagen="/images/generated/estudio-escritorio.webp"
         prioridad
         compacto
       />
