@@ -124,7 +124,12 @@ export function EncabezadoSeccion({
 export function ListaFaq({ items }: { items: FaqItem[] }) {
   if (!items.length) return null;
   return (
-    <div className="divide-y divide-[--color-line] border-y border-[--color-line]">
+    /* `divide-y` y NO `border-y`: las líneas que separan una pregunta de otra
+       se quedan, pero la de arriba de la primera y la de abajo de la última
+       se van. Esas dos cerraban la lista como una caja y no separaban nada;
+       la sección ya tiene su propio aire. Vale para el home y para la FAQ de
+       las páginas de área, que usan este mismo componente. */
+    <div className="divide-y divide-[--color-line]">
       {items.map((f) => (
         <details key={f.pregunta} className="lga-faq group" data-anim="up">
           <summary className="flex items-start justify-between gap-8 py-7">

@@ -11,7 +11,12 @@ export function Footer({ area = 'general' }: { area?: string }) {
   const mail = estudio.contacto.mail;
 
   return (
-    <footer className="on-ink lga-trama border-t border-line-dark bg-ink text-white">
+    /* Negro plano, sin la trama de puntos. Es el último bloque de la página y
+       el punteado sólo le agregaba ruido a una zona que es puro texto. Sigue
+       en `bg-ink` (#101012), que es el negro de la paleta y el mismo del hero
+       y del bloque de CTA: en #000 literal quedaría un escalón visible contra
+       el CTA, que va justo arriba. */
+    <footer className="on-ink border-t border-line-dark bg-ink text-white">
       <div className="lga-container py-20 lg:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr_0.85fr]">
           {/* Marca y dirección */}
