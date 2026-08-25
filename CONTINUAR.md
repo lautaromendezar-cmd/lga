@@ -54,7 +54,14 @@ del skyline al atardecer elegida por Lautaro (`home-atardecer.webp`, en el
 MANIFEST) y su animación image-to-video (`home-atardecer.mp4`, receta en el
 README). Con la composición nueva el velo del hero con video pasó de capa
 pareja 64% a **direccional**, medido el loop entero: peor cuadro H1 11,98:1.
-El video real sigue en el repo por si se vuelve.
+El video real sigue en el repo por si se vuelve. Después: (5) la tira del
+equipo del home ganó las fotos reales (Barraza lleva monograma hasta que mande
+la suya); (6) el bloque del caso real pasó a oscuro con foto (`caso-legajo`,
+carátula en blanco a propósito) y epígrafe en blanco+dorado (`epigrafeAcento`);
+(7) nació `.lga-tira-oro` (filete de los tres dorados) y corre por credibilidad,
+equipo, FAQ, /contacto y /estudio; (8) el header dejó de apagarse en medio de
+la página (end del ScrollTrigger a infinito, transiciones unificadas a 300ms);
+(9) la display pasó de Satoshi a **General Sans** (ver Tipografía).
 
 **Una cosa quedó ofrecida y sin respuesta**, por si se retoma:
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
@@ -136,17 +143,21 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 
 ### Diseño
 
-- **Tipografía: Satoshi (títulos y UI) + Krub (cuerpo).** Las dos self-hosted
-  en `/public/fonts`, sin Google Fonts por CDN. Satoshi es variable: un archivo
-  cubre 300-900. Historia completa: Cormorant Garamond leía como plantilla →
-  Inter era la default de media web → Archivo semi-expandida no convenció
-  ("no me gusta el estilo y me parece enorme") → **Satoshi**, que es el punto
-  medio. La regla del par sigue: lo que se *lee* de corrido va en Krub, lo que
-  se *usa* (botón, rótulo, navegación) va en Satoshi.
+- **Tipografía: General Sans (títulos y UI) + Krub (cuerpo).** Las dos
+  self-hosted en `/public/fonts`, sin Google Fonts por CDN. General Sans es
+  variable: un archivo cubre 200-700. Historia completa: Cormorant Garamond
+  leía como plantilla → Inter era la default de media web → Archivo
+  semi-expandida no convenció ("no me gusta el estilo y me parece enorme") →
+  Satoshi aguantó un día → Lautaro pidió **Aeonik** (25/8), que es paga
+  (CoType Foundry, el trial no permite producción), y eligió **General Sans**
+  como la alternativa gratuita más parecida, misma fundición y licencia que
+  Satoshi (Fontshare, ITF FFL). La regla del par sigue: lo que se *lee* de
+  corrido va en Krub, lo que se *usa* (botón, rótulo, navegación) va en
+  General Sans. Ojo: es más ancha que Satoshi, el H1 del hero pasó a 20ch por
+  esto. Las OG se regeneran con `npm run og` (ya salen con la fuente nueva).
 
-  > Este párrafo describía Archivo hasta el 25/8 y contradecía a la tanda 3, que
-  > está más abajo y cuenta el cambio a Satoshi. Si volvés a tocar la
-  > tipografía, actualizá **los dos** lugares.
+  > Si volvés a tocar la tipografía, actualizá también la tanda 3 de más
+  > abajo, que cuenta la historia hasta Satoshi.
 - **Paleta del logo real**, con los contrastes calculados. Hay **tres dorados**
   porque `#C8973F` da 2,5:1 sobre blanco y no sirve como color de texto.
 - **El isologo son paths SVG**, no texto. Antes dependía de la fuente del sitio,
