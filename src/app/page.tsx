@@ -28,15 +28,18 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* La imagen del hero es el primer cuadro del video: si el video no llega
-          a cargar (conexión lenta, ahorro de datos, reduced-motion) se ve la
-          misma escena quieta, sin salto de una cosa a otra. */}
+      {/* El fondo es una imagen generada del skyline de Puerto Madero al
+          atardecer (ver MANIFEST.md). Reemplaza al video real: el video
+          necesitaba una capa pareja al 64% que lo apagaba y a Lautaro no le
+          impactaba. La imagen fija usa el velo direccional, así que se ve a
+          opacidad plena, y de paso resuelve el pendiente de mobile (del video
+          panorámico se veía sólo el 21% central). El video y su póster siguen
+          en /public por si se vuelve. */}
       <Hero
         eyebrow={home.hero.eyebrow}
         h1={home.hero.titulo}
         entrada={home.hero.entrada}
-        imagen="/images/hero-puerto-madero.webp"
-        video="/video/puerto-madero.mp4"
+        imagen="/images/generated/home-atardecer.webp"
         prioridad
         /* Un solo CTA, y va el de áreas en dorado. El de WhatsApp se sacó por
            redundante: el header ya lleva uno fijo, visible en todo momento y a

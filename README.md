@@ -248,7 +248,18 @@ un respaldo dentro del JS que puede no correr no es un respaldo.
 Misma lógica para el preloader: el overlay arranca en `display: none` y sólo lo
 enciende ese script. Si no corre, no hay overlay. Nunca al revés.
 
-### El video del hero
+### El video del hero (retirado el 25/8/2026)
+
+El hero del home ya no lleva video: lleva una **imagen generada** del skyline de
+Puerto Madero al atardecer (`/public/images/generated/home-atardecer.webp`,
+documentada en el MANIFEST). El video real, con su capa pareja al 64%
+obligatoria, quedaba apagado y no impactaba; la imagen fija usa el velo
+direccional del resto de los heros y se ve a opacidad plena. El cambio también
+resolvió el pendiente de mobile: del video panorámico se veía sólo el 21%
+central.
+
+Todo lo que sigue queda documentado por si se vuelve al video, que **sigue en el
+repo**.
 
 `/public/video/puerto-madero.mp4` lo pasó el estudio (el original está fuera del
 repo, en `_material/hero-nuevo.mp4`). No es material generado: muestra Puerto

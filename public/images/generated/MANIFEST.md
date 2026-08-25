@@ -1,7 +1,7 @@
 # Imágenes generadas
 
-Seis fotografías de fondo generadas con IA (Higgsfield, Nano Banana 2), para
-las secciones oscuras. **No son fotos del estudio** y están acá documentadas
+Siete fotografías de fondo generadas con IA (Higgsfield, Nano Banana 2), para
+las secciones oscuras y el hero del home. **No son fotos del estudio** y están acá documentadas
 para que se puedan regenerar o reemplazar por fotografía real cuando el estudio
 la tenga.
 
@@ -65,6 +65,7 @@ su mejor momento.
 | `estudio-escritorio.webp` | 0,90 | 0,007 / 0,031 / 0,261 |
 | `contacto-agenda.webp` | 0,62 | 0,041 / 0,127 / 0,115 |
 | `cta-pliego.webp` | — | 0,006 / 0,229 / 0,416 |
+| `home-atardecer.webp` | — | 0,079 / 0,157 / 0,314 |
 
 `contacto-agenda` es la que más bajó porque salió sin ninguna zona oscura: hasta
 su tercio izquierdo daba 0,125 y el texto no tenía dónde apoyar.
@@ -189,13 +190,39 @@ titular grande encima y se repite en todo el sitio.
 
 ---
 
-## El hero del home NO está acá
+## home-atardecer.webp — 175 KB
 
-El video de fondo del home (`/public/video/puerto-madero.mp4`) y su póster
-(`/public/images/hero-puerto-madero.webp`) **no son material generado**: los
-pasó el estudio. Por eso no figuran en este manifiesto, que es sólo de imágenes
-hechas con IA. Están documentados en el README, en "El video del hero".
+Fondo del hero del home. Skyline de Puerto Madero al atardecer, con cielo de
+tormenta abriéndose en dorado: los docks de ladrillo, las grúas del puerto, las
+torres y el Puente de la Mujer asomando a la derecha. Reemplaza al video real
+(25/8/2026): el video necesitaba una capa pareja al 64% que lo apagaba y no
+impactaba; la imagen fija usa el velo direccional y se ve a opacidad plena.
+Lautaro eligió esta salida entre las variantes generadas.
 
-Ese hero tampoco cambió con esta tanda: se ve la ciudad y nunca fue el problema.
-Sigue con su capa pareja al 75%, calibrada cuadro por cuadro del loop con
-`tools/contraste.mjs`.
+**Es la única de las siete que muestra un lugar real reconocible.** No viola la
+regla del edificio: muestra la zona, no la oficina ni la fachada del estudio, lo
+mismo que ya mostraba el video real al que reemplaza.
+
+> Cinematic wide photograph of the Puerto Madero waterfront skyline in Buenos
+> Aires at dramatic golden hour, modern glass towers and old brick dock
+> warehouses with harbor cranes seen from across the calm dock water, a heavy
+> stormy sky breaking open with warm golden late sunlight cutting under dark grey
+> clouds, the towers catching the amber light against the deep slate sky, long
+> reflections in the water. The city occupies the upper two thirds of the frame;
+> the dark water in the lower third falls into deep shadow. Moody, powerful,
+> real. Palette: slate grey, deep blue, near black water, strong warm gold light.
+> Medium format editorial photography, natural grain, matte. No people, no boats
+> with people, no legible signage, no readable text, no logos, no brands.
+
+---
+
+## El video que reemplazó (25/8/2026)
+
+Hasta esta tanda, el hero del home llevaba un video real de Puerto Madero que
+pasó el estudio (`/public/video/puerto-madero.mp4`, póster
+`/public/images/hero-puerto-madero.webp`). **Los dos archivos siguen en el repo
+por si se vuelve**, y el original sin comprimir está en `_material/`. Su
+procesado con ffmpeg quedó documentado en el README, en "El video del hero
+(retirado)". El motivo del cambio: con video la capa tiene que ser pareja
+(64%, calibrada cuadro por cuadro con `tools/contraste.mjs`) y eso lo apagaba;
+además, del encuadre panorámico en mobile se veía sólo el 21% central.
