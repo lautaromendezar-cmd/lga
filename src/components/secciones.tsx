@@ -83,43 +83,21 @@ export function Hero({
             )}
           </div>
         )}
-        {video ? (
-          /* Capa pareja, no degradado.
-             Con un degradado la mitad de abajo se iba a negro puro y se comía
-             justo la parte del video que vale (el puente, los galpones, el
-             agua). Una sola capa uniforme baja todo por igual: la ciudad se ve
-             de punta a punta y el texto igual tiene piso.
+        {/* Velo direccional para todos los heros, con o sin video.
 
-             La opacidad NO es a ojo, y no se toca sin volver a medir con
-             `tools/contraste.mjs`, que recorre el loop entero.
+            El video real anterior exigía capa pareja (64%): su encuadre bajo
+            dejaba el puente y los galpones en la mitad de abajo, y el
+            degradado se los comía. El video actual es la animación de
+            `home-atardecer.webp` y comparte su composición, ciudad arriba y
+            agua abajo: el texto apoya sobre el agua, que es sacrificable, y
+            la ciudad queda a la vista. Los stops y sus mínimos están en
+            `.lga-velo` de globals.css.
 
-             Estaba en 75% y bajó a 64% cuando Lautaro pidió "un leve overlay
-             oscuro". No baja más, y el que lo impide es la bajada en #c4c4c9:
-             a 4,5:1 necesita que el fondo debajo no pase de 0,084 de
-             luminancia. Medido en el peor de los ocho cuadros del loop:
-               75% → no medido, era el valor viejo
-               64% → H1 5,73:1 · bajada 5,24:1 · eyebrow 5,85:1   PASA
-               58% → bajada 4,49:1                                NO PASA
-             El cruce exacto está en ~58,1%, o sea que cualquier cosa por
-             debajo de 60 queda sin margen para un cuadro que no esté entre
-             los ocho que muestrea el script.
-
-             Si alguna vez se quiere MUCHO más liviano, la palanca no es esta
-             capa sino el color de la bajada: en #e8e8ea el techo pasa de 0,084
-             a 0,140 de luminancia y el velo podría bajar a ~30%. Es la misma
-             jugada que ya se hizo con el eyebrow, que dejó de ser dorado por
-             esto mismo. Es una decisión de diseño, no una de contraste. */
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/64" />
-        ) : (
-          /* Velo direccional, no capa pareja. Antes eran estos dos gradientes
-             apilados —uno a 85% de ink sobre TODA la sección y otro a 95% sobre
-             el 84% de abajo— encima de una imagen ya bajada a opacidad 70. Con
-             texturas que de por sí tenían luminancia media 0,03 el resultado
-             era negro plano y la imagen no se veía: era la queja de Lautaro.
-             Ahora la imagen va entera y sólo se tapa donde apoya el texto.
-             Los stops están en `.lga-velo`, con la explicación del mínimo. */
-          <div aria-hidden="true" className="lga-velo absolute inset-0" />
-        )}
+            Un video cambia de luz solo: si se toca el video o el velo hay
+            que volver a medir el PEOR cuadro del loop entero con
+            `tools/contraste.mjs`, no un cuadro cualquiera. Con el video
+            anterior un cuadro daba 4,62:1 y otro del mismo loop 4,45:1. */}
+        <div aria-hidden="true" className="lga-velo absolute inset-0" />
         {/* Acá iba la trama de puntos. Se fue del hero por pedido de Lautaro:
             sobre el video se veía la cuadrícula y no el agua. Tenía sentido
             cuando el hero era negro plano y el punteado le daba materia; con

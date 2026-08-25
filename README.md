@@ -248,57 +248,48 @@ un respaldo dentro del JS que puede no correr no es un respaldo.
 Misma lógica para el preloader: el overlay arranca en `display: none` y sólo lo
 enciende ese script. Si no corre, no hay overlay. Nunca al revés.
 
-### El video del hero (retirado el 25/8/2026)
+### El video del hero
 
-El hero del home ya no lleva video: lleva una **imagen generada** del skyline de
-Puerto Madero al atardecer (`/public/images/generated/home-atardecer.webp`,
-documentada en el MANIFEST). El video real, con su capa pareja al 64%
-obligatoria, quedaba apagado y no impactaba; la imagen fija usa el velo
-direccional del resto de los heros y se ve a opacidad plena. El cambio también
-resolvió el pendiente de mobile: del video panorámico se veía sólo el 21%
-central.
+El hero del home lleva un **video generado**: la animación de
+`home-atardecer.webp` (nubes y agua en movimiento lento, cámara fija), hecha con
+Higgsfield a partir de esa misma imagen, que queda de póster. El primer cuadro
+es la misma escena: si el video no carga (conexión lenta, ahorro de datos,
+reduced-motion) queda la imagen quieta, sin salto.
 
-Todo lo que sigue queda documentado por si se vuelve al video, que **sigue en el
-repo**.
+Procesado con `ffmpeg` desde la salida cruda (1928×1076, 6 s, 14 MB, con audio):
 
-`/public/video/puerto-madero.mp4` lo pasó el estudio (el original está fuera del
-repo, en `_material/hero-nuevo.mp4`). No es material generado: muestra Puerto
-Madero real, que es donde tienen la oficina.
+1. **Loop ping-pong**: el clip concatenado con su reverso. La cámara es fija y
+   el movimiento (nubes, agua) es lento y sin dirección, así que la inversión no
+   se nota. Por eso el prompt del video pidió cámara fija y prohibió pájaros,
+   botes o cualquier cosa que cruce el cuadro con dirección.
+2. Sin audio, H.264 `crf 30`, `faststart`. Queda en **12 s y 2,3 MB**. Pesa más
+   que el video anterior (378 KB), pero `HeroVideo` lo monta después del `load`,
+   sólo con 4G o mejor y sin ahorro de datos: nunca compite con el LCP.
 
-Procesado con `ffmpeg`, a partir de un original de 1284×716, 5 s, 4,1 MB:
+Encima va el **velo direccional** (`.lga-velo`), no la capa pareja que
+necesitaba el video real: esta composición deja la ciudad arriba y el agua
+abajo, así que el texto apoya sobre el agua, que es sacrificable. Medido el loop
+entero: peor cuadro **H1 11,98:1 · bajada 10,07:1 · eyebrow 8,61:1** (el video
+real con capa al 64% daba 5,73 / 5,24 / 5,85).
 
-1. **Recorte de 120 px de cielo por arriba** (`crop=1284:596:0:120`). Sin eso, el
-   horizonte cae justo donde arranca el texto del hero y el skyline queda tapado
-   por el velo. Recortando, la ciudad sube y el texto se apoya sobre el agua.
-2. **Loop ping-pong**: se concatena el clip y después el mismo invertido. La
-   toma tiene un movimiento lento de cámara, así que un loop normal pega un
-   salto al volver al principio; en ping-pong es invisible.
-3. Sin audio, H.264 `crf 30`, `faststart`. Queda en **10 s y 378 KB**.
+> **Si se cambia el video, hay que volver a medir el contraste** con
+> `tools/contraste.mjs`, que recorre el loop entero. Un video cambia de luz solo
+> y medir un cuadro da falsos OK: con el video real un cuadro daba 4,62:1 y otro
+> del mismo loop 4,45:1. Ojo además: Chrome headless puede reportar
+> `prefers-reduced-motion: reduce` por defecto, con lo que el video no monta y
+> el medidor mide sólo el póster; el script ya emula la preferencia neutra.
 
-El póster es el primer cuadro del video ya recortado. Si el video no carga se ve
-la misma escena quieta, sin salto.
+#### El video real anterior (retirado el 25/8/2026)
 
-El hero con video **no lleva parallax**: el sobrante del 20% que usa el parallax
-obliga a escalar la imagen y recorta los costados, que es justo donde está el
-puente. Y un video ya se mueve solo.
-
-Encima del video va **una capa pareja** (`bg-ink/75`), no un degradado. Con
-degradado la mitad de abajo se iba a negro puro y se comía justo lo que vale del
-video: el puente, los galpones y los reflejos en el agua. Una capa uniforme baja
-todo por igual y la ciudad se ve de punta a punta.
-
-El eyebrow del hero con video va **en blanco y no en dorado** (`.lga-index-blanco`).
-El dorado es chico y hay reflejos casi blancos del propio video justo en esa
-banda: para taparlos con capa pareja haría falta subirla al 84%, o sea casi
-negro. Cambiar el color de un texto es más barato que apagar la imagen entera.
-
-> **Si se cambia el video, hay que volver a medir el contraste.** Con una imagen
-> fija alcanza con mirarla; un video cambia de luz solo y el contraste se cae sin
-> que nadie se entere. Se mide sobre el peor cuadro de TODO el loop, no sobre uno
-> cualquiera: con el video anterior el eyebrow daba 4,62:1 en el medio del loop y
-> 4,45:1 en los extremos, o sea que medir un cuadro daba un falso OK.
->
-> Peor caso actual del loop: H1 7,80:1 · bajada 5,15:1 · eyebrow 8,18:1.
+`/public/video/puerto-madero.mp4` lo pasó el estudio (el original sin comprimir
+está fuera del repo, en `_material/hero-nuevo.mp4`) y **sigue en el repo** por
+si se vuelve. Su receta: recorte de 120 px de cielo (`crop=1284:596:0:120`) para
+que el texto apoyara sobre el agua, loop ping-pong, sin audio, `crf 30`: 10 s y
+378 KB. Se retiró porque su encuadre exigía una capa pareja al 64% (el degradado
+se comía el puente y los galpones, que quedaban abajo) y así apagada la escena
+no impactaba. De esa etapa queda una decisión vigente: el eyebrow del hero es
+**blanco y no dorado** (`.lga-index-blanco`), porque el dorado a 11px exige un
+fondo casi negro.
 
 ### Tipografía: Inter para la interfaz, Krub para leer
 

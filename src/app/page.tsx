@@ -28,18 +28,20 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* El fondo es una imagen generada del skyline de Puerto Madero al
-          atardecer (ver MANIFEST.md). Reemplaza al video real: el video
-          necesitaba una capa pareja al 64% que lo apagaba y a Lautaro no le
-          impactaba. La imagen fija usa el velo direccional, así que se ve a
-          opacidad plena, y de paso resuelve el pendiente de mobile (del video
-          panorámico se veía sólo el 21% central). El video y su póster siguen
-          en /public por si se vuelve. */}
+      {/* El fondo es la imagen generada del skyline de Puerto Madero al
+          atardecer (ver MANIFEST.md) animada como video con Higgsfield: nubes
+          y agua en movimiento lento, cámara fija. El póster ES esa imagen, o
+          sea el primer cuadro de la misma escena: si el video no carga
+          (conexión lenta, ahorro de datos, reduced-motion) queda la escena
+          quieta, sin salto. Reemplazan al video real del estudio, que sigue
+          en /public/video/puerto-madero.mp4 por si se vuelve: necesitaba una
+          capa pareja al 64% que lo apagaba y no impactaba. */}
       <Hero
         eyebrow={home.hero.eyebrow}
         h1={home.hero.titulo}
         entrada={home.hero.entrada}
         imagen="/images/generated/home-atardecer.webp"
+        video="/video/home-atardecer.mp4"
         prioridad
         /* Un solo CTA, y va el de áreas en dorado. El de WhatsApp se sacó por
            redundante: el header ya lleva uno fijo, visible en todo momento y a

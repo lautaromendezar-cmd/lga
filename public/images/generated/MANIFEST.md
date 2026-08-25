@@ -192,12 +192,14 @@ titular grande encima y se repite en todo el sitio.
 
 ## home-atardecer.webp — 175 KB
 
-Fondo del hero del home. Skyline de Puerto Madero al atardecer, con cielo de
-tormenta abriéndose en dorado: los docks de ladrillo, las grúas del puerto, las
-torres y el Puente de la Mujer asomando a la derecha. Reemplaza al video real
-(25/8/2026): el video necesitaba una capa pareja al 64% que lo apagaba y no
-impactaba; la imagen fija usa el velo direccional y se ve a opacidad plena.
-Lautaro eligió esta salida entre las variantes generadas.
+Fondo y póster del hero del home. Skyline de Puerto Madero al atardecer, con
+cielo de tormenta abriéndose en dorado: los docks de ladrillo, las grúas del
+puerto, las torres y el Puente de la Mujer asomando a la derecha. Lautaro eligió
+esta salida entre las variantes generadas (25/8/2026) y después la animó como
+video (image-to-video en Higgsfield, cámara fija, nubes y agua en movimiento):
+`/public/video/home-atardecer.mp4`, procesado y documentado en el README, en
+"El video del hero". Esta imagen es el primer cuadro de esa escena, así que de
+póster no produce salto.
 
 **Es la única de las siete que muestra un lugar real reconocible.** No viola la
 regla del edificio: muestra la zona, no la oficina ni la fachada del estudio, lo
@@ -216,13 +218,13 @@ mismo que ya mostraba el video real al que reemplaza.
 
 ---
 
-## El video que reemplazó (25/8/2026)
+## El video real que reemplazó (25/8/2026)
 
 Hasta esta tanda, el hero del home llevaba un video real de Puerto Madero que
 pasó el estudio (`/public/video/puerto-madero.mp4`, póster
 `/public/images/hero-puerto-madero.webp`). **Los dos archivos siguen en el repo
 por si se vuelve**, y el original sin comprimir está en `_material/`. Su
-procesado con ffmpeg quedó documentado en el README, en "El video del hero
-(retirado)". El motivo del cambio: con video la capa tiene que ser pareja
-(64%, calibrada cuadro por cuadro con `tools/contraste.mjs`) y eso lo apagaba;
-además, del encuadre panorámico en mobile se veía sólo el 21% central.
+procesado y el motivo del retiro quedaron documentados en el README, en "El
+video real anterior": su encuadre exigía una capa pareja al 64% que lo apagaba.
+El video generado actual usa el velo direccional y está medido cuadro por
+cuadro con `tools/contraste.mjs`.

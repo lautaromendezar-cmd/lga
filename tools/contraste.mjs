@@ -77,6 +77,11 @@ const navegador = await puppeteer.launch({
 });
 const pagina = await navegador.newPage();
 await pagina.setViewport({ width: 1440, height: 900 });
+// Chrome headless puede reportar prefers-reduced-motion: reduce por defecto
+// (pasa en esta máquina). HeroVideo respeta esa preferencia y no monta el
+// video, así que el medidor decía "no hay video" y medía sólo el póster.
+// Se emula la preferencia neutra: acá queremos el video andando.
+await pagina.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 // Sin preloader: interesa el hero, no la animación de entrada.
 await pagina.evaluateOnNewDocument(() => {
   try {

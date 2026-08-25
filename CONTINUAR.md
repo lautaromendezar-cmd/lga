@@ -42,13 +42,23 @@ camino —tres de ellas sobre cómo NO medir contraste— en la sección 5.
 **El diseño está completo y consistente**; lo que falta es contenido del cliente
 (PENDIENTES.md) e infraestructura (GTM, dominio, Search Console).
 
-**Dos cosas quedaron ofrecidas y sin respuesta**, por si se retoman:
+**Lo que siguió (misma fecha, sesión en la PC de escritorio):** se retomó acá
+con `git pull`. En orden: (1) se quitó el bloque "Escribinos por tu tema" de
+/contacto; (2) se leyó el cuestionario de Florencia (el PDF quedó en
+`_material/` de esta PC, estaba suelto en la raíz del repo público) y se
+verificó que todo el contenido del sitio le es fiel; (3) repaso estético con
+`design-taste-frontend`: la nota del caso entró al bloque gris (prop `pie` de
+BloqueCaso) y el eyebrow del hero pasó a "Estudio jurídico en Puerto Madero";
+(4) **el hero del home cambió el video real por una escena generada**: imagen
+del skyline al atardecer elegida por Lautaro (`home-atardecer.webp`, en el
+MANIFEST) y su animación image-to-video (`home-atardecer.mp4`, receta en el
+README). Con la composición nueva el velo del hero con video pasó de capa
+pareja 64% a **direccional**, medido el loop entero: peor cuadro H1 11,98:1.
+El video real sigue en el repo por si se vuelve.
+
+**Una cosa quedó ofrecida y sin respuesta**, por si se retoma:
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
-- El velo del video no baja de 64% con el color actual de la bajada. Si se lo
-  quiere **mucho** más liviano, la palanca es pasar la bajada de `#c4c4c9` a
-  algo como `#e8e8ea`: el techo de luminancia sube de 0,084 a 0,140 y el velo
-  podría ir a ~30%. Es decisión de diseño, no de contraste.
 
 ---
 
@@ -339,6 +349,13 @@ El H1 puede seguir con opacidad porque sus palabras van dentro de cajas con
 **El contraste sobre video se mide en TODOS los cuadros del loop.** Un cuadro
 daba 4,62:1 (pasaba) y otro del mismo loop 4,45:1 (no pasaba). Para eso está
 `tools/contraste.mjs`.
+
+**Chrome headless puede reportar `prefers-reduced-motion: reduce` por defecto**
+(pasa en la PC de escritorio). `HeroVideo` respeta la preferencia y no monta el
+video, así que `contraste.mjs` decía "no hay video" y medía sólo el póster, un
+falso OK silencioso. El script ya emula la preferencia neutra con
+`emulateMediaFeatures`; cualquier otra herramienta de captura que necesite ver
+animaciones o el video tiene que hacer lo mismo.
 
 **`clip-path` sobre un elemento que ya tiene `transform`** se interpreta en las
 coordenadas transformadas. Rompió el reveal de las letras del logo al pasarlas a
