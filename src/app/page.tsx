@@ -5,15 +5,9 @@ import { estudio, faqGeneral } from '@/data/estudio';
 import { penal } from '@/data/areas';
 import { faqJsonLd } from '@/lib/jsonld';
 import { JsonLd } from '@/components/JsonLd';
-import {
-  Hero,
-  BarraCredibilidad,
-  BloqueCta,
-  BloqueCaso,
-  ComoTrabajamos,
-} from '@/components/secciones';
+import { Hero, BarraCredibilidad, BloqueCta, BloqueCaso } from '@/components/secciones';
 import { AreasDestacadas } from '@/components/AreasDestacadas';
-import { EquipoHover } from '@/components/EquipoHover';
+import { EquipoTira } from '@/components/EquipoTira';
 import { BotonLink, EncabezadoSeccion, ListaFaq } from '@/components/ui';
 import { CtaSticky } from '@/components/CtaSticky';
 import { Footer } from '@/components/Footer';
@@ -74,40 +68,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Cómo trabajamos: encabezado sticky a la izquierda, pasos a la derecha.
-          Es una de las dos secciones en gris: el fondo alterna a propósito
-          (blanco / gris / blanco) para que las secciones no se fundan. */}
-      <section aria-labelledby="trabajo-titulo" className="border-y border-line bg-bone">
-        <div className="lga-container py-24 lg:py-32">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <EncabezadoSeccion
-                id="trabajo-titulo"
-                titulo={home.trabajoSeccion.titulo}
-                entrada={home.trabajoSeccion.entrada}
-              />
-            </div>
+      {/* Acá vivía "Cómo trabajamos" con el panel de honorarios. Se eliminó al
+          acortar el home (medía 7,8 pantallas en desktop y 10,7 en mobile) y
+          era el recorte más claro de todos: la sección estaba IDÉNTICA en
+          /estudio —mismo componente, mismo copy, o sea contenido duplicado de
+          verdad— y encima el propio home ya la contesta más abajo, en la FAQ:
+          "¿La primera consulta se cobra?", "¿Cómo se pagan los honorarios?" y
+          "¿Cada cuánto me van a decir cómo va mi causa?" son exactamente los
+          tres pasos y el panel de precios. Se decía tres veces en una página.
+          El argumento de honorarios no se perdió: sigue en la FAQ y entero en
+          /estudio. */}
 
-            <div>
-              <ComoTrabajamos />
-
-              <div data-anim="up" className="mt-10 border border-line bg-white p-7 lg:p-9">
-                <p className="lga-eyebrow">Honorarios</p>
-                <div className="mt-5 grid gap-4">
-                  {estudio.honorarios.map((linea) => (
-                    <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-                      {linea}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Equipo: en blanco, entre las dos secciones grises */}
-      <section aria-labelledby="equipo-titulo">
+      {/* Equipo, en tira compacta */}
+      {/* En blanco y con filete arriba, NO en gris. Con "Cómo trabajamos"
+          afuera el home dejó de alternar solo: el bloque del caso que sigue ya
+          es gris, así que dos secciones grises pegadas se fundían en una sola
+          mancha. El filete hace de separador y el gris queda para el caso. */}
+      <section aria-labelledby="equipo-titulo" className="border-t border-line">
         <div className="lga-container py-24 lg:py-32">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <EncabezadoSeccion
@@ -120,7 +97,7 @@ export default function Home() {
             </div>
           </div>
 
-          <EquipoHover />
+          <EquipoTira />
         </div>
       </section>
 

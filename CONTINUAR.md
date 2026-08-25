@@ -188,6 +188,17 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   `.lga-velo`, `.lga-velo-lateral` y `.lga-velo-denso` de `globals.css`.
   **Ninguna imagen tiene personas ni muestra el edificio del estudio**, y ninguna
   tiene texto legible: un documento escrito por IA son garabatos.
+- **El home se acortó un 23%** (25/8/2026): medía 7,8 pantallas en desktop y
+  10,7 en mobile, y quedó en 6,0 y 8,4. Salió "Cómo trabajamos" con su panel de
+  honorarios —estaba idéntica en /estudio, mismo componente y mismo copy, y
+  encima la FAQ del propio home ya contesta los tres pasos y el precio— y el
+  equipo pasó de fotos con hover a una tira de cuatro nombres que enlazan a su
+  ficha en /estudio. `EquipoHover` se eliminó; lo reemplaza `EquipoTira`, que
+  es Server Component y no arrastra GSAP. Se evaluaron y **no** se tocaron el
+  caso real de penal ni la FAQ (la FAQ lleva el JSON-LD que puede salir como
+  resultado enriquecido). Ojo con el ritmo de fondos: sin la sección gris de
+  "Cómo trabajamos" el equipo tuvo que quedar en blanco con filete, porque en
+  gris se fundía con el bloque del caso, que también es gris.
 - **El menú superior va agrupado a la derecha** (25/8/2026, misma referencia):
   el logotipo solo a la izquierda y la nav pegada al botón de WhatsApp, en vez
   de la nav centrada con el botón suelto en la punta.

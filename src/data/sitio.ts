@@ -51,11 +51,8 @@ export const home = {
       'Tres áreas y un mismo criterio: los cuatro abogados del estudio intervienen en cada causa, sin importar el fuero.',
   },
 
-  trabajoSeccion: {
-    titulo: 'Cómo trabajamos',
-    entrada:
-      'Lo que la mayoría de las webs de estudios no dice: cuánto cuesta la consulta, qué pasa el primer día y cada cuánto te enteramos.',
-  },
+  // Aca vivia `trabajoSeccion`. Se fue con la seccion "Como trabajamos" del
+  // home: estaba identica en /estudio y la FAQ del propio home ya la contesta.
 
   equipoSeccion: {
     titulo: 'El equipo',
