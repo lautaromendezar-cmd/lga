@@ -27,9 +27,9 @@ La tanda nueva cambia las dos mitades del problema:
    tapa sólo donde apoya el texto. Ver `.lga-velo`, `.lga-velo-lateral` y
    `.lga-velo-denso` en `globals.css`, que llevan los números y el porqué.
 
-Se verifica con `node tools/contraste-secciones.mjs`: 260 bloques de texto sobre
+Se verifica con `node tools/contraste-secciones.mjs`: 256 bloques de texto sobre
 imagen, en nueve páginas y dos anchos, recorriendo todo el desplazamiento del
-parallax. Peor caso actual **3,92:1** contra un mínimo de 3.
+parallax. Peor caso actual **4,79:1** contra un mínimo de 3.
 
 ## Reglas que se respetaron al generarlas
 

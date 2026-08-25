@@ -1,7 +1,13 @@
 # Continuar desde otra máquina
 
-Estado al **24 de agosto de 2026, fin del día**. Este archivo es el punto de
+Estado al **25 de agosto de 2026, fin del día**. Este archivo es el punto de
 entrada: leelo antes que el README.
+
+> **Al retomar, lo primero:** `git pull`. Todo lo de abajo está commiteado y
+> pusheado a `main`, y el árbol de trabajo quedó limpio — no hay nada a medio
+> hacer en ninguna máquina. Después `npm install`, y si vas a verificar algo,
+> `npm i --no-save puppeteer-core sharp`, que no son dependencias del proyecto.
+> `_material/` y `.env.local` no viajan: ver la sección 1.
 
 - **Repo:** https://github.com/lautaromendezar-cmd/lga — rama `main`, **público**
 - **Online:** https://lga-beta.vercel.app (Vercel, proyecto `lga`, push a `main` redespliega)
@@ -18,13 +24,31 @@ sobre claro, preloader a ~1,4 s, home y páginas internas con los mismos
 patrones (grilla asimétrica de áreas, splits con encabezado sticky, FAQ en
 dos columnas). Cada tanda pasó los 191 chequeos y está deployada.
 
-**Y después, la tanda 6:** las secciones oscuras dejaron de ser negras. Las seis
-texturas abstractas se reemplazaron por fotografía con asunto y la capa pareja
-pasó a velo direccional. Ver "Diseño" más abajo. Trajo una herramienta nueva,
-`npm run contraste`, que mide 260 bloques de texto sobre imagen.
+**Lo último que pasó (25/8, seis commits, `2aed5f0` → `851210e`):** una sesión
+entera de devoluciones de Lautaro sobre lo del día anterior. En orden:
+
+| Commit | Qué |
+| --- | --- |
+| `2aed5f0` | **Las secciones oscuras dejan de ser negras.** Las seis texturas abstractas se reemplazaron por fotografía con asunto y la capa pareja pasó a velo direccional. Trajo `npm run contraste`, que mide 256 bloques de texto sobre imagen |
+| `d7f50b7` | Se elimina el bloque "Otras áreas" de las páginas de área, y **el header deja de volverse transparente al llegar al fondo** (era `end: 'max'` en el ScrollTrigger) |
+| `46a4237` | **El pie del hero va en dos columnas** —bajada a la izquierda, acciones a la derecha— sobre una referencia que pasó Lautaro (el hero de Oris Maritime) |
+| `9ccbba0` | **El menú se agrupa a la derecha**, se va la trama del hero, el velo del video baja de 75% a 64% y el home queda con un solo CTA |
+| `88be517` | **El home se acorta un 23%**: sale "Cómo trabajamos" (estaba duplicada en /estudio y en la propia FAQ) y el equipo pasa a una tira de nombres |
+| `851210e` | La FAQ pierde las barras de los extremos y el footer queda negro plano, sin trama |
+
+El detalle de cada uno está abajo en "Diseño", y las trampas que salieron en el
+camino —tres de ellas sobre cómo NO medir contraste— en la sección 5.
 
 **El diseño está completo y consistente**; lo que falta es contenido del cliente
 (PENDIENTES.md) e infraestructura (GTM, dominio, Search Console).
+
+**Dos cosas quedaron ofrecidas y sin respuesta**, por si se retoman:
+- El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
+  otras 0,8 pantallas de desktop si se decide sacarlo.
+- El velo del video no baja de 64% con el color actual de la bajada. Si se lo
+  quiere **mucho** más liviano, la palanca es pasar la bajada de `#c4c4c9` a
+  algo como `#e8e8ea`: el techo de luminancia sube de 0,084 a 0,140 y el velo
+  podría ir a ~30%. Es decisión de diseño, no de contraste.
 
 ---
 
@@ -69,8 +93,9 @@ npm run dev
 | `npm run contraste` | Contraste de las secciones oscuras con foto (necesita el server en 3210) |
 | `npm run og` | Regenera las 6 imágenes Open Graph (necesita Chrome) |
 
-Las herramientas de verificación visual (`tools/contraste.mjs`) necesitan dos
-paquetes que **no** son dependencias del proyecto:
+Las dos herramientas de contraste (`tools/contraste.mjs` y
+`tools/contraste-secciones.mjs`) necesitan dos paquetes que **no** son
+dependencias del proyecto:
 
 ```bash
 npm i --no-save puppeteer-core sharp
@@ -101,14 +126,17 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 
 ### Diseño
 
-- **Tipografía: Archivo (títulos y UI, semi-expandida en titulares) + Krub
-  (cuerpo).** Historia: Cormorant Garamond leía como plantilla → Inter → Archivo
-  (24/8/2026, pase con `redesign-existing-projects`: Inter era lo que hacía leer
-  el sitio como genérico). Archivo entra por `next/font/google` pero se sirve
-  self-hosted desde el build; el eje `wdth` va en 112 vía
-  `font-variation-settings` en los h1-h4 y `.lga-display` (la UI chica queda en
-  ancho normal). La regla del par sigue: lo que se *lee* de corrido va en Krub,
-  lo que se *usa* (botón, rótulo, navegación) va en Archivo.
+- **Tipografía: Satoshi (títulos y UI) + Krub (cuerpo).** Las dos self-hosted
+  en `/public/fonts`, sin Google Fonts por CDN. Satoshi es variable: un archivo
+  cubre 300-900. Historia completa: Cormorant Garamond leía como plantilla →
+  Inter era la default de media web → Archivo semi-expandida no convenció
+  ("no me gusta el estilo y me parece enorme") → **Satoshi**, que es el punto
+  medio. La regla del par sigue: lo que se *lee* de corrido va en Krub, lo que
+  se *usa* (botón, rótulo, navegación) va en Satoshi.
+
+  > Este párrafo describía Archivo hasta el 25/8 y contradecía a la tanda 3, que
+  > está más abajo y cuenta el cambio a Satoshi. Si volvés a tocar la
+  > tipografía, actualizá **los dos** lugares.
 - **Paleta del logo real**, con los contrastes calculados. Hay **tres dorados**
   porque `#C8973F` da 2,5:1 sobre blanco y no sirve como color de texto.
 - **El isologo son paths SVG**, no texto. Antes dependía de la fuente del sitio,
@@ -234,11 +262,11 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   depender del JS.
 - `tools/contraste.mjs` → contraste del hero del home **cuadro por cuadro del
   video**.
-- `npm run contraste` (`tools/contraste-secciones.mjs`) → **260 bloques de texto
+- `npm run contraste` (`tools/contraste-secciones.mjs`) → **256 bloques de texto
   sobre foto**, en las nueve páginas y en dos anchos, recorriendo todo el
   desplazamiento del parallax. Esconde el texto, saca captura y busca el pixel
   más claro debajo de cada renglón: el peor caso, no el promedio. Peor caso
-  actual **3,92:1** contra un mínimo de 3. Es obligatorio correrlo si se toca un
+  actual **4,79:1** contra un mínimo de 3. Es obligatorio correrlo si se toca un
   velo, una imagen de fondo o un color de texto sobre oscuro.
 - Lighthouse mobile (mediana de 3): **95 / 100 / 100 / 100**. Desktop: 98.
 

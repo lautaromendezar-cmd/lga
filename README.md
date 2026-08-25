@@ -53,7 +53,7 @@ Necesita el server ya levantado en el 3210 (`npm run build && npx next start -p
 3210`). Recorre las nueve páginas en dos anchos, busca todas las secciones
 oscuras que tengan una fotografía de fondo, esconde el texto, saca captura y
 mide el **pixel más claro debajo de cada renglón**: el peor caso, no el
-promedio. Son 260 bloques y el peor caso actual es 3,92:1 contra un mínimo de 3.
+promedio. Son 256 bloques y el peor caso actual es 4,79:1 contra un mínimo de 3.
 
 **Es obligatorio correrlo si se toca un velo, una imagen de fondo o un color de
 texto sobre oscuro.** Cambiar cualquiera de esas tres cosas mueve el contraste
