@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { contacto } from '@/data/sitio';
 import { estudio } from '@/data/estudio';
-import { areasPublicadas } from '@/data/areas';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
 import { JsonLd } from '@/components/JsonLd';
 import { Hero } from '@/components/secciones';
@@ -155,42 +154,6 @@ export default function PaginaContacto() {
               {estudio.cobertura.otrasProvincias}
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Atajo por área: cada uno abre WhatsApp con su mensaje */}
-      <section aria-labelledby="areas-titulo" className="border-y border-line bg-bone">
-        <div className="lga-container py-20 lg:py-24">
-          <EncabezadoSeccion
-            id="areas-titulo"
-            titulo="Escribinos por tu tema"
-            entrada="Si ya sabés de qué se trata, elegí el área: el mensaje va prellenado y nos ahorramos una vuelta."
-            className="mb-12"
-          />
-
-          <ul className="grid gap-px border border-line bg-[--color-line] lg:grid-cols-3">
-            {areasPublicadas.map((a) => (
-              <li key={a.slug} data-anim="up" className="bg-bone">
-                <WhatsappLink
-                  mensaje={a.whatsappMensaje}
-                  area={a.slug}
-                  ubicacion="contacto-por-area"
-                  className="group flex h-full flex-col gap-3 p-8 transition-colors hover:bg-white lg:p-11"
-                >
-                  <span className="lga-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight transition-colors group-hover:text-gold-ink">
-                    {a.nombre}
-                  </span>
-                  <span className="text-sm leading-relaxed text-slate">{a.resumen}</span>
-                  <span
-                    aria-hidden="true"
-                    className="mt-auto pt-6 text-gold-ink transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </WhatsappLink>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
