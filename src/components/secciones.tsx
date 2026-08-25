@@ -90,11 +90,26 @@ export function Hero({
              agua). Una sola capa uniforme baja todo por igual: la ciudad se ve
              de punta a punta y el texto igual tiene piso.
 
-             La opacidad no es a ojo. El texto más exigente es el eyebrow: es
-             chico y va en dorado, así que necesita 4,5:1 y el fondo abajo tiene
-             que quedar en torno a rgb(55) o menos. Ver la nota del README sobre
-             medir el peor cuadro de TODO el loop antes de tocar este número. */
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/75" />
+             La opacidad NO es a ojo, y no se toca sin volver a medir con
+             `tools/contraste.mjs`, que recorre el loop entero.
+
+             Estaba en 75% y bajó a 64% cuando Lautaro pidió "un leve overlay
+             oscuro". No baja más, y el que lo impide es la bajada en #c4c4c9:
+             a 4,5:1 necesita que el fondo debajo no pase de 0,084 de
+             luminancia. Medido en el peor de los ocho cuadros del loop:
+               75% → no medido, era el valor viejo
+               64% → H1 5,73:1 · bajada 5,24:1 · eyebrow 5,85:1   PASA
+               58% → bajada 4,49:1                                NO PASA
+             El cruce exacto está en ~58,1%, o sea que cualquier cosa por
+             debajo de 60 queda sin margen para un cuadro que no esté entre
+             los ocho que muestrea el script.
+
+             Si alguna vez se quiere MUCHO más liviano, la palanca no es esta
+             capa sino el color de la bajada: en #e8e8ea el techo pasa de 0,084
+             a 0,140 de luminancia y el velo podría bajar a ~30%. Es la misma
+             jugada que ya se hizo con el eyebrow, que dejó de ser dorado por
+             esto mismo. Es una decisión de diseño, no una de contraste. */
+          <div aria-hidden="true" className="absolute inset-0 bg-ink/64" />
         ) : (
           /* Velo direccional, no capa pareja. Antes eran estos dos gradientes
              apilados —uno a 85% de ink sobre TODA la sección y otro a 95% sobre
@@ -105,7 +120,11 @@ export function Hero({
              Los stops están en `.lga-velo`, con la explicación del mínimo. */
           <div aria-hidden="true" className="lga-velo absolute inset-0" />
         )}
-        <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
+        {/* Acá iba la trama de puntos. Se fue del hero por pedido de Lautaro:
+            sobre el video se veía la cuadrícula y no el agua. Tenía sentido
+            cuando el hero era negro plano y el punteado le daba materia; con
+            fotografía debajo compite con ella y no aporta. Sigue en el bloque
+            de CTA, en los paneles de áreas, en el 404 y en el footer. */}
 
         <div className="lga-container relative pb-16 lg:pb-24">
           {eyebrow && (

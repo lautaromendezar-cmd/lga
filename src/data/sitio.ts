@@ -30,7 +30,9 @@ export const home = {
     titulo: 'Cuatro abogados trabajan tu causa. No uno.',
     entrada:
       'Penal, familia y civil en CABA, Provincia de Buenos Aires y fuero federal, con actualización semanal del expediente y guardia ante una detención.',
-    ctaPrimario: 'Consultar por WhatsApp',
+    // El hero del home dejo de tener CTA de WhatsApp: el header ya lleva uno
+    // fijo y era el mismo boton dos veces en la misma pantalla. Queda una
+    // sola llamada. En las paginas de area sigue estando, ahi es la campana.
     ctaSecundario: 'Ver las áreas',
     mensajeWhatsapp: 'Hola, quería hacer una consulta con el estudio.',
   },

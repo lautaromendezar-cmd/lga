@@ -127,73 +127,81 @@ export function Header() {
             <LogoHeader oscuro={!claro} />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
-            {nav.slice(1).map((item) => {
-              const activo = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={activo ? 'page' : undefined}
-                  className={`relative py-1 font-display text-[0.78rem] font-semibold uppercase tracking-[0.15em] transition-colors ${
-                    claro ? 'text-ink hover:text-gold-ink' : 'text-white hover:text-gold'
-                  }`}
-                >
-                  {item.label}
+          {/* La nav y el botón van juntos, apoyados contra el margen derecho,
+              y no la nav centrada con el botón suelto en la punta. Es el
+              reordenamiento que pidió Lautaro sobre la referencia de Oris: el
+              logotipo solo a la izquierda y todo lo navegable agrupado del
+              otro lado, que además lee como un bloque y no como tres cosas
+              repartidas. */}
+          <div className="flex items-center gap-8 lg:gap-10">
+            <nav aria-label="Principal" className="hidden items-center gap-8 lg:flex">
+              {nav.slice(1).map((item) => {
+                const activo = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={activo ? 'page' : undefined}
+                    className={`relative py-1 font-display text-[0.78rem] font-semibold uppercase tracking-[0.15em] transition-colors ${
+                      claro ? 'text-ink hover:text-gold-ink' : 'text-white hover:text-gold'
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -bottom-0.5 left-0 h-px bg-gold transition-all duration-300 ${
+                        activo ? 'w-full' : 'w-0'
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <WhatsappLink
+                mensaje={MENSAJE}
+                area="header"
+                ubicacion="header"
+                className={`hidden rounded-xs px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
+                  claro
+                    ? 'bg-ink text-white hover:bg-gold-ink'
+                    : 'border border-gold/70 text-white hover:bg-gold hover:text-ink'
+                }`}
+              >
+                WhatsApp
+              </WhatsappLink>
+
+              <button
+                ref={botonMenu}
+                type="button"
+                onClick={() => setAbierto((v) => !v)}
+                aria-expanded={abierto}
+                aria-controls="menu-mobile"
+                className={`relative z-10 flex h-11 w-11 items-center justify-center lg:hidden ${
+                  abierto || !claro ? 'text-white' : 'text-ink'
+                }`}
+              >
+                <span className="sr-only">{abierto ? 'Cerrar menú' : 'Abrir menú'}</span>
+                <span aria-hidden="true" className="flex w-6 flex-col gap-[5px]">
                   <span
-                    aria-hidden="true"
-                    className={`absolute -bottom-0.5 left-0 h-px bg-gold transition-all duration-300 ${
-                      activo ? 'w-full' : 'w-0'
+                    className={`block h-px w-full bg-current transition-transform duration-300 ${
+                      abierto ? 'translate-y-[6px] rotate-45' : ''
                     }`}
                   />
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <WhatsappLink
-              mensaje={MENSAJE}
-              area="header"
-              ubicacion="header"
-              className={`hidden rounded-xs px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
-                claro
-                  ? 'bg-ink text-white hover:bg-gold-ink'
-                  : 'border border-gold/70 text-white hover:bg-gold hover:text-ink'
-              }`}
-            >
-              WhatsApp
-            </WhatsappLink>
-
-            <button
-              ref={botonMenu}
-              type="button"
-              onClick={() => setAbierto((v) => !v)}
-              aria-expanded={abierto}
-              aria-controls="menu-mobile"
-              className={`relative z-10 flex h-11 w-11 items-center justify-center lg:hidden ${
-                abierto || !claro ? 'text-white' : 'text-ink'
-              }`}
-            >
-              <span className="sr-only">{abierto ? 'Cerrar menú' : 'Abrir menú'}</span>
-              <span aria-hidden="true" className="flex w-6 flex-col gap-[5px]">
-                <span
-                  className={`block h-px w-full bg-current transition-transform duration-300 ${
-                    abierto ? 'translate-y-[6px] rotate-45' : ''
-                  }`}
-                />
-                <span
-                  className={`block h-px w-full bg-current transition-opacity duration-200 ${
-                    abierto ? 'opacity-0' : ''
-                  }`}
-                />
-                <span
-                  className={`block h-px w-full bg-current transition-transform duration-300 ${
-                    abierto ? '-translate-y-[6px] -rotate-45' : ''
-                  }`}
-                />
-              </span>
-            </button>
+                  <span
+                    className={`block h-px w-full bg-current transition-opacity duration-200 ${
+                      abierto ? 'opacity-0' : ''
+                    }`}
+                  />
+                  <span
+                    className={`block h-px w-full bg-current transition-transform duration-300 ${
+                      abierto ? '-translate-y-[6px] -rotate-45' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </header>

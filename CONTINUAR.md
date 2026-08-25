@@ -188,6 +188,17 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   `.lga-velo`, `.lga-velo-lateral` y `.lga-velo-denso` de `globals.css`.
   **Ninguna imagen tiene personas ni muestra el edificio del estudio**, y ninguna
   tiene texto legible: un documento escrito por IA son garabatos.
+- **El menú superior va agrupado a la derecha** (25/8/2026, misma referencia):
+  el logotipo solo a la izquierda y la nav pegada al botón de WhatsApp, en vez
+  de la nav centrada con el botón suelto en la punta.
+- **El hero del home tiene un solo CTA**, el de áreas, en dorado. El de
+  WhatsApp se sacó por redundante: el header ya lleva uno fijo. **En las páginas
+  de área no se toca**: ahí el WhatsApp sobre el pliegue es la campaña entera.
+- **La trama de puntos se fue del hero.** Sobre el video se veía la cuadrícula
+  y no el agua. Sigue en el bloque de CTA, los paneles de áreas, el 404 y el
+  footer. Y el velo del video bajó de 75% a **64%** — el mínimo con margen: a
+  58% la bajada da 4,49:1 y no pasa. Si se quiere mucho más liviano, la palanca
+  es el color de la bajada, no la capa (está explicado en el componente).
 - **El pie del hero va en dos columnas** (25/8/2026, sobre una referencia que
   pasó Lautaro, el hero de Oris Maritime): la bajada a la izquierda y las
   acciones lejos, a la derecha, apoyadas en la misma línea de base. Antes iba

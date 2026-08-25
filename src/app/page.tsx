@@ -14,7 +14,7 @@ import {
 } from '@/components/secciones';
 import { AreasDestacadas } from '@/components/AreasDestacadas';
 import { EquipoHover } from '@/components/EquipoHover';
-import { BotonWhatsapp, BotonLink, EncabezadoSeccion, ListaFaq } from '@/components/ui';
+import { BotonLink, EncabezadoSeccion, ListaFaq } from '@/components/ui';
 import { CtaSticky } from '@/components/CtaSticky';
 import { Footer } from '@/components/Footer';
 
@@ -44,24 +44,18 @@ export default function Home() {
         imagen="/images/hero-puerto-madero.webp"
         video="/video/puerto-madero.mp4"
         prioridad
+        /* Un solo CTA, y va el de áreas en dorado. El de WhatsApp se sacó por
+           redundante: el header ya lleva uno fijo, visible en todo momento y a
+           dos centímetros de acá. En el home eso no cuesta nada —la home no es
+           la landing de Ads— y el hero gana una sola llamada clara: mirá lo
+           que hacemos. En las páginas de área NO se toca, ahí el WhatsApp
+           sobre el pliegue es el negocio entero de la campaña. */
         acciones={
-          <>
-            <span data-hero-cta className="inline-block">
-              <BotonWhatsapp
-                mensaje={home.hero.mensajeWhatsapp}
-                area="home"
-                ubicacion="hero"
-                variante="oro"
-              >
-                {home.hero.ctaPrimario}
-              </BotonWhatsapp>
-            </span>
-            <span data-hero-cta className="inline-block">
-              <BotonLink href="#areas" variante="contornoOscuro">
-                {home.hero.ctaSecundario}
-              </BotonLink>
-            </span>
-          </>
+          <span data-hero-cta className="inline-block">
+            <BotonLink href="#areas" variante="oro">
+              {home.hero.ctaSecundario}
+            </BotonLink>
+          </span>
         }
       />
 
