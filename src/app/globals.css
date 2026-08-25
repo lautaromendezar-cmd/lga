@@ -106,7 +106,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
+    /* 560 y no 700: bold quedaba "chato y gordo" (Lautaro, 25/8, sobre la
+       referencia de PP Mori a 550/615). La variable interpola el peso exacto. */
+    font-weight: 560;
     line-height: 1.06;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -213,7 +215,7 @@
      peso y tracking en quince lugares. */
   .lga-display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 560;
     letter-spacing: -0.02em;
     line-height: 1.1;
   }

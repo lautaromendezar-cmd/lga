@@ -144,7 +144,7 @@ const plantilla = (pieza) => `<!doctype html>
   .fila { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
   .kicker { font-family: 'General Sans', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #C8973F; display: flex; align-items: center; gap: 16px; }
   .kicker::before { content: ''; width: 44px; height: 1px; background: #C8973F; }
-  h1 { position: relative; font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
+  h1 { position: relative; font-family: 'General Sans', sans-serif; font-weight: 560; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
   .pie { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #2A2A2D; padding-top: 26px; }
   .pie span { font-family: Krub, sans-serif; font-size: 17px; color: #b6b6bb; }
   .marca { font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
