@@ -97,15 +97,17 @@ export function LogoHeader({ oscuro = false }: { oscuro?: boolean }) {
     <span className="flex items-center gap-3">
       <MarcaLGA className="h-9 w-auto shrink-0" />
       <span className="flex flex-col leading-none">
+        {/* duration-300: acompaña la transición del fondo del header, para
+            que el logotipo no cambie de color antes que el resto. */}
         <span
-          className={`font-display text-[0.82rem] font-bold uppercase tracking-[0.22em] ${
+          className={`font-display text-[0.82rem] font-bold uppercase tracking-[0.22em] transition-colors duration-300 ${
             oscuro ? 'text-white' : 'text-ink'
           }`}
         >
           Legal Group
         </span>
         <span
-          className={`mt-[0.3rem] font-display text-[0.5rem] font-semibold uppercase tracking-[0.46em] ${
+          className={`mt-[0.3rem] font-display text-[0.5rem] font-semibold uppercase tracking-[0.46em] transition-colors duration-300 ${
             oscuro ? 'text-gold' : 'text-gold-ink'
           }`}
         >

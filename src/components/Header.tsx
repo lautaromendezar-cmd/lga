@@ -53,18 +53,19 @@ export function Header() {
       // start/end numéricos: es la posición de scroll en px, sin depender de
       // ningún trigger del DOM. A los 90px el hero ya quedó atrás.
       //
-      // El end NO puede ser 'max'. Un ScrollTrigger está activo mientras
-      // `scroll >= start && scroll < end`, así que con end en el máximo se
-      // apaga justo en el último pixel de scroll: al llegar al fondo el header
-      // volvía a transparente y quedaba encimado con el bloque de CTA, que es
-      // oscuro y ya tiene su propio botón dorado. Medido en /penal: a 4953px
-      // blanco, a 5153px (el máximo) transparente. Un pixel más y nunca se
-      // apaga. Va como función + invalidateOnRefresh para que se recalcule si
-      // cambia el alto del documento.
+      // El end NO puede ser 'max' NI `maxScroll + 1`. Un ScrollTrigger está
+      // activo mientras `scroll >= start && scroll < end`. Con 'max' se
+      // apagaba en el último pixel de scroll (medido en /penal: a 4953px
+      // blanco, a 5153px transparente). Con `maxScroll + 1` calculado en el
+      // refresh pasaba algo peor e intermitente: si el documento se ACHICA
+      // después (un acordeón de la FAQ que se cierra, un layout que asienta),
+      // el end queda viejo, el scroll lo supera y el header volvía a
+      // transparente en medio de una sección blanca. Acá no hay "final":
+      // pasados los 90px el header es claro para siempre, así que el end es
+      // sencillamente infinito y ningún cambio de alto lo puede vencer.
       const st = ScrollTrigger.create({
         start: 90,
-        end: () => ScrollTrigger.maxScroll(window) + 1,
-        invalidateOnRefresh: true,
+        end: Number.MAX_SAFE_INTEGER,
         onToggle: (self) => setPegado(self.isActive),
       });
       setPegado(window.scrollY > 90);
@@ -111,7 +112,11 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[120] transition-[background-color,border-color,box-shadow] duration-500 ${
+        /* El fondo y los textos cambian A LA VEZ (300ms los dos). Antes el
+           fondo iba a 500ms y los textos a los 150ms default: al cruzar el
+           umbral los links ya eran negros sobre un fondo todavía
+           transparente, y durante un tercio de segundo no se leía nada. */
+        className={`fixed inset-x-0 top-0 z-[120] transition-[background-color,border-color,box-shadow] duration-300 ${
           claro
             ? 'border-b border-line bg-white/95 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
@@ -142,7 +147,7 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     aria-current={activo ? 'page' : undefined}
-                    className={`relative py-1 font-display text-[0.78rem] font-semibold uppercase tracking-[0.15em] transition-colors ${
+                    className={`relative py-1 font-display text-[0.78rem] font-semibold uppercase tracking-[0.15em] transition-colors duration-300 ${
                       claro ? 'text-ink hover:text-gold-ink' : 'text-white hover:text-gold'
                     }`}
                   >
@@ -163,7 +168,7 @@ export function Header() {
                 mensaje={MENSAJE}
                 area="header"
                 ubicacion="header"
-                className={`hidden rounded-xs px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
+                className={`hidden rounded-xs px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 sm:inline-flex ${
                   claro
                     ? 'bg-ink text-white hover:bg-gold-ink'
                     : 'border border-gold/70 text-white hover:bg-gold hover:text-ink'

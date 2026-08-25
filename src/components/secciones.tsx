@@ -197,7 +197,7 @@ export function BarraCredibilidad({
   items: readonly { valor: string; etiqueta: string; destacada?: boolean }[];
 }) {
   return (
-    <section aria-label="Datos del estudio" className="border-b border-line bg-white">
+    <section aria-label="Datos del estudio" className="bg-white">
       <div className="lga-container">
         <dl className="flex flex-wrap items-center gap-x-10 gap-y-2.5 py-5 lg:py-6">
           {items.map((item) => (
@@ -214,6 +214,9 @@ export function BarraCredibilidad({
           ))}
         </dl>
       </div>
+      {/* La tira de dorados reemplaza al border-b: cierra la barra de punta a
+          punta y separa el bloque del hero del resto de la página. */}
+      <div aria-hidden="true" className="lga-tira-oro" />
     </section>
   );
 }

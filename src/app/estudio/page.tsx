@@ -156,15 +156,22 @@ export default function PaginaEstudio() {
           <div>
             <ComoTrabajamos />
 
-            <div data-anim="up" className="mt-10 border border-line bg-bone p-7 lg:p-9">
-              <p className="lga-eyebrow">Honorarios</p>
-              <div className="mt-5 grid gap-4">
-                {estudio.honorarios.map((linea) => (
-                  <p key={linea.slice(0, 30)} className="text-[0.95rem] leading-relaxed text-slate">
-                    {linea}
-                  </p>
-                ))}
+            <div data-anim="up" className="mt-10">
+              <div className="border border-line bg-bone p-7 lg:p-9">
+                <p className="lga-eyebrow">Honorarios</p>
+                <div className="mt-5 grid gap-4">
+                  {estudio.honorarios.map((linea) => (
+                    <p
+                      key={linea.slice(0, 30)}
+                      className="text-[0.95rem] leading-relaxed text-slate"
+                    >
+                      {linea}
+                    </p>
+                  ))}
+                </div>
               </div>
+              {/* El detalle de la tira dorada, pegado al recuadro (ver globals.css). */}
+              <div aria-hidden="true" className="lga-tira-oro" />
             </div>
           </div>
         </div>

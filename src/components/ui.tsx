@@ -125,33 +125,37 @@ export function ListaFaq({ items }: { items: FaqItem[] }) {
   if (!items.length) return null;
   return (
     /* `divide-y` y NO `border-y`: las líneas que separan una pregunta de otra
-       se quedan, pero la de arriba de la primera y la de abajo de la última
-       se van. Esas dos cerraban la lista como una caja y no separaban nada;
-       la sección ya tiene su propio aire. Vale para el home y para la FAQ de
-       las páginas de área, que usan este mismo componente. */
-    <div className="divide-y divide-[--color-line]">
-      {items.map((f) => (
-        <details key={f.pregunta} className="lga-faq group" data-anim="up">
-          <summary className="flex items-start justify-between gap-8 py-7">
-            <h3 className="text-[length:var(--text-h3)] leading-tight transition-colors group-hover:text-gold-ink">
-              {f.pregunta}
-            </h3>
-            <span
-              aria-hidden="true"
-              className="lga-faq-cruz mt-2 shrink-0 text-xl leading-none text-gold-ink"
-            >
-              +
-            </span>
-          </summary>
-          <div className="lga-faq-cuerpo">
-            <div>
-              <p className="max-w-2xl pb-8 pr-10 text-[1.0625rem] leading-relaxed text-slate">
-                {f.respuesta}
-              </p>
+       se quedan, pero la de arriba de la primera se va. Abajo, la lista la
+       cierra la tira de dorados en vez de un border gris: es el detalle de
+       color de las secciones claras (ver `.lga-tira-oro` en globals.css).
+       Vale para el home y para la FAQ de las páginas de área, que usan este
+       mismo componente. */
+    <div>
+      <div className="divide-y divide-[--color-line]">
+        {items.map((f) => (
+          <details key={f.pregunta} className="lga-faq group" data-anim="up">
+            <summary className="flex items-start justify-between gap-8 py-7">
+              <h3 className="text-[length:var(--text-h3)] leading-tight transition-colors group-hover:text-gold-ink">
+                {f.pregunta}
+              </h3>
+              <span
+                aria-hidden="true"
+                className="lga-faq-cruz mt-2 shrink-0 text-xl leading-none text-gold-ink"
+              >
+                +
+              </span>
+            </summary>
+            <div className="lga-faq-cuerpo">
+              <div>
+                <p className="max-w-2xl pb-8 pr-10 text-[1.0625rem] leading-relaxed text-slate">
+                  {f.respuesta}
+                </p>
+              </div>
             </div>
-          </div>
-        </details>
-      ))}
+          </details>
+        ))}
+      </div>
+      <div aria-hidden="true" className="lga-tira-oro" />
     </div>
   );
 }

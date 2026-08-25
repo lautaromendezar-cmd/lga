@@ -155,6 +155,8 @@ export default function PaginaContacto() {
             </p>
           </div>
         </div>
+        {/* El detalle de la tira dorada, pegado al recuadro (ver globals.css). */}
+        <div aria-hidden="true" className="lga-tira-oro" />
       </section>
 
       <Footer area="contacto" />
