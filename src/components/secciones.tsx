@@ -289,26 +289,55 @@ export function BloqueCta({
  * Bloque de caso real. Devuelve `null` si el área todavía no tiene uno: es la
  * regla del proyecto, antes que inventar un caso de éxito.
  *
+ * Oscuro y con fotografía (pedido de Lautaro, 25/8): antes era gris y en el
+ * home quedaba pegado a la FAQ con la misma anatomía de dos columnas. Ahora
+ * intercala con las secciones blancas, igual que el bloque de CTA: texto a la
+ * izquierda, sujeto de la foto a la derecha, velo lateral. El epígrafe se
+ * parte en dos colores, blanco y dorado (`epigrafeAcento` en los datos).
+ *
  * `pie` cierra la columna de prosa. Lo usa el home para decir de qué área es
  * el caso y enlazarla; en la página del área sobra, ahí ya estás en penal.
  */
-export function BloqueCaso({ caso, pie }: { caso: CasoReal | null; pie?: ReactNode }) {
+export function BloqueCaso({
+  caso,
+  imagen = '/images/generated/caso-legajo.webp',
+  pie,
+}: {
+  caso: CasoReal | null;
+  imagen?: string;
+  pie?: ReactNode;
+}) {
   if (!caso) return null;
   return (
-    <section className="border-y border-line bg-bone">
-      <div className="lga-container py-24 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-[0.4fr_0.6fr] lg:gap-20">
-          <div>
-            <h2 data-anim="up" className="text-[length:var(--text-h2)]">
-              {caso.epigrafe}
-            </h2>
-          </div>
+    <section className="on-ink relative overflow-hidden bg-ink">
+      <Image
+        src={imagen}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-left lg:object-center"
+        aria-hidden="true"
+      />
+      <div aria-hidden="true" className="lga-velo-lateral absolute inset-0" />
+      <div aria-hidden="true" className="lga-trama absolute inset-0 opacity-60" />
 
-          <div data-anim="up" className="lga-prose border-l border-gold/40 pl-8 lg:pl-12">
+      <div className="lga-container relative py-24 lg:py-32">
+        <div className="max-w-3xl">
+          <h2 data-anim="up" className="text-[length:var(--text-h2)] text-white">
+            {caso.epigrafe}
+            {caso.epigrafeAcento && (
+              <>
+                {' '}
+                <span className="text-gold">{caso.epigrafeAcento}</span>
+              </>
+            )}
+          </h2>
+
+          <div data-anim="up" className="lga-prose mt-10 border-l border-gold/40 pl-8 lg:pl-12">
             {caso.parrafos.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
-            {pie && <div className="mt-8 text-sm text-slate">{pie}</div>}
+            {pie && <div className="mt-8 text-sm text-[#a5a5aa]">{pie}</div>}
           </div>
         </div>
       </div>

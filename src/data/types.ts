@@ -44,6 +44,8 @@ export interface Paso {
 
 export interface CasoReal {
   epigrafe: string;
+  /** Cierre del epígrafe que se pinta en dorado. Va después de `epigrafe`. */
+  epigrafeAcento?: string;
   /** Relato en párrafos, sin nombres ni datos identificables. */
   parrafos: string[];
 }

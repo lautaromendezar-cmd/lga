@@ -1,6 +1,6 @@
 # Imágenes generadas
 
-Siete fotografías de fondo generadas con IA (Higgsfield, Nano Banana 2), para
+Ocho fotografías de fondo generadas con IA (Higgsfield, Nano Banana), para
 las secciones oscuras y el hero del home. **No son fotos del estudio** y están acá documentadas
 para que se puedan regenerar o reemplazar por fotografía real cuando el estudio
 la tenga.
@@ -66,6 +66,7 @@ su mejor momento.
 | `contacto-agenda.webp` | 0,62 | 0,041 / 0,127 / 0,115 |
 | `cta-pliego.webp` | — | 0,006 / 0,229 / 0,416 |
 | `home-atardecer.webp` | — | 0,079 / 0,157 / 0,314 |
+| `caso-legajo.webp` | — | 0,004 / 0,188 / 0,265 |
 
 `contacto-agenda` es la que más bajó porque salió sin ninguna zona oscura: hasta
 su tercio izquierdo daba 0,125 y el texto no tenía dónde apoyar.
@@ -189,6 +190,31 @@ titular grande encima y se repite en todo el sitio.
 > greek columns, no bookshelf of law tomes, no logos, no brands.
 
 ---
+
+## caso-legajo.webp — 82 KB
+
+Fondo del bloque de caso real (`BloqueCaso`), que hasta el 25/8 era gris sin
+imagen. Un legajo viejo, atado con cinta y con la carátula EN BLANCO: el paso
+del tiempo del caso que se cuenta, sin una letra inventada. La primera tanda
+salió con escritura en la carátula y se descartó por la regla del texto
+legible; ésta se pidió explícitamente con la carátula vacía.
+
+> Editorial still-life photograph of a single aged legal case file lying closed
+> on a dark graphite desk: a worn manila dossier with softened corners and
+> faintly yellowed edges, bound once around with pale cotton legal tape tied in
+> a small flat knot, a few sheets thick inside. The cover is COMPLETELY BLANK
+> aged paper: no handwriting, no ink marks, no stamps, no labels, no numbers, no
+> letters, only the texture, stains and wear of old paper. The file sits in the
+> right half of the frame under a hard warm raked light arriving from the upper
+> right, the paper texture and the fibres of the tape reading with real tonal
+> range. The lower left third of the frame is bare dark desk falling into deep
+> near-black shadow, empty, no subject matter. Quiet, factual, the weight of a
+> real story. Palette: near black, graphite, aged bone and manila paper, one
+> restrained warm bronze glint where the light catches the knot. Shallow depth
+> of field, medium format editorial photography, natural film grain, matte, no
+> gloss. No people, no hands, no faces, no text of any kind, no writing, no
+> scales of justice, no gavels, no greek columns, no bookshelf of law tomes, no
+> wax seals, no logos, no brands, no clutter.
 
 ## home-atardecer.webp — 175 KB
 

@@ -116,7 +116,7 @@ export default function Home() {
             Este caso corresponde al área penal.{' '}
             <Link
               href="/penal"
-              className="border-b border-gold/60 text-gold-ink hover:border-gold-ink"
+              className="border-b border-gold/60 text-gold transition-colors hover:border-gold hover:text-white"
             >
               Ver cómo trabajamos en penal
             </Link>

@@ -90,7 +90,8 @@ export const penal: Area = {
   },
 
   caso: {
-    epigrafe: 'Un caso, contado sin nombres ni datos identificables',
+    epigrafe: 'Un caso, contado',
+    epigrafeAcento: 'sin nombres ni datos identificables',
     parrafos: [
       'Un chico detenido en su casa a partir de un allanamiento mal hecho, por un robo que no había cometido. La madre viajó desde La Plata hasta el estudio que en ese entonces teníamos en Avellaneda.',
       'Estuvo un año detenido. Se resolvió en el juzgado de ejecución el otorgamiento de la libertad condicional.',

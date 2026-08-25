@@ -296,6 +296,27 @@ html.preloader-on body {
 }
 
 /* ------------------------------------------------------------------
+   Tira de tres dorados
+
+   Detalle para los recuadros de las secciones claras (pedido de Lautaro,
+   25/8, sobre una referencia con una tira de colores al pie de una
+   tarjeta): un filete de 3px partido en los tres dorados de la paleta,
+   de oscuro a claro. Rompe el blanco sin sumar un color nuevo.
+
+   Se usa como un div pegado al borde inferior del recuadro:
+     <div aria-hidden="true" class="lga-tira-oro" />
+   ------------------------------------------------------------------ */
+.lga-tira-oro {
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-gold-ink) 0 33.4%,
+    var(--color-gold-d) 33.4% 66.7%,
+    var(--color-gold) 66.7% 100%
+  );
+}
+
+/* ------------------------------------------------------------------
    Skip link
    ------------------------------------------------------------------ */
 .lga-skip {
