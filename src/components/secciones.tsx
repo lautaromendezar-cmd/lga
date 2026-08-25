@@ -125,31 +125,56 @@ export function Hero({
             {h1}
           </h1>
 
-          <p
-            data-hero-sub
-            className="mt-8 max-w-2xl text-[length:var(--text-lead)] leading-relaxed text-[#c4c4c9]"
-          >
-            {entrada}
-          </p>
+          {/* El pie del hero, en dos columnas: la bajada a la izquierda y las
+              acciones lejos, a la derecha, apoyadas en la misma línea de base
+              (`items-end`). Antes iba todo apilado en una columna angosta a la
+              izquierda y la mitad derecha quedaba muerta. Así la fila usa el
+              ancho entero y la foto respira en el medio.
 
-          {urgencia && (
-            <div
-              data-hero-dato
-              className="mt-10 inline-flex max-w-xl flex-col gap-1 border-l-2 border-gold py-2 pl-5"
-            >
-              <span className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold">
-                {urgencia.titulo}
-              </span>
-              <span className="text-[0.95rem] leading-relaxed text-[#c4c4c9]">
-                {urgencia.detalle}
-              </span>
+              Se parte recién en `xl` y no en `lg`, y no es capricho: los dos
+              botones de las páginas de área miden ~570px juntos. El contenedor
+              da 1200px de contenido a 1440 —84rem menos el padding de 5vw— así
+              que a 1280 le quedan 534 a la bajada, que es un ancho de lectura
+              decente. A 1024 le quedarían 300 y el párrafo se haría una
+              columna de fideos. Debajo de 1280 sigue apilado, como estaba. */}
+          <div className="mt-8 xl:mt-12 xl:flex xl:items-end xl:justify-between xl:gap-12">
+            <div className="xl:max-w-xl">
+              <p
+                data-hero-sub
+                className="max-w-2xl text-[length:var(--text-lead)] leading-relaxed text-[#c4c4c9] xl:max-w-none"
+              >
+                {entrada}
+              </p>
+
+              {urgencia && (
+                <div
+                  data-hero-dato
+                  className="mt-10 inline-flex max-w-xl flex-col gap-1 border-l-2 border-gold py-2 pl-5"
+                >
+                  <span className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                    {urgencia.titulo}
+                  </span>
+                  <span className="text-[0.95rem] leading-relaxed text-[#c4c4c9]">
+                    {urgencia.detalle}
+                  </span>
+                </div>
+              )}
+
             </div>
-          )}
 
-          {acciones && (
-            <div className="mt-11 flex flex-wrap items-center gap-4">{acciones}</div>
-          )}
+            {acciones && (
+              <div className="mt-11 flex flex-wrap items-center gap-4 xl:mt-0 xl:shrink-0 xl:justify-end">
+                {acciones}
+              </div>
+            )}
+          </div>
 
+          {/* El pie queda FUERA de la fila, y esto no es indistinto. Metido en
+              la columna izquierda alineaba lindo con los botones en desktop,
+              pero abajo de 1280 —donde no hay dos columnas— los empujaba
+              debajo de él: en 390x844 el CTA de /penal se iba de 790 a 870 y
+              quedaba cortado bajo el pliegue. Medido. Afuera, el orden
+              apilado es el mismo de siempre y los botones no se mueven. */}
           {pie}
         </div>
       </section>

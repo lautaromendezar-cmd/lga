@@ -188,6 +188,15 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
   `.lga-velo`, `.lga-velo-lateral` y `.lga-velo-denso` de `globals.css`.
   **Ninguna imagen tiene personas ni muestra el edificio del estudio**, y ninguna
   tiene texto legible: un documento escrito por IA son garabatos.
+- **El pie del hero va en dos columnas** (25/8/2026, sobre una referencia que
+  pasó Lautaro, el hero de Oris Maritime): la bajada a la izquierda y las
+  acciones lejos, a la derecha, apoyadas en la misma línea de base. Antes iba
+  todo apilado en una columna angosta y la mitad derecha quedaba muerta. Se
+  parte recién en `xl` porque los dos botones de área miden ~570px y a 1024 le
+  quedarían 300 a la bajada. De paso el hero bajó de alto y el CTA volvió a
+  quedar sobre el pliegue en 1366x768, donde estaba cortado. **El pie de
+  cobertura va FUERA de la fila**: adentro de la columna izquierda empujaba los
+  botones debajo de él en mobile.
 - El **eyebrow de los heros es blanco**, no dorado. El dorado a 11px exige 4,5:1,
   o sea fondo por debajo de 0,038 de luminancia, y el eyebrow queda arriba del
   bloque de texto, justo donde el velo tiene que aflojar para que se vea la foto.
