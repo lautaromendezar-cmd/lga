@@ -52,9 +52,19 @@ export function Header() {
     () => {
       // start/end numéricos: es la posición de scroll en px, sin depender de
       // ningún trigger del DOM. A los 90px el hero ya quedó atrás.
+      //
+      // El end NO puede ser 'max'. Un ScrollTrigger está activo mientras
+      // `scroll >= start && scroll < end`, así que con end en el máximo se
+      // apaga justo en el último pixel de scroll: al llegar al fondo el header
+      // volvía a transparente y quedaba encimado con el bloque de CTA, que es
+      // oscuro y ya tiene su propio botón dorado. Medido en /penal: a 4953px
+      // blanco, a 5153px (el máximo) transparente. Un pixel más y nunca se
+      // apaga. Va como función + invalidateOnRefresh para que se recalcule si
+      // cambia el alto del documento.
       const st = ScrollTrigger.create({
         start: 90,
-        end: 'max',
+        end: () => ScrollTrigger.maxScroll(window) + 1,
+        invalidateOnRefresh: true,
         onToggle: (self) => setPegado(self.isActive),
       });
       setPegado(window.scrollY > 90);

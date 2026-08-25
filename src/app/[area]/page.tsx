@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { areas, areasPublicadas, getArea } from '@/data/areas';
+import { areas, getArea } from '@/data/areas';
 import { estudio } from '@/data/estudio';
 
 import { faqJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
@@ -74,8 +73,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
   const { area: slug } = await params;
   const area = getArea(slug);
   if (!area) notFound();
-
-  const otras = areasPublicadas.filter((a) => a.slug !== area.slug);
 
   return (
     <>
@@ -227,31 +224,6 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
         mensaje={area.whatsappMensaje}
         area={area.slug}
       />
-
-      {/* Enlazado interno hacia las otras áreas */}
-      {otras.length > 0 && (
-        <nav aria-label="Otras áreas" className="lga-container py-16 lg:py-20">
-          <p className="lga-eyebrow mb-6">Otras áreas del estudio</p>
-          <ul className="flex flex-wrap gap-x-10 gap-y-4">
-            {otras.map((o) => (
-              <li key={o.slug}>
-                <Link
-                  href={`/${o.slug}`}
-                  className="group inline-flex items-baseline gap-3 lga-display text-[clamp(1.5rem,3vw,2.25rem)] transition-colors hover:text-gold-ink"
-                >
-                  {o.nombre}
-                  <span
-                    aria-hidden="true"
-                    className="text-base text-gold-ink transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
 
       <Footer area={area.slug} />
       <CtaSticky mensaje={area.whatsappMensaje} area={area.slug} />

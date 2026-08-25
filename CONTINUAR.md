@@ -307,6 +307,13 @@ puede pasar cualquier franja de ese recorrido. Dos corridas seguidas del medidor
 dieron 3,05:1 y 3,92:1 para el mismo bloque. Hay que recorrer el desplazamiento
 entero, igual que `contraste.mjs` recorre los cuadros del video.
 
+**Un ScrollTrigger con `end: 'max'` se apaga en el último pixel de scroll.**
+Está activo mientras `scroll >= start && scroll < end`, así que al llegar al
+fondo del todo deja de estarlo. El header volvía a transparente justo ahí y
+quedaba encimado con el bloque de CTA. Medido en /penal: a 4953px blanco, a
+5153px (el máximo) transparente. Va `end: () => ScrollTrigger.maxScroll(window)
++ 1` con `invalidateOnRefresh`.
+
 **El `min-h` del panel grande de áreas no controla nada.** Con `row-span-2` su
 alto sale de los dos paneles chicos más el gap, y los chicos salen de su propio
 contenido. Para darle aire a la foto hay que subirle el mínimo a los CHICOS por
