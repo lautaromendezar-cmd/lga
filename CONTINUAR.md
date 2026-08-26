@@ -55,10 +55,11 @@ MANIFEST) y su animación image-to-video (`home-atardecer.mp4`, receta en el
 README). Con la composición nueva el velo del hero con video pasó de capa
 pareja 64% a **direccional**, medido el loop entero: peor cuadro H1 11,98:1.
 El video real sigue en el repo por si se vuelve. Después: (5) la tira del
-equipo del home ganó las fotos reales (la de Barraza llegó el 26/8: está
-recortada de los lados porque venía como escena amplia y la cara quedaba
-mínima en la tira; el original está en `_material/dra-barraza-original.jfif`
-de la PC de escritorio); (6) el bloque del caso real pasó a oscuro con foto (`caso-legajo`,
+equipo del home ganó las fotos reales (la de Barraza llegó el 26/8: venía
+como escena amplia con la cara chica y descentrada, y quedó re-recortada con
+la cara al centro — de paso salieron el aro de luz amarillo y el monitor que
+se colaban en el encuadre; el original está en
+`_material/dra-barraza-original.jfif` de la PC de escritorio); (6) el bloque del caso real pasó a oscuro con foto (`caso-legajo`,
 carátula en blanco a propósito) y epígrafe en blanco+dorado (`epigrafeAcento`);
 (7) nació `.lga-tira-oro` (filete de los tres dorados) y corre por credibilidad,
 equipo, FAQ, /contacto y /estudio; (8) el header dejó de apagarse en medio de
