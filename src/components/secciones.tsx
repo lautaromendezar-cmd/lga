@@ -29,6 +29,7 @@ export function Hero({
   acciones,
   pie,
   compacto = false,
+  veloSuave = false,
 }: {
   eyebrow?: string;
   h1: string;
@@ -43,6 +44,11 @@ export function Hero({
   pie?: ReactNode;
   /** Los heros internos no ocupan la pantalla entera. */
   compacto?: boolean;
+  /** Velo mucho más liviano, SÓLO para el hero del home: su escena del
+      atardecer es oscura de por sí y aguanta (peor cuadro medido, no
+      estimado). Los heros internos comparten fotos más claras y el H1 de
+      /penal queda a 3,29:1 con el velo estándar: NO usar esto ahí. */
+  veloSuave?: boolean;
 }) {
   return (
     <HeroReveal>
@@ -97,7 +103,10 @@ export function Hero({
             que volver a medir el PEOR cuadro del loop entero con
             `tools/contraste.mjs`, no un cuadro cualquiera. Con el video
             anterior un cuadro daba 4,62:1 y otro del mismo loop 4,45:1. */}
-        <div aria-hidden="true" className="lga-velo absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className={`${veloSuave ? 'lga-velo-suave' : 'lga-velo'} absolute inset-0`}
+        />
         {/* Acá iba la trama de puntos. Se fue del hero por pedido de Lautaro:
             sobre el video se veía la cuadrícula y no el agua. Tenía sentido
             cuando el hero era negro plano y el punteado le daba materia; con

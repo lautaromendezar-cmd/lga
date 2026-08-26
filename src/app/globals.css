@@ -452,6 +452,50 @@ html.preloader-on body {
   }
 }
 
+/* Velo del hero del home, y de NINGÚN otro (prop `veloSuave` del Hero).
+
+   El home puede llevar mucho menos velo que los heros internos porque su
+   escena del atardecer ya es oscura: el agua y el cielo bajo el texto están
+   por debajo de 0,05 de luminancia sin ayuda. El velo estándar, calibrado
+   para las fotos más claras de /penal o /familia, acá apagaba los edificios
+   al pedo (Lautaro, 26/8: "lo siento imperceptible" tras la primera bajada).
+
+   Los números salen de medir, no de estimar: `tools/contraste.mjs` recorre
+   el loop entero del video y `npm run contraste` mide los bloques del home
+   en dos anchos. Si se cambia el video o la imagen del hero, se re-mide. */
+.lga-velo-suave {
+  background-image: linear-gradient(
+    to top,
+    rgb(var(--ink-rgb) / 0.9) 0%,
+    rgb(var(--ink-rgb) / 0.85) 52%,
+    rgb(var(--ink-rgb) / 0.45) 68%,
+    rgb(var(--ink-rgb) / 0.1) 84%,
+    transparent 94%
+  );
+}
+@media (min-width: 1024px) {
+  /* El stop del 50% no es capricho: el eyebrow es el texto más alto del
+     bloque y es chico (11px, exige 4,5:1) — con la franja media en 0,3
+     daba 3,13:1. Los edificios viven arriba del 76%, que sigue limpio. */
+  .lga-velo-suave {
+    background-image:
+      linear-gradient(
+        to top,
+        rgb(var(--ink-rgb) / 0.88) 0%,
+        rgb(var(--ink-rgb) / 0.8) 30%,
+        rgb(var(--ink-rgb) / 0.55) 50%,
+        rgb(var(--ink-rgb) / 0.2) 64%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to right,
+        rgb(var(--ink-rgb) / 0.3) 0%,
+        rgb(var(--ink-rgb) / 0.12) 40%,
+        transparent 60%
+      );
+  }
+}
+
 /* Paneles chicos de la grilla de áreas. Adentro entran un h3, un párrafo, tres
    chips de casos y el enlace: el texto ocupa casi todo el panel, así que no hay
    margen para aflojar el velo como en el panel grande. Los chips son el peor

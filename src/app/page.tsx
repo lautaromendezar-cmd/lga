@@ -43,6 +43,7 @@ export default function Home() {
         imagen="/images/generated/home-atardecer.webp"
         video="/video/home-atardecer.mp4"
         prioridad
+        veloSuave
         /* Un solo CTA, y va el de áreas en dorado. El de WhatsApp se sacó por
            redundante: el header ya lleva uno fijo, visible en todo momento y a
            dos centímetros de acá. En el home eso no cuesta nada —la home no es
