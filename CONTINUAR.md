@@ -66,6 +66,20 @@ equipo, FAQ, /contacto y /estudio; (8) el header dejó de apagarse en medio de
 la página (end del ScrollTrigger a infinito, transiciones unificadas a 300ms);
 (9) la display pasó de Satoshi a **General Sans** (ver Tipografía).
 
+**Lo que siguió (26/8, PC de escritorio, cuatro commits `de7f17d` → `112d9bb`):**
+la clienta pidió que se vean los edificios del hero. Primero se aflojó el velo
+compartido (`de7f17d`) y quedó imperceptible: el que ata es el H1 de /penal
+(3,29:1 sobre mínimo 3), no el home. Por eso el home ganó su **propio velo**,
+mucho más liviano (`.lga-velo-suave`, prop `veloSuave` del Hero, `468d3d6`):
+franja alta casi limpia y lateral a la mitad. El freno de esa clase es el
+eyebrow (11px, exige 4,5:1; daba 3,13:1 con la franja media más floja) — si se
+quiere aún menos velo, la palanca es el eyebrow, no la capa. Medido el loop
+entero: H1 6,73:1, bajada 7,84:1, eyebrow 4,95:1. Además **llegó la foto de la
+Dra. Barraza** (`9ff2564` y `112d9bb`): reemplaza al monograma en la tira del
+home y en /estudio, re-recortada desde el original con la cara al centro
+(afuera el aro de luz y el monitor que se colaban). Salió el pendiente 6 de
+PENDIENTES.md (quedan 14, renumerados).
+
 **Una cosa quedó ofrecida y sin respuesta**, por si se retoma:
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
