@@ -414,37 +414,40 @@ html.preloader-on body {
    sólo vertical y llega casi opaco hasta el 62%: la foto se ve como una banda
    arriba. Medido, cualquier cosa más floja rompía el H1 de /familia (1,67:1).
 
-   El que fija el techo es el eyebrow: va en dorado #c8973f a 11px, o sea 4,5:1,
-   y eso exige que el fondo debajo no pase de 0,038 de luminancia. Es el texto
-   más exigente del sitio, más que la bajada. */
+   El texto más exigente ahora es la bajada #c4c4c9 (4,5:1 → fondo ≤ 0,084):
+   el eyebrow dejó de ser dorado —es blanco sobre foto— así que su techo de
+   0,038 ya no aplica y los stops superiores pudieron aflojar (26/8, pedido
+   de la clienta: que se vean los edificios). El piso sigue intacto. */
 .lga-velo {
   background-image: linear-gradient(
     to top,
     rgb(var(--ink-rgb) / 0.97) 0%,
     rgb(var(--ink-rgb) / 0.96) 62%,
-    rgb(var(--ink-rgb) / 0.66) 80%,
-    rgb(var(--ink-rgb) / 0.25) 93%,
+    rgb(var(--ink-rgb) / 0.5) 80%,
+    rgb(var(--ink-rgb) / 0.14) 93%,
     transparent 100%
   );
 }
 @media (min-width: 1024px) {
   /* En desktop entra la foto entera y el H1 sube: el velo puede aflojar mucho
-     antes, y se le suma el lateral para la columna de texto. */
+     antes, y se le suma el lateral para la columna de texto. El lateral cubre
+     toda la altura, incluida la ciudad arriba a la izquierda: es el que más
+     tapa los edificios, por eso es el que más bajó. */
   .lga-velo {
     background-image:
       linear-gradient(
         to top,
         rgb(var(--ink-rgb) / 0.96) 0%,
         rgb(var(--ink-rgb) / 0.93) 32%,
-        rgb(var(--ink-rgb) / 0.62) 58%,
-        rgb(var(--ink-rgb) / 0.12) 80%,
-        transparent 100%
+        rgb(var(--ink-rgb) / 0.55) 58%,
+        rgb(var(--ink-rgb) / 0.08) 78%,
+        transparent 94%
       ),
       linear-gradient(
         to right,
-        rgb(var(--ink-rgb) / 0.62) 0%,
-        rgb(var(--ink-rgb) / 0.28) 42%,
-        transparent 70%
+        rgb(var(--ink-rgb) / 0.5) 0%,
+        rgb(var(--ink-rgb) / 0.2) 42%,
+        transparent 66%
       );
   }
 }
