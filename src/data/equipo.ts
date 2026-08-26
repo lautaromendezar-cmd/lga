@@ -64,7 +64,7 @@ export const equipo: Profesional[] = [
     colegio: '{{FALTA: colegio de abogados}}',
     especialidades: [],
     bio: ['{{FALTA: reseña profesional y área de la Dra. Daniela Barraza}}'],
-    foto: null,
+    foto: '/images/equipo/dra-barraza.jpg',
     fotoAlt: 'Dra. Daniela Barraza, abogada de Legal Group Abogados',
   },
 ];

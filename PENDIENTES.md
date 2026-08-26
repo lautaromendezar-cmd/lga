@@ -90,18 +90,7 @@ del estudio, y algún dato que las distinga.
 
 **Dónde se cambia:** `src/data/equipo.ts` → `bio` y `especialidades`.
 
-### 6. Foto de la Dra. Daniela Barraza
-
-Es la única de los cuatro sin foto. Mientras tanto se muestra un bloque con sus
-iniciales, que no rompe la grilla pero se ve como lo que es: un lugar vacío.
-
-Ideal que sea con el mismo criterio que las otras tres (plano medio, fondo de
-oficina, orientación vertical).
-
-**Dónde se cambia:** dejar el archivo en `public/images/equipo/` y apuntar `foto`
-en `src/data/equipo.ts`.
-
-### 7. Ficha de Google Business
+### 6. Ficha de Google Business
 
 El estudio no tiene. Es lo más importante que falta para búsquedas locales del
 tipo "abogado penalista cerca mío" o "estudio jurídico Puerto Madero", y además
@@ -116,7 +105,7 @@ Cuando exista:
 2. Sumar el embed al bloque de mapa en `src/app/contacto/page.tsx`.
 3. Agregar las coordenadas al JSON-LD (`geo`) en `src/lib/jsonld.ts`.
 
-### 8. Casos reales de familia y civil
+### 7. Casos reales de familia y civil
 
 El cuestionario tiene el caso de penal (el chico detenido por el allanamiento mal
 hecho) y está publicado. Los de familia y civil quedaron en blanco.
@@ -129,7 +118,7 @@ que el de penal.
 
 **Dónde se cambia:** `src/data/areas/familia.ts` y `civil.ts` → `caso`.
 
-### 9. Cómo llega el cliente que consulta por civil
+### 8. Cómo llega el cliente que consulta por civil
 
 Es la única de las tres áreas publicadas donde esta pregunta quedó sin responder,
 y es una lástima: es el bloque que genera identificación inmediata ("esto me está
@@ -143,14 +132,14 @@ Mientras no esté, la sección no se muestra en `/civil`.
 
 ## Menores
 
-### 10. Código postal del estudio
+### 9. Código postal del estudio
 
 Falta para completar el `PostalAddress` del JSON-LD. Google lo usa para el
 posicionamiento local.
 
 **Dónde se cambia:** `src/data/estudio.ts` → `direccion.codigoPostal`.
 
-### 11. Confirmar la referencia al estudio anterior
+### 10. Confirmar la referencia al estudio anterior
 
 Las bios de Aldo y Florencia Luján dicen que son socios fundadores del "Estudio
 Jurídico Abogados Luján Penalistas". El texto sale tal cual del material que pasó
@@ -162,7 +151,7 @@ prefieren que las bios hablen sólo de LGA.
 
 **Dónde se cambia:** `src/data/equipo.ts` → `bio`.
 
-### 12. Otras redes
+### 11. Otras redes
 
 El cuestionario sólo trae Instagram (`@legalgroup.abo`). Si tienen Facebook o
 LinkedIn, van al footer y al `sameAs` del JSON-LD, que ayuda a que Google
@@ -175,7 +164,7 @@ consolide la identidad del estudio.
 
 ## Configuración, no contenido
 
-### 13. Contenedor de Google Tag Manager
+### 12. Contenedor de Google Tag Manager
 
 Crear el contenedor y cargar el ID en la variable `NEXT_PUBLIC_GTM_ID` de Vercel.
 Sin ella no se inyecta GTM y no se mide nada. **No hay ningún ID hardcodeado.**
@@ -183,12 +172,12 @@ Sin ella no se inyecta GTM y no se mide nada. **No hay ningún ID hardcodeado.**
 En el README está el paso a paso de cómo armar la conversión, incluida la
 advertencia de no usar "Clic saliente" como acción principal.
 
-### 14. Dominio y URL canónica
+### 13. Dominio y URL canónica
 
 Confirmar si el sitio va en `legalgroupabogados.com.ar` con o sin `www`, elegir
 uno y redirigir el otro. Después ajustar `NEXT_PUBLIC_SITE_URL` para que coincida
 exactamente: de esa variable salen los canonicals, el sitemap y el JSON-LD.
 
-### 15. Search Console
+### 14. Search Console
 
 Verificar la propiedad y cargar `https://<dominio>/sitemap.xml`.
