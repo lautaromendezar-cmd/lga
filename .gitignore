@@ -29,3 +29,6 @@ npm-debug.log*
 
 # material fuente del cliente (no se versiona: pesa y es interno)
 /_material/
+
+.vercel
+.env*
