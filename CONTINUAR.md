@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, ocho commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, nueve commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -230,6 +230,15 @@ pasos 4 y 5 de ella (presentar la demanda, negociar y mediar) no son del
 primer día. Ella no lo pidió, así que el encabezado no se tocó. Si se decide
 cambiarlo sólo en familia, hace falta un título y una entrada por área
 (campo nuevo en `Area`, con el fijo como valor por defecto).
+
+**Noveno commit del día: el diferencial de /familia.** `diferencial` de
+familia.ts, reescrito por la clienta, textual: «El tiempo también importa»
+(era «La rapidez con la que se mueve el expediente») y tres párrafos nuevos.
+El cierre pasó de «todas las semanas te llega una actualización» a «Durante
+todo el proceso recibirás información sobre tu expediente», más general; la
+actualización semanal sigue dicha en el home (meta description) y en
+/estudio. Fondo claro; verificado con typecheck, lint, 191 chequeos y captura
+en 1366 y 390.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el

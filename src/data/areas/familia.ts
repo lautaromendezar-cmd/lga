@@ -111,12 +111,16 @@ export const familia: Area = {
     },
   ],
 
+  /* Bloque reescrito por la clienta (24/9/2026), textual. Era "La rapidez
+     con la que se mueve el expediente" con la actualización semanal como
+     cierre; ahora el cierre es más general ("recibirás información sobre tu
+     expediente"). La actualización semanal sigue en el home y en /estudio. */
   diferencial: {
-    titulo: 'La rapidez con la que se mueve el expediente',
+    titulo: 'El tiempo también importa',
     parrafos: [
-      'Es lo que nos diferencia en familia y es lo más difícil de encontrar: expedientes que avanzan. La mayoría de los casos de familia no se traban en la ley, se traban en el tiempo muerto entre un escrito y el siguiente.',
-      'Por lo general arreglamos en mediación, no en juicio. Eso no es una postura ideológica: es que un acuerdo homologado en mediación llega meses o años antes que una sentencia, y en alimentos o en régimen de comunicación esos meses son concretos.',
-      'Y todas las semanas te llega una actualización, aunque la novedad sea que todavía no hay novedad.',
+      'En Derecho de Familia, que un expediente avance también es parte de una buena estrategia. Muchos conflictos no se resuelven únicamente por lo que establece la ley, sino por la capacidad de impulsar cada etapa y evitar demoras innecesarias.',
+      'Una solución acordada y homologada puede permitir resolver el conflicto mucho antes, especialmente en cuestiones como alimentos o régimen de comunicación.',
+      'Durante todo el proceso recibirás información sobre tu expediente.',
     ],
   },
 
