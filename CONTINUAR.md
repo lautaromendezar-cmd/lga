@@ -1,6 +1,6 @@
 # Continuar desde otra máquina
 
-Estado al **24 de septiembre de 2026**. Este archivo es el punto de
+Estado al **24 de septiembre de 2026, cierre del día**. **El proyecto queda a la espera de nuevos cambios de la clienta:** la primera devolución está aplicada entera y publicada (17 commits, detalle abajo). Lo que sigue abierto es de ella: WhatsApp, matrículas y confirmar el horario de 17 h. Este archivo es el punto de
 entrada: leelo antes que el README.
 
 > **Al retomar, lo primero:** `git pull`. Todo lo de abajo está commiteado y
