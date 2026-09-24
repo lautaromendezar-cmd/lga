@@ -31,11 +31,18 @@ export const estudio = {
     instagramUrl: 'https://instagram.com/legalgroup.abo',
   },
 
+  /* 24/9/2026: la clienta escribió "Lunes a viernes de 10 a 17 h · Guardia
+     PENAL 24/7" sobre el CTA de /familia. Este objeto alimenta ese CTA en
+     todas las páginas, el header, el footer, /contacto, el 404 y el JSON-LD,
+     así que el cambio es del sitio entero. El cuestionario decía 18 h:
+     pendiente confirmar con ella que 17 no es un error de tipeo. Las copias
+     en prosa (barra del home, descripción de /contacto, FAQ de /estudio, OG
+     de contacto) se cambiaron a mano: si volvés a 18, son cinco lugares. */
   horario: {
-    texto: 'Lunes a viernes de 10 a 18 h',
+    texto: 'Lunes a viernes de 10 a 17 h',
     /** Formato schema.org */
-    schema: 'Mo-Fr 10:00-18:00',
-    guardia: 'Guardia fuera de horario en penal',
+    schema: 'Mo-Fr 10:00-17:00',
+    guardia: 'Guardia penal 24/7',
   },
 
   cobertura: {
@@ -112,7 +119,7 @@ export const faqGeneral: Faq[] = [
   {
     pregunta: '¿Atienden fuera del horario de oficina?',
     respuesta:
-      'El horario de atención es de lunes a viernes de 10 a 18 h. En penal hay guardia fuera de horario, porque una detención no espera al lunes.',
+      'El horario de atención es de lunes a viernes de 10 a 17 h. En penal hay guardia fuera de horario, porque una detención no espera al lunes.',
   },
   {
     pregunta: '¿Trabajan con empresas?',

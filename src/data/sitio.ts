@@ -50,7 +50,7 @@ export const home = {
     // Pedido de la clienta (24/9): que diga que son matrículas, no fueros.
     { valor: 'Matrículas CABA · Prov. Bs. As. · Federal', etiqueta: 'Habilitación profesional' },
     { valor: 'Presencial y videollamada', etiqueta: 'Modalidad de atención' },
-    { valor: 'Lunes a viernes, 10 a 18 h', etiqueta: 'Horario de atención' },
+    { valor: 'Lunes a viernes, 10 a 17 h', etiqueta: 'Horario de atención' },
     { valor: 'Guardia penal 24 hs', etiqueta: 'Disponibilidad', destacada: true },
   ],
 
@@ -142,7 +142,7 @@ export const avisoLegal = {
 export const contacto = {
   title: 'Contacto | Legal Group Abogados en Puerto Madero, CABA',
   description:
-    'Av. Alicia Moreau de Justo 846, CABA. Lunes a viernes de 10 a 18 h, con guardia fuera de horario en penal. Atención presencial y por videollamada. WhatsApp 11 3019-4545.',
+    'Av. Alicia Moreau de Justo 846, CABA. Lunes a viernes de 10 a 17 h, con guardia fuera de horario en penal. Atención presencial y por videollamada. WhatsApp 11 3019-4545.',
   h1: 'Escribinos por WhatsApp o vení al estudio',
   entrada:
     'El canal que preferimos es WhatsApp: es el más rápido y el que efectivamente miramos. Si querés venir al estudio, avisanos antes así coordinamos el horario.',

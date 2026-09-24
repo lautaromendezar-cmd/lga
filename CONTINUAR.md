@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, diez commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, once commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -250,6 +250,28 @@ párrafos; van en uno porque `respuesta` es un string que también sale en el
 JSON-LD de FAQPage. Normalizado: «NO» y «SON SIN CARGO» (énfasis en
 mayúsculas) a caja normal, y la minúscula después de los dos puntos. Verificado con typecheck, lint, 191 chequeos (incluye que el JSON-LD
 parsee) y captura del acordeón abierto en 1366.
+
+**Undécimo commit del día: el CTA de /familia, y con él el horario del
+sitio.** La clienta reescribió el bloque final de /familia:
+
+- **Título y texto** (`cta` de familia.ts): «Contanos desde cuándo estás
+  atravesando tu problema» y «Escribinos por WhatsApp. Si es un caso de
+  alimentos, la primera consulta no tiene costo.» Tildes agregadas («cuándo»,
+  «estás») y caja normal para «Alimentos» y «NO».
+- **La línea chica al lado del botón** la escribió como «Lunes a viernes de
+  10 a 17 h · Guardia PENAL 24/7». Esa línea es `estudio.horario`, que usan
+  el CTA de TODAS las páginas, el header, el footer, /contacto, el 404 y el
+  `openingHours` del JSON-LD. Se cambió en la fuente (`texto`, `schema`,
+  `guardia` = «Guardia penal 24/7») y en las cuatro copias en prosa: la barra
+  del home, la descripción de /contacto, la FAQ de /estudio y la OG de
+  contacto (regenerada; las otras cinco salieron iguales).
+- **⚠️ El horario pasó de 18 a 17 h en el sitio entero, y el cuestionario
+  decía 18.** Puede ser un cambio real o un error de tipeo de ella: hay que
+  confirmarlo. Si vuelve a 18, son `estudio.horario` más esos cuatro lugares
+  (buscar «10 a 17»).
+
+Verificado sobre build nuevo: typecheck, lint, 191 chequeos, `npm run
+contraste` (el CTA va sobre foto) y captura del bloque en 1366 y 390.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el

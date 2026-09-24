@@ -161,10 +161,12 @@ export const familia: Area = {
 
   whatsappMensaje:
     'Hola, quería hacer una consulta por un tema de familia. Les cuento mi situación:',
+  /* CTA de la clienta (24/9/2026), textual salvo tildes ("cuándo", "estás")
+     y caja: "Alimentos" y "NO" venían en mayúsculas. La línea chica del
+     horario y la guardia que ella escribió al lado sale de estudio.horario. */
   cta: {
-    titulo: 'Contanos desde cuándo viene el problema',
-    texto:
-      'Escribinos por WhatsApp y contanos qué está pasando y hace cuánto. Si es un caso de alimentos, la primera consulta no se cobra.',
+    titulo: 'Contanos desde cuándo estás atravesando tu problema',
+    texto: 'Escribinos por WhatsApp. Si es un caso de alimentos, la primera consulta no tiene costo.',
     boton: 'Consultar por WhatsApp',
   },
 };
