@@ -127,25 +127,30 @@ export const familia: Area = {
   caso: null,
 
   faq: [
+    /* Las cuatro primeras respuestas son de la clienta (24/9/2026); la
+       quinta la mandó idéntica a la que estaba. En su documento cada
+       respuesta venía en dos párrafos; acá van en uno porque la respuesta
+       es un string que también sale en el JSON-LD de FAQPage. "NO" y "SON
+       SIN CARGO" iban en mayúsculas como énfasis: caja normal. */
     {
       pregunta: '¿Hay plan de pago?',
       respuesta:
-        'Sí. En familia damos a pagar los honorarios en 5 o 6 cuotas. El esquema concreto lo definimos en la primera consulta, sobre tu caso y no sobre un promedio.',
+        'Sí. En Derecho de Familia ofrecemos la posibilidad de abonar los honorarios en 5 o 6 cuotas. El esquema se define en la primera consulta, teniendo en cuenta tu caso concreto y no un promedio.',
     },
     {
       pregunta: '¿La primera consulta se cobra?',
       respuesta:
-        'En alimentos, no. Es la única excepción del estudio: los casos de alimentos se consultan sin cargo. En el resto de los temas de familia la primera consulta es paga.',
+        'En alimentos, no. Es la única excepción del estudio: las consultas por alimentos son sin cargo. En el resto de los asuntos de familia, la primera consulta es paga y está orientada a analizar en profundidad tu situación y definir los próximos pasos.',
     },
     {
-      pregunta: '¿Cuánto va a tardar en fijarse la audiencia del régimen de comunicación?',
+      pregunta: '¿Cuánto va a tardar en fijarse la audiencia?',
       respuesta:
-        'El plazo lo maneja el juzgado y varía mucho según cuál intervenga, así que no vamos a inventarte una fecha. Lo que sí depende de nosotros es cuándo se presenta el pedido, y ahí no perdemos días: se solicita fecha de mediación apenas están los elementos mínimos.',
+        'El tiempo depende del juzgado y de su agenda, por eso no te vamos a prometer una fecha que no podemos controlar. Lo que sí depende de nosotros es actuar rápido: reunimos la documentación necesaria y presentamos el pedido sin demoras para que el trámite comience cuanto antes.',
     },
     {
       pregunta: '¿Los honorarios los paga el otro progenitor?',
       respuesta:
-        'Es una de las preguntas que más se repite. La respuesta depende de cómo termine el expediente y de cómo se resuelvan o se acuerden las costas, así que no es algo que se pueda contestar de antemano sin ver el caso. Te lo explicamos en la primera consulta, junto con el esquema de cuotas.',
+        'Depende de cada caso. Para poder explicártelo, primero analizamos qué se reclama, cuál es la situación actual, qué antecedentes existen, cómo podría resolverse el expediente y cómo se distribuirían las costas. No damos una respuesta genérica: en la primera consulta analizamos tu situación concreta y te explicamos las alternativas y el esquema de honorarios correspondiente.',
     },
     {
       pregunta: '¿Todo termina en juicio?',

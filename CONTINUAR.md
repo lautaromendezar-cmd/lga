@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, nueve commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, diez commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -239,6 +239,17 @@ todo el proceso recibirás información sobre tu expediente», más general; la
 actualización semanal sigue dicha en el home (meta description) y en
 /estudio. Fondo claro; verificado con typecheck, lint, 191 chequeos y captura
 en 1366 y 390.
+
+**Décimo commit del día: la FAQ de /familia.** Cuatro respuestas con el
+texto de la clienta: «¿Hay plan de pago?», «¿La primera consulta se cobra?»,
+«¿Cuánto va a tardar en fijarse la audiencia?» (la pregunta se acortó como
+la mandó: antes decía «…del régimen de comunicación») y «¿Los honorarios los
+paga el otro progenitor?». La quinta, «¿Todo termina en juicio?», la mandó
+idéntica a la que estaba. En su documento cada respuesta venía en dos
+párrafos; van en uno porque `respuesta` es un string que también sale en el
+JSON-LD de FAQPage. Normalizado: «NO» y «SON SIN CARGO» (énfasis en
+mayúsculas) a caja normal, y la minúscula después de los dos puntos. Verificado con typecheck, lint, 191 chequeos (incluye que el JSON-LD
+parsee) y captura del acordeón abierto en 1366.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
