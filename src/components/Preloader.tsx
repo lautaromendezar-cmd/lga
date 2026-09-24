@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { gsap, useGSAP, EVENTO_PRELOADER, CLAVE_PRELOADER, menosMovimiento } from '@/lib/gsap';
-import { LGA_PATHS, LGA_LETRAS, LGA_NEGRO, LGA_DORADO } from './Logo';
+import { LGA_PATHS, LGA_LETRAS, LGA_FIRMA, LGA_NEGRO, LGA_DORADO } from './Logo';
 
 /**
  * Animación de entrada con el isologo.
@@ -100,26 +100,25 @@ export function Preloader() {
       // Las líneas crecen desde el rombo hacia afuera: cada una tiene su origen.
       tl.fromTo(
         q('[data-regla-izq]'),
-        { scaleX: 0, transformOrigin: '106px 332px' },
+        { scaleX: 0, transformOrigin: '106px 318.5px' },
         { scaleX: 1, duration: 0.4 },
         0.52
       )
         .fromTo(
           q('[data-regla-der]'),
-          { scaleX: 0, transformOrigin: '134px 332px' },
+          { scaleX: 0, transformOrigin: '134px 318.5px' },
           { scaleX: 1, duration: 0.4 },
           0.52
         )
         .fromTo(
           q('[data-rombo]'),
-          { scale: 0, transformOrigin: '120px 332px' },
+          { scale: 0, transformOrigin: '120px 318.5px' },
           { scale: 1, duration: 0.32 },
           0.56
         )
-        // Sólo opacidad en los tspan: transform sobre <tspan> no es confiable
-        // fuera de Chrome, y un stagger de letras se lee igual de bien así.
+        // Sólo opacidad, glifo por glifo (la firma son paths, ver LGA_FIRMA).
         .fromTo(
-          q('[data-firma] tspan'),
+          q('[data-firma] path'),
           { opacity: 0 },
           { opacity: 1, duration: 0.32, ease: 'power2.out', stagger: 0.016 },
           0.54
@@ -154,8 +153,8 @@ export function Preloader() {
 
       <svg
         data-lockup
-        viewBox="-4 67 248 321"
-        className="relative w-[min(46vw,15rem)] max-w-[62vh]"
+        viewBox="-44 67 328 289"
+        className="relative w-[min(60vw,19.8rem)] max-w-[70vh]"
         aria-hidden="true"
         focusable="false"
       >
@@ -193,28 +192,29 @@ export function Preloader() {
           ))}
         </g>
 
-        {/* La firma sí es texto: es la única parte del lockup que se lee como
-            palabra y no como marca. Va en `--font-marca` (Cormorant Garamond
-            600, la serif del logo nuevo, 24/9/2026), muy espaciada, como está
-            armada la firma del logo. El archivo pesa 2 KB y next/font lo
-            precarga con display block, así que acá ya está cuando arranca la
-            animación. A 24px "LEGAL GROUP" mide ~215 de los 248 del viewBox. */}
-        <g data-firma fill="#FFFFFF" fontFamily="var(--font-marca), Georgia, serif" fontWeight="600">
-          <text x="120" y="313" fontSize="24" textAnchor="middle" style={{ letterSpacing: '0.2em' }}>
-            {'LEGAL GROUP'.split('').map((c, i) => (
-              <tspan key={i}>{c}</tspan>
-            ))}
-          </text>
-          <text x="120" y="357" fontSize="13" textAnchor="middle" style={{ letterSpacing: '0.44em' }}>
-            {'ABOGADOS'.split('').map((c, i) => (
-              <tspan key={i}>{c}</tspan>
-            ))}
-          </text>
+        {/* La firma son los paths de LGA_FIRMA (The Seasons, exportada de
+            Canva): no depende de ninguna fuente. Escala 0.5311: "LEGAL GROUP"
+            mide 320 unidades, más ancha que el emblema (192), como en el
+            logo. Arranca 8 unidades debajo de la banda dorada (272) y
+            "ABOGADOS" queda centrada debajo; la regla y el rombo van en el
+            medio, en y 318.5. Por eso el viewBox es más ancho que la marca. */}
+        <g
+          data-firma
+          fill="#FFFFFF"
+          fillRule="evenodd"
+          transform="translate(-40 279.7) scale(0.5311)"
+        >
+          {LGA_FIRMA.glifosLegalGroup.map((d, i) => (
+            <path key={`lg-${i}`} d={d} />
+          ))}
+          {LGA_FIRMA.glifosAbogados.map((d, i) => (
+            <path key={`ab-${i}`} d={d} />
+          ))}
         </g>
 
         <g stroke={LGA_DORADO} strokeWidth="1.6">
-          <line data-regla-izq x1="34" y1="332" x2="106" y2="332" />
-          <line data-regla-der x1="134" y1="332" x2="206" y2="332" />
+          <line data-regla-izq x1="-6.5" y1="318.5" x2="106" y2="318.5" />
+          <line data-regla-der x1="134" y1="318.5" x2="246.5" y2="318.5" />
         </g>
         <path data-rombo d={LGA_PATHS.rombo} fill={LGA_DORADO} />
       </svg>

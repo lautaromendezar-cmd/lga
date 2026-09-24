@@ -73,10 +73,28 @@ function leerLogo() {
     throw new Error(`Se esperaban 3 letras en Logo.tsx y se encontraron ${letras.length}`);
   }
 
-  return { formas, letras };
+  const glifos = (clave) => {
+    const m = new RegExp(`${clave}:\\s*\\[([^\\]]*)\\]`).exec(fuente);
+    if (!m) throw new Error(`No se encontró "${clave}" en Logo.tsx`);
+    return [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  };
+  const firma = { legalGroup: glifos('glifosLegalGroup'), abogados: glifos('glifosAbogados') };
+  if (firma.legalGroup.length !== 10 || firma.abogados.length !== 8) {
+    throw new Error(`La firma de Logo.tsx tiene ${firma.legalGroup.length} + ${firma.abogados.length} glifos; se esperaban 10 + 8`);
+  }
+
+  return { formas, letras, firma };
 }
 
-const { formas, letras } = leerLogo();
+const { formas, letras, firma } = leerLogo();
+
+/* La firma en dos líneas alineadas a la izquierda, igual que en el header
+   (LogoHeader en Logo.tsx): "ABOGADOS" corrida 92.96 a la izquierda y 22
+   unidades debajo de "LEGAL GROUP". */
+const firmaSvg = `<svg class="marca" viewBox="0 0 602.55 103.86" aria-hidden="true">
+  <g fill="#fff" fill-rule="evenodd">${firma.legalGroup.map((d) => `<path d="${d}"/>`).join('')}</g>
+  <g fill="#C8973F" fill-rule="evenodd" transform="translate(-92.96 -21.46)">${firma.abogados.map((d) => `<path d="${d}"/>`).join('')}</g>
+</svg>`;
 
 const MARCA = `
 <svg viewBox="-4 67 248 211" width="126" height="107" aria-hidden="true">
@@ -138,7 +156,6 @@ const plantilla = (pieza) => `<!doctype html>
 <style>
   @font-face { font-family: 'General Sans'; src: url('${url('public/fonts/general-sans-var.woff2')}') format('woff2'); font-weight: 200 700; }
   @font-face { font-family: 'Krub'; src: url('${url('public/fonts/krub-400.woff2')}') format('woff2'); font-weight: 400; }
-  @font-face { font-family: 'Cormorant Marca'; src: url('${url('public/fonts/cormorant-garamond-600-marca.woff2')}') format('woff2'); font-weight: 600; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #101012; }
   .lienzo { position: relative; width: 1200px; height: 630px; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 72px; }
@@ -151,9 +168,8 @@ const plantilla = (pieza) => `<!doctype html>
   h1 { position: relative; font-family: 'General Sans', sans-serif; font-weight: 560; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
   .pie { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #2A2A2D; padding-top: 26px; }
   .pie span { font-family: Krub, sans-serif; font-size: 17px; color: #b6b6bb; }
-  /* La firma va en la serif del logo (Cormorant Garamond 600, recortada), igual que en el header. */
-  .marca { font-family: 'Cormorant Marca', Georgia, serif; font-weight: 600; font-size: 21px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; white-space: nowrap; line-height: 1; }
-  .marca em { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.42em; color: #C8973F; margin-top: 7px; }
+  /* La firma son los paths de LGA_FIRMA (leídos de Logo.tsx), como en el header. */
+  .marca { display: block; width: 180px; height: auto; }
 </style></head>
 <body>
   <div class="lienzo">
@@ -170,7 +186,7 @@ const plantilla = (pieza) => `<!doctype html>
 
     <div class="pie">
       <span>${pieza.pie}</span>
-      <p class="marca">Legal Group<em>Abogados</em></p>
+      ${firmaSvg}
     </div>
   </div>
 </body></html>`;

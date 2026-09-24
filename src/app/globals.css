@@ -42,9 +42,6 @@
      El contraste no lo da una serif: lo dan el peso, la escala y el tracking. */
   --font-display: var(--font-general-sans), 'General Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: var(--font-krub), 'Krub', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Sólo la firma del logo (header, preloader): la serif del logo nuevo,
-     recortada a sus once letras. Ver src/lib/fonts.ts. No se usa en texto. */
-  --font-marca: var(--font-cormorant-marca), 'Cormorant Garamond', Georgia, serif;
 
   /* Escala tipográfica fluida. Los títulos usan clamp para no depender de
      breakpoints. Los cuerpos son más chicos que con la serif anterior: una

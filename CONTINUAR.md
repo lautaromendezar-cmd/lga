@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, dieciséis commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, diecisiete commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -396,6 +396,35 @@ Verificado sobre build nuevo: typecheck, lint, 191 chequeos, capturas del
 header en 1366 y 390 sobre el hero y sobre blanco (familia computada
 `cormorantMarca`, 600), cuadro del preloader con la firma y la OG del home.
 
+**Commit 17: la firma es el trazo exacto del logo, Cormorant afuera.**
+Canva detectó la fuente del logo como **The Seasons**, propia de Canva y sin
+licencia para la web: no se puede alojar. Lautaro exportó la firma como SVG
+desde Canva (`_material/logo-firma-canva.svg`; el «SVG 2» es un raster
+envuelto y no sirve). Canva convierte el texto en trazos, pero como el texto
+tenía un efecto, cada glifo vino como un anillo fino: cada borde de letra
+como par de contornos a 0,45 unidades, y los contadores (O, R, P, B, D, A)
+con su propio par. Se reconstruyeron las letras sólidas tomando el contorno
+mayor de cada par, con `evenodd` para los contadores, y se optimizaron con
+svgo a un decimal: 6 KB para 18 glifos. Viven en `LGA_FIRMA` (Logo.tsx) y
+se usan en:
+
+- **Header** (`LogoHeader`): SVG inline con los glifos en `currentColor`,
+  «LEGAL GROUP» en ink/blanco y «ABOGADOS» en dorado, alineadas a la
+  izquierda y con 22 unidades entre líneas (en el logo van centradas con la
+  regla en el medio). El nombre accesible del link lo pone un `sr-only`:
+  la firma ya no es texto.
+- **Preloader:** los mismos glifos, blancos, a escala 0,5311 (la firma mide
+  320 unidades, más ancha que el emblema de 192, como en el logo); la regla
+  y el rombo bajaron a y 318,5 y el viewBox se ensanchó a `-44 67 328 289`
+  (ancho del lockup `min(60vw, 19.8rem)`). El stagger va por `path`.
+- **OG:** `og.mjs` lee los dos arrays de Logo.tsx por regex (10 + 8 glifos,
+  corta con error si no) y arma el mismo SVG del header.
+
+Cormorant Garamond salió entera (fonts.ts, layout, tema, el woff2 y el
+`@font-face` de og.mjs): duró un commit como sustituto. Verificado sobre
+build nuevo: typecheck, lint, 191 chequeos, capturas del header en 1366 y
+390 sobre el hero y sobre blanco, cuadro del preloader y las seis OG.
+
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
 contraste contra el build del 25/8 sin notarlo, porque los chequeos son
@@ -433,7 +462,9 @@ _material/
 ├── datos-abogados-lujan.png                               ← bios de Aldo y Florencia (NO trae matrículas)
 ├── logo-original.jpg                                      ← el logo del que salió la paleta y la geometría
 ├── hero-nuevo.mp4                                         ← el video de Puerto Madero, ORIGINAL sin comprimir
-└── logo-nuevo-instagram.png                               ← el logo nuevo (24/9/2026), fuente del isologo actual
+├── logo-nuevo-instagram.png                               ← el logo nuevo (24/9/2026), fuente del isologo actual
+├── logo-firma-canva.svg                                   ← la firma exportada de Canva (The Seasons), fuente de LGA_FIRMA
+└── logo-firma-canva-2-raster.svg                          ← segunda exportación, raster envuelto: no sirve
 ```
 
 **El más importante es `hero-nuevo.mp4`.** Lo hiciste vos y es irreemplazable:
@@ -497,10 +528,9 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 ### Diseño
 
 - **Tipografía: General Sans (títulos y UI) + Krub (cuerpo).** Las dos
-  self-hosted en `/public/fonts`, sin Google Fonts por CDN. **Más una
-  tercera que no es del sitio sino del logo:** Cormorant Garamond 600
-  recortada a once letras, sólo para la firma «LEGAL GROUP · ABOGADOS» del
-  header, el preloader y las OG (24/9/2026, ver commit 16 arriba). General Sans es
+  self-hosted en `/public/fonts`, sin Google Fonts por CDN. **La firma del
+  logo («LEGAL GROUP · ABOGADOS») no es texto:** son los trazos exactos de
+  The Seasons exportados de Canva, en `LGA_FIRMA` (24/9/2026, commit 17). General Sans es
   variable: un archivo cubre 200-700. Historia completa: Cormorant Garamond
   leía como plantilla → Inter era la default de media web → Archivo
   semi-expandida no convenció ("no me gusta el estilo y me parece enorme") →
