@@ -33,7 +33,8 @@ export function Hero({
 }: {
   eyebrow?: string;
   h1: string;
-  entrada: string;
+  /** Uno o varios párrafos; ver `Area.entrada`. */
+  entrada: string | readonly string[];
   imagen: string | null;
   /** Video de fondo opcional. Se monta después del load y nunca es el LCP. */
   video?: string | null;
@@ -147,12 +148,19 @@ export function Hero({
               columna de fideos. Debajo de 1280 sigue apilado, como estaba. */}
           <div className="mt-8 xl:mt-12 xl:flex xl:items-end xl:justify-between xl:gap-12">
             <div className="xl:max-w-xl">
-              <p
-                data-hero-sub
-                className="max-w-2xl text-[length:var(--text-lead)] leading-relaxed text-[#c4c4c9] xl:max-w-none"
-              >
-                {entrada}
-              </p>
+              {/* Cada párrafo lleva su propio data-hero-sub: el reveal los toma
+                  a todos con q() y el CSS de js-anim también. */}
+              {(typeof entrada === 'string' ? [entrada] : entrada).map((parrafo, i) => (
+                <p
+                  key={parrafo}
+                  data-hero-sub
+                  className={`max-w-2xl text-[length:var(--text-lead)] leading-relaxed text-[#c4c4c9] xl:max-w-none${
+                    i > 0 ? ' mt-5' : ''
+                  }`}
+                >
+                  {parrafo}
+                </p>
+              ))}
 
               {urgencia && (
                 <div

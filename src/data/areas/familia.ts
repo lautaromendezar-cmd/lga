@@ -4,6 +4,11 @@ import type { Area } from '../types';
  * Ángulo: el contraste entre un problema viejo y una solución rápida.
  * El cliente llega cuando hace meses que no le pagan los alimentos o no lo dejan
  * ver al hijo. Los ganchos son la consulta sin cargo en alimentos y el plan de pago.
+ *
+ * El hero (h1 + entrada) es copy textual de la clienta (24/9/2026): título en
+ * femenino porque así lo mandó, y tres párrafos en vez de uno. Las keywords
+ * (alimentos, régimen de comunicación, divorcio) salieron del H1 pero siguen
+ * en title, description, keywords y casos.
  */
 export const familia: Area = {
   slug: 'familia',
@@ -26,9 +31,12 @@ export const familia: Area = {
     'rectificación de partidas',
   ],
 
-  h1: 'Abogados de familia: alimentos, régimen de comunicación y divorcio',
-  entrada:
-    'Casi nadie nos llama la primera semana. Nos llaman cuando hace meses que no les pagan los alimentos, cuando hace tiempo que no ven al hijo, o cuando la sucesión lleva diez años sin moverse. El problema es viejo. El expediente no tiene por qué serlo.',
+  h1: 'Abogadas especializadas en familia',
+  entrada: [
+    'Cada conflicto familiar tiene una historia detrás y, por eso, no existen soluciones iguales para todos.',
+    'Cuando los alimentos dejan de pagarse, cuando se interrumpe el vínculo con un hijo, cuando una separación se vuelve un conflicto, contar con asesoramiento jurídico marca la diferencia.',
+    'Estudiamos cada caso en particular y trazamos una estrategia pensada para tu situación.',
+  ],
   resumen:
     'Alimentos, régimen de comunicación y divorcio. Consulta sin cargo en alimentos y plan de pago en el resto.',
   urgencia: null,

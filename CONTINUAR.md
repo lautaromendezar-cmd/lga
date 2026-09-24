@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, tres commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, cuatro commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -147,6 +147,29 @@ oscila entre 2,97:1 y 3,07:1 según la corrida (el 26/8 daba 3,29). Es el hero
 de /penal con `.lga-velo`: la palanca es el velo de las áreas o el eyebrow.
 Conviene decidirlo cuando la clienta mande los cambios de esa página, porque
 si cambia el copy del hero se mueve todo y hay que medir de nuevo.
+
+**Cuarto commit del día: el hero de /familia.** Copy textual de la clienta:
+
+- **H1:** «Abogadas especializadas en familia» (era «Abogados de familia:
+  alimentos, régimen de comunicación y divorcio»). En femenino porque así lo
+  mandó; «familia» en minúscula, como iba «de familia». **Las keywords
+  salieron del H1** y siguen en title, description, keywords y casos: si Ads
+  se resiente en esa landing, es por acá.
+- **Entrada en tres párrafos:** «Cada conflicto familiar tiene una historia
+  detrás…», «Cuando los alimentos dejan de pagarse…» y «Estudiamos cada caso
+  en particular…». Sólo se agregaron una coma («…se vuelve un conflicto,
+  contar con…») y el punto final que faltaba.
+- Para eso `Area.entrada` (y la prop del Hero) ahora es `string |
+  readonly string[]`: cada párrafo sale como su propio `<p data-hero-sub>`
+  con `mt-5` entre ellos. El reveal los toma a todos porque usa `q()`, y el
+  CSS de `js-anim` también. Las demás páginas siguen pasando un string.
+- La OG de familia no se tocó: dice «Alimentos, régimen de comunicación y
+  divorcio», que sigue siendo la idea de la página aunque ya no sea el H1.
+
+Verificado sobre build nuevo: typecheck, lint, 191 chequeos, `npm run
+contraste` (272 bloques; en /familia el peor es el H1 de desktop a 5,85:1 y
+los párrafos van de 6,71:1 para arriba) y capturas en 1920 / 1366 / 390: el
+CTA de WhatsApp queda sobre el pliegue en los tres (675 de 768 en 1366).
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el

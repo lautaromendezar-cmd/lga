@@ -67,8 +67,10 @@ export interface Area {
   // --- Hero ---
   /** Único H1 de la página. Lleva la keyword principal. */
   h1: string;
-  /** Bajada del hero, dos o tres líneas como máximo. */
-  entrada: string;
+  /** Bajada del hero. Un párrafo, o varios cuando el copy del cliente viene
+      en párrafos (familia, desde el 24/9/2026): cada uno sale como su propio
+      `<p>` y entra al reveal igual. */
+  entrada: string | readonly string[];
   /** Una línea para el listado de áreas del home. */
   resumen: string;
   /** Franja de urgencia sobre el hero (sólo penal, por la guardia). `null` si no aplica. */
