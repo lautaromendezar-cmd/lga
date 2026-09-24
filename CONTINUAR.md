@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, seis commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, siete commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -205,6 +205,15 @@ lo que habla de lo mismo.
 Verificado sobre build nuevo: typecheck, lint, 191 chequeos, `npm run
 contraste` (272 bloques; el texto del panel 5,66:1 en mobile, chips por
 encima de 6,8:1) y capturas de la grilla del home y de la lista de casos.
+
+**Séptimo commit del día: «Cómo llegan nuestros clientes» en /familia.**
+Es el bloque `comoLlega` de familia.ts, reescrito por la clienta: título
+nuevo (era «Cómo llega la mayoría de nuestros clientes») y cuatro párrafos
+en vez de tres, textuales. Lo único normalizado: «esperar NO siempre es una
+solución» llevaba el NO en mayúsculas como énfasis y va en caja normal, como
+todo el cuerpo. Penal y civil conservan su bloque y su título viejo: ella no
+los tocó. Va sobre fondo claro, así que no hay contraste que medir; se
+verificó con typecheck, lint, 191 chequeos y captura en 1366 y 390.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el

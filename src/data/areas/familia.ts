@@ -65,12 +65,16 @@ export const familia: Area = {
   casosNota:
     'Dentro de familia tomamos todo. No hay temas que dejemos afuera por lo que implican.',
 
+  /* Bloque reescrito por la clienta (24/9/2026), textual. En su documento
+     "esperar NO siempre es una solución" llevaba el NO en mayúsculas como
+     énfasis; acá va en caja normal, como todo el cuerpo del sitio. */
   comoLlega: {
-    titulo: 'Cómo llega la mayoría de nuestros clientes',
+    titulo: 'Cómo llegan nuestros clientes',
     parrafos: [
-      'Llegan por recomendación de un conocido o por publicidad, y casi siempre con el problema ya cronificado: hace mucho tiempo que la situación viene igual.',
-      'Que no le pagan los alimentos. Que no lo dejan ver al nene. Que se quiere divorciar y lo quiere resuelto para ayer. Que la sucesión lleva más de diez años sin moverse.',
-      'Todos esos casos tienen algo en común: cuanto antes se presenta el escrito, antes empieza a correr el reloj del juzgado. Por eso lo primero que hacemos no es analizar, es presentar.',
+      'La mayoría de nuestros clientes llega después de haber convivido durante meses o incluso años con una situación de conflicto que sigue sin resolverse.',
+      'Una cuota alimentaria que no se paga. Un régimen de comunicación que no se cumple. Un divorcio que necesita una respuesta. Una sucesión que lleva años sin avanzar.',
+      'En Derecho de Familia, esperar no siempre es una solución.',
+      'Si hace tiempo que tu problema sigue igual, es momento de tomar acción. Evaluemos juntos cuál es el camino jurídico adecuado para avanzar en tu caso.',
     ],
   },
 
