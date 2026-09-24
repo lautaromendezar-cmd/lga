@@ -25,6 +25,27 @@ export const generalSans = localFont({
   adjustFontFallback: 'Arial',
 });
 
+/**
+ * Cormorant Garamond 600, SÓLO para la firma del logo ("LEGAL GROUP ·
+ * ABOGADOS"). En el logo nuevo (24/9/2026) la firma va en esa serif, y al
+ * lado del emblema no podía seguir en una grotesca: Lautaro lo marcó al
+ * verlas juntas. No es tipografía del sitio (Cormorant se descartó para eso
+ * por "plantilla"): es la marca, y por eso el archivo está recortado con
+ * subset-font a las once letras que usa la firma (A B D E G L O P R S U,
+ * 2 KB). Se identificó comparando la firma del PNG con los pesos 500, 600 y
+ * 700: el 600 es el que coincide. `display: 'block'` a propósito: con 2 KB
+ * no hay FOUT que valga y la firma no tiene que aparecer primero en Georgia.
+ */
+export const cormorantMarca = localFont({
+  src: [
+    { path: '../../public/fonts/cormorant-garamond-600-marca.woff2', weight: '600', style: 'normal' },
+  ],
+  variable: '--font-cormorant-marca',
+  display: 'block',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
+});
+
 export const krub = localFont({
   src: [
     { path: '../../public/fonts/krub-400.woff2', weight: '400', style: 'normal' },

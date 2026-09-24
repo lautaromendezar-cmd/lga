@@ -95,6 +95,11 @@ export function MarcaLGA({ className, titulo = null }: Props) {
  * Versión horizontal para el header: marca chica + firma en dos líneas de
  * versalitas espaciadas. La firma se resuelve con HTML, no con SVG, porque acá
  * el texto tiene que ser texto (lo lee el lector de pantalla y lo indexa Google).
+ *
+ * Va en `font-marca` (Cormorant Garamond 600, la serif del logo nuevo) y no
+ * en la display del sitio: al lado del emblema, una grotesca en bold no tenía
+ * nada que ver (Lautaro, 24/9/2026). Los cuerpos son más grandes que los que
+ * llevaba General Sans porque la altura de mayúsculas de Cormorant es menor.
  */
 export function LogoHeader({ oscuro = false }: { oscuro?: boolean }) {
   return (
@@ -104,14 +109,14 @@ export function LogoHeader({ oscuro = false }: { oscuro?: boolean }) {
         {/* duration-300: acompaña la transición del fondo del header, para
             que el logotipo no cambie de color antes que el resto. */}
         <span
-          className={`font-display text-[0.82rem] font-bold uppercase tracking-[0.22em] transition-colors duration-300 ${
+          className={`font-marca text-[1.02rem] font-semibold uppercase leading-none tracking-[0.2em] transition-colors duration-300 ${
             oscuro ? 'text-white' : 'text-ink'
           }`}
         >
           Legal Group
         </span>
         <span
-          className={`mt-[0.3rem] font-display text-[0.5rem] font-semibold uppercase tracking-[0.46em] transition-colors duration-300 ${
+          className={`mt-[0.3rem] font-marca text-[0.6rem] font-semibold uppercase leading-none tracking-[0.42em] transition-colors duration-300 ${
             oscuro ? 'text-gold' : 'text-gold-ink'
           }`}
         >

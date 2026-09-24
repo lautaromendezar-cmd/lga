@@ -194,18 +194,18 @@ export function Preloader() {
         </g>
 
         {/* La firma sí es texto: es la única parte del lockup que se lee como
-            palabra y no como marca. Va en la fuente display del sitio (hoy
-            General Sans), en bold y muy espaciada, que es como está armada la firma
-            del logo original. Los cuerpos son chicos a propósito: una grotesca
-            en mayúsculas es bastante más ancha que una serif, y con 30px
-            "LEGAL GROUP" se salía del viewBox y se comía la L y la P. */}
-        <g data-firma fill="#FFFFFF" fontFamily="var(--font-display), sans-serif" fontWeight="700">
-          <text x="120" y="312" fontSize="22" textAnchor="middle" style={{ letterSpacing: '0.2em' }}>
+            palabra y no como marca. Va en `--font-marca` (Cormorant Garamond
+            600, la serif del logo nuevo, 24/9/2026), muy espaciada, como está
+            armada la firma del logo. El archivo pesa 2 KB y next/font lo
+            precarga con display block, así que acá ya está cuando arranca la
+            animación. A 24px "LEGAL GROUP" mide ~215 de los 248 del viewBox. */}
+        <g data-firma fill="#FFFFFF" fontFamily="var(--font-marca), Georgia, serif" fontWeight="600">
+          <text x="120" y="313" fontSize="24" textAnchor="middle" style={{ letterSpacing: '0.2em' }}>
             {'LEGAL GROUP'.split('').map((c, i) => (
               <tspan key={i}>{c}</tspan>
             ))}
           </text>
-          <text x="120" y="356" fontSize="12" textAnchor="middle" style={{ letterSpacing: '0.44em' }}>
+          <text x="120" y="357" fontSize="13" textAnchor="middle" style={{ letterSpacing: '0.44em' }}>
             {'ABOGADOS'.split('').map((c, i) => (
               <tspan key={i}>{c}</tspan>
             ))}

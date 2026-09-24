@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, quince commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, dieciséis commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -368,6 +368,34 @@ que con esto se cierra la devolución.
   emblema nuevo (una vez por sesión) y el logo del header, que ahora es más
   ancho que alto.
 
+**Commit 16: la firma del logo en su serif.** Al ver el emblema nuevo al
+lado de «LEGAL GROUP · ABOGADOS» en General Sans bold, Lautaro marcó que la
+fuente del logo «no tiene nada que ver» con la de al lado. La firma del logo
+es una Garamond clásica muy espaciada; comparada con Cormorant Garamond en
+500, 600 y 700 (render en Chrome junto al recorte del PNG), **la 600 coincide**
+en dibujo y peso. Cómo quedó:
+
+- `public/fonts/cormorant-garamond-600-marca.woff2`: Cormorant Garamond
+  600 (Fontsource, OFL) **recortada con subset-font a las once letras de la
+  firma** (A B D E G L O P R S U): 2 KB. Sólo sirve para esas dos palabras;
+  cualquier otro texto en esa fuente cae al fallback.
+- `src/lib/fonts.ts`: `cormorantMarca` con next/font, variable
+  `--font-cormorant-marca`, `display: 'block'` (2 KB, no hay FOUT que
+  valga). En el tema, `--font-marca` → utilidad `font-marca`. **No es
+  tipografía del sitio**: Cormorant se descartó para eso por «plantilla»; acá
+  es la marca.
+- Header (`LogoHeader`): «Legal Group» a 1.02rem / 600 / tracking 0.2em y
+  «Abogados» a 0.6rem / tracking 0.42em, más grandes que con General Sans
+  porque la altura de mayúsculas de Cormorant es menor. Preloader: la firma
+  a 24 y 13px en `--font-marca`. OG: `.marca` con `@font-face` propio
+  (21 / 12px), las seis regeneradas.
+- Lautaro ofreció invertir la firma en Photoshop para tener el texto en
+  blanco: no hizo falta, la firma es texto y toma el color del header.
+
+Verificado sobre build nuevo: typecheck, lint, 191 chequeos, capturas del
+header en 1366 y 390 sobre el hero y sobre blanco (familia computada
+`cormorantMarca`, 600), cuadro del preloader con la firma y la OG del home.
+
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
 contraste contra el build del 25/8 sin notarlo, porque los chequeos son
@@ -469,7 +497,10 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 ### Diseño
 
 - **Tipografía: General Sans (títulos y UI) + Krub (cuerpo).** Las dos
-  self-hosted en `/public/fonts`, sin Google Fonts por CDN. General Sans es
+  self-hosted en `/public/fonts`, sin Google Fonts por CDN. **Más una
+  tercera que no es del sitio sino del logo:** Cormorant Garamond 600
+  recortada a once letras, sólo para la firma «LEGAL GROUP · ABOGADOS» del
+  header, el preloader y las OG (24/9/2026, ver commit 16 arriba). General Sans es
   variable: un archivo cubre 200-700. Historia completa: Cormorant Garamond
   leía como plantilla → Inter era la default de media web → Archivo
   semi-expandida no convenció ("no me gusta el estilo y me parece enorme") →

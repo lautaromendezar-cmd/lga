@@ -138,6 +138,7 @@ const plantilla = (pieza) => `<!doctype html>
 <style>
   @font-face { font-family: 'General Sans'; src: url('${url('public/fonts/general-sans-var.woff2')}') format('woff2'); font-weight: 200 700; }
   @font-face { font-family: 'Krub'; src: url('${url('public/fonts/krub-400.woff2')}') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Cormorant Marca'; src: url('${url('public/fonts/cormorant-garamond-600-marca.woff2')}') format('woff2'); font-weight: 600; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #101012; }
   .lienzo { position: relative; width: 1200px; height: 630px; display: flex; flex-direction: column; justify-content: space-between; padding: 64px 72px; }
@@ -150,8 +151,9 @@ const plantilla = (pieza) => `<!doctype html>
   h1 { position: relative; font-family: 'General Sans', sans-serif; font-weight: 560; font-size: 66px; line-height: 1.06; letter-spacing: -0.035em; color: #fff; max-width: 16ch; }
   .pie { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid #2A2A2D; padding-top: 26px; }
   .pie span { font-family: Krub, sans-serif; font-size: 17px; color: #b6b6bb; }
-  .marca { font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
-  .marca em { display: block; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.46em; color: #C8973F; margin-top: 7px; }
+  /* La firma va en la serif del logo (Cormorant Garamond 600, recortada), igual que en el header. */
+  .marca { font-family: 'Cormorant Marca', Georgia, serif; font-weight: 600; font-size: 21px; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; white-space: nowrap; line-height: 1; }
+  .marca em { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.42em; color: #C8973F; margin-top: 7px; }
 </style></head>
 <body>
   <div class="lienzo">
