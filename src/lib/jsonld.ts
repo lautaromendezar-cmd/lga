@@ -36,7 +36,7 @@ export function legalServiceJsonLd() {
     serviceType: areasPublicadas.map((a) => a.nombre),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Áreas de práctica',
+      name: 'Áreas de litigio',
       itemListElement: areasPublicadas.map((a) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: a.nombre, url: `${SITE_URL}/${a.slug}` },

@@ -54,10 +54,13 @@ export const home = {
     { valor: 'Guardia penal 24 hs', etiqueta: 'Disponibilidad', destacada: true },
   ],
 
+  /* Título y bajada de la clienta (24/9/2026), textuales. Era "Áreas de
+     práctica" con una bajada que decía que los cuatro abogados intervienen
+     en cada causa; ese diferencial ya no está en el home salvo en la meta
+     description. "Litigio" en minúscula: caja de oración como el resto. */
   areasSeccion: {
-    titulo: 'Áreas de práctica',
-    entrada:
-      'Tres áreas y un mismo criterio: los cuatro abogados del estudio intervienen en cada causa, sin importar el fuero.',
+    titulo: 'Áreas de litigio',
+    entrada: 'Experiencia especializada para cada desafío jurídico.',
   },
 
   // Aca vivia `trabajoSeccion`. Se fue con la seccion "Como trabajamos" del

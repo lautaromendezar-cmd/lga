@@ -36,7 +36,7 @@ export function Footer({ area = 'general' }: { area?: string }) {
           </div>
 
           {/* Áreas */}
-          <nav aria-label="Áreas de práctica">
+          <nav aria-label="Áreas de litigio">
             <p className="lga-eyebrow">Áreas</p>
             <ul className="mt-6 space-y-3">
               {areasPublicadas.map((a) => (

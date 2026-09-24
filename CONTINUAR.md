@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, un commit):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, dos commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -117,6 +117,34 @@ contraste del hero cuadro por cuadro (H1 8,66:1, bajada 8,06:1, eyebrow
 5,89:1; mejor que antes porque la bajada más corta apoya en zona más oscura)
 y capturas en 1920 / 1366 / 1024 / 390: el H1 va en dos renglones en desktop y
 tres en mobile, y el CTA queda sobre el pliegue en los cuatro anchos.
+
+**Segunda tanda del mismo día (un commit más):**
+
+- **Sección de áreas del home:** «Áreas de litigio» (era «Áreas de práctica»)
+  con bajada «Experiencia especializada para cada desafío jurídico.» (era la
+  de los cuatro abogados en cada causa). «Litigio» en minúscula, caja de
+  oración como el resto. Los dos `aria-label` (footer y 404) y el `name` del
+  JSON-LD acompañan para que el vocabulario sea uno solo. **El eyebrow «Área
+  de práctica» de las landings NO se tocó**: la clienta no lo pidió y esas
+  páginas seguramente vienen después.
+- **Panel de penal del home** (`resumen` en `penal.ts`, único lugar donde
+  se muestra): «Defensa del imputado y representación activa de la
+  víctima/denunciante en el proceso penal. Vista de causa urgente en el marco
+  de una detención.» En su documento la segunda oración iba en cursiva; acá
+  va en el mismo párrafo. Imputado, víctima y denunciante en minúscula.
+
+Verificado sobre build nuevo: 191 chequeos, `npm run contraste` (278
+bloques; el panel de penal da 7,39:1 en mobile y 10,10:1 en desktop) y
+capturas de la sección en 1366 y 390.
+
+**Pendiente que apareció midiendo, y NO es de hoy:** `npm run contraste`
+marca dos bloques de `/penal` por debajo del mínimo, y **contra producción
+dan exactamente lo mismo**, así que vienen de antes: el eyebrow «Área de
+práctica» en mobile (11px, 4,40:1 sobre mínimo 4,5) y el H1 en desktop, que
+oscila entre 2,97:1 y 3,07:1 según la corrida (el 26/8 daba 3,29). Es el hero
+de /penal con `.lga-velo`: la palanca es el velo de las áreas o el eyebrow.
+Conviene decidirlo cuando la clienta mande los cambios de esa página, porque
+si cambia el copy del hero se mueve todo y hay que medir de nuevo.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el

@@ -29,8 +29,12 @@ export const penal: Area = {
   h1: 'Abogados penalistas en CABA y Provincia de Buenos Aires',
   entrada:
     'Si detuvieron a alguien de tu familia, lo primero es acceder al expediente. Pedimos vista de causa de manera urgente y te explicamos, con lo que dice la causa y no con lo que suponemos, en qué situación está.',
+  /* Texto de la clienta (24/9/2026) para el panel de penal del home, que
+     es el único lugar donde se muestra el resumen. En su documento la
+     segunda oración iba en cursiva; acá va en el mismo párrafo. Imputado,
+     víctima y denunciante en minúscula: son sustantivos comunes. */
   resumen:
-    'Defensa y querella. Guardia fuera de horario y vista de causa de urgencia cuando hay una detención.',
+    'Defensa del imputado y representación activa de la víctima/denunciante en el proceso penal. Vista de causa urgente en el marco de una detención.',
   urgencia: {
     titulo: 'Guardia fuera de horario',
     detalle:

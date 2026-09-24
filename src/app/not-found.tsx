@@ -43,7 +43,7 @@ export default function NoEncontrada() {
             puntual, escribinos y te decimos dónde está.
           </p>
 
-          <nav aria-label="Áreas de práctica" className="mt-12">
+          <nav aria-label="Áreas de litigio" className="mt-12">
             <p className="lga-eyebrow mb-5">Ir a un área</p>
             <ul className="flex flex-wrap gap-x-10 gap-y-3">
               {areasPublicadas.map((a) => (
