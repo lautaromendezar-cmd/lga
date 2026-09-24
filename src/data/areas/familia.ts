@@ -17,7 +17,7 @@ export const familia: Area = {
 
   title: 'Abogados de familia en CABA y Provincia | Alimentos, régimen de comunicación y divorcio',
   description:
-    'Alimentos, régimen de comunicación, divorcio, cuidado personal y violencia intrafamiliar. La consulta por alimentos no se cobra y el resto se financia en 5 o 6 cuotas. La mayoría se resuelve en mediación.',
+    'Régimen de alimentos, régimen de comunicación, cuidado personal de los hijos, restitución de menores y divorcio. La consulta por alimentos no se cobra y el resto se financia en 5 o 6 cuotas. La mayoría se resuelve en mediación.',
   keywords: [
     'abogado de familia caba',
     'abogado de alimentos',
@@ -37,20 +37,29 @@ export const familia: Area = {
     'Cuando los alimentos dejan de pagarse, cuando se interrumpe el vínculo con un hijo, cuando una separación se vuelve un conflicto, contar con asesoramiento jurídico marca la diferencia.',
     'Estudiamos cada caso en particular y trazamos una estrategia pensada para tu situación.',
   ],
+  /* Panel de familia del home, texto de la clienta (24/9/2026): su lista de
+     cinco casos y el gancho de la consulta sin cargo. Sacó "plan de pago en
+     el resto" y no se repuso. En su documento iba "Consulta SIN CARGO" en
+     negrita; acá va en caja normal. Como este texto ya enumera casos, el
+     panel muestra como chips sólo los que no están nombrados acá. */
   resumen:
-    'Alimentos, régimen de comunicación y divorcio. Consulta sin cargo en alimentos y plan de pago en el resto.',
+    'Régimen de alimentos, régimen de comunicación, cuidado personal de los hijos, restitución de menores y divorcio. Consulta sin cargo para régimen de alimentos.',
   urgencia: null,
   imagen: '/images/generated/familia-carpeta.webp',
   imagenAlt: '',
 
+  // Los cinco primeros, con sus términos y en su orden, son los que la
+  // clienta enumeró para el panel del home (24/9/2026); "Restitución de
+  // menores" no existía. El resto viene del cuestionario.
   casos: [
-    'Alimentos',
+    'Régimen de alimentos',
     'Régimen de comunicación',
+    'Cuidado personal de los hijos',
+    'Restitución de menores',
     'Divorcio',
     'Adopciones',
     'Tutela',
     'Violencia intrafamiliar',
-    'Cuidado personal',
     'Rectificación de partidas',
   ],
   casosNota:

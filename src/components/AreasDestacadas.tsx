@@ -88,9 +88,14 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
         </p>
 
         {/* Los casos concretos captan las búsquedas long tail y le dan
-            palabras al panel: era la queja del pin, mucho negro y poco texto. */}
+            palabras al panel: era la queja del pin, mucho negro y poco texto.
+            Si el resumen ya nombra un caso, el chip sobra: el de familia
+            enumera cinco por pedido de la clienta y repetía tres. */}
         <ul className="flex flex-wrap gap-x-2.5 gap-y-2">
-          {area.casos.slice(0, grande ? 4 : 3).map((caso) => (
+          {area.casos
+            .filter((caso) => !area.resumen.toLowerCase().includes(caso.toLowerCase()))
+            .slice(0, grande ? 4 : 3)
+            .map((caso) => (
             <li
               key={caso}
               className="border border-line-dark px-3 py-1 text-[0.72rem] text-[#a5a5aa]"
