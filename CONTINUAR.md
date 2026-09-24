@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, dos commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, tres commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -124,9 +124,11 @@ tres en mobile, y el CTA queda sobre el pliegue en los cuatro anchos.
   con bajada «Experiencia especializada para cada desafío jurídico.» (era la
   de los cuatro abogados en cada causa). «Litigio» en minúscula, caja de
   oración como el resto. Los dos `aria-label` (footer y 404) y el `name` del
-  JSON-LD acompañan para que el vocabulario sea uno solo. **El eyebrow «Área
-  de práctica» de las landings NO se tocó**: la clienta no lo pidió y esas
-  páginas seguramente vienen después.
+  JSON-LD acompañan para que el vocabulario sea uno solo. **El eyebrow de
+  las landings pasó a «Área de litigio» en un tercer commit**: la clienta no
+  lo marcó, pero Lautaro pidió que acompañe («supongo que no se dio
+  cuenta»). Medido: el de /penal en mobile sigue en 4,40:1, igual que antes,
+  porque el pixel que ata está debajo de «Área», que no cambió.
 - **Panel de penal del home** (`resumen` en `penal.ts`, único lugar donde
   se muestra): «Defensa del imputado y representación activa de la
   víctima/denunciante en el proceso penal. Vista de causa urgente en el marco

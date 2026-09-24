@@ -76,8 +76,11 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
 
   return (
     <>
+      {/* "Litigio" y no "práctica": la sección del home pasó a "Áreas de
+          litigio" por pedido de la clienta (24/9/2026) y Lautaro pidió que
+          las landings acompañen aunque ella no lo haya marcado. */}
       <Hero
-        eyebrow="Área de práctica"
+        eyebrow="Área de litigio"
         h1={area.h1}
         entrada={area.entrada}
         imagen={area.imagen}
