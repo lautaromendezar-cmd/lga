@@ -29,6 +29,14 @@ export function AreasDestacadas() {
   );
 }
 
+/** Los casos que van como chips. Ver el comentario sobre la lista. */
+function chipsDelPanel(area: Area): readonly string[] {
+  const texto = area.resumen.toLowerCase();
+  const nombrados = area.casos.filter((caso) => texto.includes(caso.toLowerCase()));
+  if (nombrados.length < 2) return area.casos;
+  return area.casos.filter((caso) => !nombrados.includes(caso));
+}
+
 function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
   return (
     <Link
@@ -89,11 +97,14 @@ function Panel({ area, grande = false }: { area: Area; grande?: boolean }) {
 
         {/* Los casos concretos captan las búsquedas long tail y le dan
             palabras al panel: era la queja del pin, mucho negro y poco texto.
-            Si el resumen ya nombra un caso, el chip sobra: el de familia
-            enumera cinco por pedido de la clienta y repetía tres. */}
+            Cuando el resumen es una enumeración de casos (familia nombra
+            cinco por pedido de la clienta, 24/9/2026), los chips repetían lo
+            recién leído: ahí muestran los que el texto no nombra. Un solo
+            caso mencionado de pasada no cambia nada — civil dice
+            "Sucesiones" y sigue mostrándolo, que es lo que pidió Lautaro:
+            sólo lo que pidió ella. */}
         <ul className="flex flex-wrap gap-x-2.5 gap-y-2">
-          {area.casos
-            .filter((caso) => !area.resumen.toLowerCase().includes(caso.toLowerCase()))
+          {chipsDelPanel(area)
             .slice(0, grande ? 4 : 3)
             .map((caso) => (
             <li

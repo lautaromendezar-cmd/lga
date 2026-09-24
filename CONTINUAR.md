@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, cinco commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, seis commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -185,12 +185,15 @@ lo que habla de lo mismo.
   caja normal dentro del mismo párrafo gris. Si se quiere que el gancho
   resalte, es una clase en el panel, no copy. **Salió «plan de pago en el
   resto»** y no se repuso: lo dice la FAQ de /familia.
-- **Los chips del panel filtran los casos que el resumen ya nombra**
-  (`AreasDestacadas`, un `filter` por `includes` sin mayúsculas): si no,
-  familia repetía tres. Familia muestra ahora Adopciones · Tutela · Violencia
-  intrafamiliar. **Efecto colateral en civil, a propósito y reportado:** su
-  resumen dice «Sucesiones», así que ese chip sale y entra «Reclamos a
-  aseguradoras». Penal no cambia.
+- **Los chips del panel no repiten lo que el resumen enumera**
+  (`chipsDelPanel` en `AreasDestacadas`): si no, familia repetía tres.
+  Familia muestra ahora Adopciones · Tutela · Violencia intrafamiliar.
+  **Ojo con el alcance, que ya costó un commit de más:** la primera versión
+  filtraba en cualquier panel cuyo texto nombrara un caso, y civil («Sucesiones,
+  accidentes y reclamos…») perdió el chip de Sucesiones sin que nadie lo
+  pidiera. Lautaro preguntó por qué y lo acotó: **sólo lo que pidió ella.**
+  Hoy la regla actúa únicamente cuando el texto nombra dos o más casos; con
+  uno solo, los chips quedan como siempre. Penal y civil no cambian.
 - **`casos` de /familia:** los cinco de ella primero, con sus términos y
   en su orden («Régimen de alimentos» en vez de «Alimentos», «Cuidado
   personal de los hijos» en vez de «Cuidado personal», y **«Restitución de
