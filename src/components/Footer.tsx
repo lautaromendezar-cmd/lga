@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MarcaLGA } from './Logo';
-import { WhatsappLink, TelLink, MailLink, InstagramLink } from './ContactoLinks';
+import { WhatsappLink, TelLink, MailLink, InstagramLink, IconoWhatsapp } from './ContactoLinks';
 import { Pendiente, esPendiente } from './ui';
 import { estudio } from '@/data/estudio';
 import { areasPublicadas } from '@/data/areas';
@@ -25,7 +25,11 @@ export function Footer({ area = 'general' }: { area?: string }) {
             <p className="mt-8 lga-display text-[length:var(--text-h3)] leading-tight text-white">
               {estudio.direccion.calle}
               <br />
-              <span className="text-[#b6b6bb]">{estudio.direccion.localidad}</span>
+              <span className="text-[#b6b6bb]">
+                {estudio.direccion.piso}
+                <br />
+                {estudio.direccion.localidad}
+              </span>
             </p>
             <p className="mt-6 text-sm leading-relaxed text-[#a5a5aa]">
               {estudio.horario.texto}
@@ -80,8 +84,11 @@ export function Footer({ area = 'general' }: { area?: string }) {
                 mensaje="Hola, quería hacer una consulta con el estudio."
                 area={area}
                 ubicacion="footer"
-                className="lga-display text-[length:var(--text-h3)] text-gold transition-colors hover:text-white"
+                className="lga-display inline-flex items-center gap-3 text-[length:var(--text-h3)] text-gold transition-colors hover:text-white"
               >
+                {/* El logo va en el verde de WhatsApp aunque el número siga
+                    dorado: lo pidió así la clienta ("con el color de whats"). */}
+                <IconoWhatsapp className="h-[0.8em] w-[0.8em] shrink-0" />
                 {estudio.contacto.whatsapp}
               </WhatsappLink>
             </p>

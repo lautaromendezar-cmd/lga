@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, once commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, doce commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -272,6 +272,34 @@ sitio.** La clienta reescribió el bloque final de /familia:
 
 Verificado sobre build nuevo: typecheck, lint, 191 chequeos, `npm run
 contraste` (el CTA va sobre foto) y captura del bloque en 1366 y 390.
+
+**Duodécimo commit del día: el footer, y llegó el mail.** La clienta marcó
+el footer y escribió lo que quiere ver:
+
+- **Dirección con piso:** `direccion.piso` = «Piso 3º, Depto 18», campo
+  nuevo en estudio.ts. Sale en el footer y en /contacto (línea gris entre la
+  calle y la localidad) y en el `streetAddress` del JSON-LD. El 404 y el
+  aviso legal siguen con la calle sola.
+- **Modalidad:** «Atención presencial o por videollamada.» (era «Atendemos
+  en el estudio y por videollamada.»). Ella escribió «Atención PRESENCIAL o
+  por de VIDEOLLAMADA»: caja normal y sin el «de». Es `estudio.modalidad`,
+  compartido: footer, /contacto, /estudio y el pie del hero de las áreas.
+- **Logo de WhatsApp en su verde** (#25D366) junto al número del footer:
+  «ME GUSTARIA EL LOGO DE WhatsApp con el color de whats». Es
+  `IconoWhatsapp` en ContactoLinks.tsx, path y color de Simple Icons (no
+  se dibuja a mano el logo de una marca ajena). El número sigue dorado. Sólo
+  en el footer, que es donde lo pidió; el botón del header y la barra mobile
+  siguen sin logo.
+- **El mail: `legalgroup.asociados1@gmail.com`.** Era el bloqueante 3.
+  Con el valor real, `MailLink` deja de renderizar el texto plano y publica
+  el `mailto:` en footer y /contacto, y el evento `mail` de medición
+  empieza a existir. **PENDIENTES.md perdió el 3 y quedó renumerado: 13.**
+
+El horario y la guardia de esa captura ya estaban hechos en el commit
+anterior. Verificado sobre build nuevo: typecheck, lint, 191 chequeos (ya
+sin ese `{{FALTA}}`), capturas del footer y de /contacto en 1366 y 390, y
+el `mailto:` y el JSON-LD leídos del HTML servido. El footer es negro
+plano, no lleva foto: no hay contraste que medir.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
@@ -533,10 +561,9 @@ registro: la ruta, el menú, el footer, el sitemap y el JSON-LD salen solos.
 2. **Las cuatro matrículas y el colegio.** Ojo: la captura
    `datos-abogados-lujan.png` **no las trae**, sólo bios y especialidades.
    → `src/data/equipo.ts`
-3. **Mail de contacto.** Sin él no se publica un `mailto:` roto.
-   → `src/data/estudio.ts`
+~~3. Mail de contacto~~ → **llegó el 24/9/2026**: `legalgroup.asociados1@gmail.com`.
 
-El detalle completo, con los catorce pendientes ordenados por prioridad, está en
+El detalle completo, con los trece pendientes ordenados por prioridad, está en
 [`PENDIENTES.md`](./PENDIENTES.md).
 
 ### Decisiones tuyas, ya analizadas

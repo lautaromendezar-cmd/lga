@@ -115,7 +115,11 @@ export default function PaginaContacto() {
               <span className="block lga-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight">
                 {estudio.direccion.calle}
               </span>
-              <span className="mt-2 block text-slate">{estudio.direccion.localidad}</span>
+              <span className="mt-2 block text-slate">
+                {estudio.direccion.piso}
+                <br />
+                {estudio.direccion.localidad}
+              </span>
             </address>
 
             <p className="mt-6 text-slate">{estudio.modalidad}</p>

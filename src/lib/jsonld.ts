@@ -20,7 +20,7 @@ export function legalServiceJsonLd() {
     priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: estudio.direccion.calle,
+      streetAddress: `${estudio.direccion.calle}, ${estudio.direccion.piso}`,
       addressLocality: estudio.direccion.localidad,
       addressRegion: estudio.direccion.provincia,
       addressCountry: estudio.direccion.pais,

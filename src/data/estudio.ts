@@ -13,6 +13,8 @@ export const estudio = {
 
   direccion: {
     calle: 'Av. Alicia Moreau de Justo 846',
+    /** Llegó el 24/9/2026 con la devolución de la clienta. Va en el footer, en /contacto y en el JSON-LD. */
+    piso: 'Piso 3º, Depto 18',
     localidad: 'Ciudad Autónoma de Buenos Aires',
     provincia: 'CABA',
     pais: 'AR',
@@ -26,7 +28,8 @@ export const estudio = {
     whatsapp: '11 3019-4545',
     whatsappE164: '5491130194545',
     telefonoLink: '+5491130194545',
-    mail: '{{FALTA: mail de contacto}}',
+    /** Llegó el 24/9/2026 con la devolución de la clienta: era el bloqueante 3 de PENDIENTES.md. */
+    mail: 'legalgroup.asociados1@gmail.com',
     instagram: '@legalgroup.abo',
     instagramUrl: 'https://instagram.com/legalgroup.abo',
   },
@@ -52,7 +55,10 @@ export const estudio = {
       'Tomamos casos de otras provincias sólo cuando son federales. En causas ordinarias litigamos donde tenemos matrícula.',
   },
 
-  modalidad: 'Atendemos en el estudio y por videollamada.',
+  /* Texto de la clienta (24/9/2026), escrito para el footer; es el mismo
+     dato en /contacto, /estudio y el pie del hero de las áreas. Venía como
+     "Atención PRESENCIAL o por de VIDEOLLAMADA": caja normal y sin el "de". */
+  modalidad: 'Atención presencial o por videollamada.',
   perfilCliente: 'Trabajamos con particulares.',
 
   /** Los tres pasos verificables del "cómo trabajamos". Se referencian desde cada área. */

@@ -43,20 +43,11 @@ corresponde publicar, así que esto no es cosmético.
 
 **Dónde se cambia:** `src/data/equipo.ts` → `matricula` y `colegio` de cada uno.
 
-### 3. Mail de contacto
-
-El cuestionario dejó el campo en blanco.
-
-Mientras no esté, el mail no se muestra como link (no se publica un `mailto:`
-roto) y el evento de medición `mail` nunca se dispara.
-
-**Dónde se cambia:** `src/data/estudio.ts` → `contacto.mail`.
-
 ---
 
 ## Importantes — el sitio funciona, pero le falta
 
-### 4. Contenido del área previsional
+### 3. Contenido del área previsional
 
 **El cliente no completó esta sección del cuestionario.** Ni un solo campo.
 
@@ -79,7 +70,7 @@ Hace falta:
 **Para encenderla:** completar `src/data/areas/previsional.ts` y poner
 `publicada: true`. El menú, el sitemap y el JSON-LD se actualizan solos.
 
-### 5. Reseña profesional de Moreno y Barraza
+### 4. Reseña profesional de Moreno y Barraza
 
 De la Dra. Natalia Moreno y de la Dra. Daniela Barraza sólo tenemos el nombre.
 No hay bio ni especialidad, así que sus fichas en `/estudio` están a medias
@@ -90,7 +81,7 @@ del estudio, y algún dato que las distinga.
 
 **Dónde se cambia:** `src/data/equipo.ts` → `bio` y `especialidades`.
 
-### 6. Ficha de Google Business
+### 5. Ficha de Google Business
 
 El estudio no tiene. Es lo más importante que falta para búsquedas locales del
 tipo "abogado penalista cerca mío" o "estudio jurídico Puerto Madero", y además
@@ -105,7 +96,7 @@ Cuando exista:
 2. Sumar el embed al bloque de mapa en `src/app/contacto/page.tsx`.
 3. Agregar las coordenadas al JSON-LD (`geo`) en `src/lib/jsonld.ts`.
 
-### 7. Casos reales de familia y civil
+### 6. Casos reales de familia y civil
 
 El cuestionario tiene el caso de penal (el chico detenido por el allanamiento mal
 hecho) y está publicado. Los de familia y civil quedaron en blanco.
@@ -118,7 +109,7 @@ que el de penal.
 
 **Dónde se cambia:** `src/data/areas/familia.ts` y `civil.ts` → `caso`.
 
-### 8. Cómo llega el cliente que consulta por civil
+### 7. Cómo llega el cliente que consulta por civil
 
 Es la única de las tres áreas publicadas donde esta pregunta quedó sin responder,
 y es una lástima: es el bloque que genera identificación inmediata ("esto me está
@@ -132,14 +123,14 @@ Mientras no esté, la sección no se muestra en `/civil`.
 
 ## Menores
 
-### 9. Código postal del estudio
+### 8. Código postal del estudio
 
 Falta para completar el `PostalAddress` del JSON-LD. Google lo usa para el
 posicionamiento local.
 
 **Dónde se cambia:** `src/data/estudio.ts` → `direccion.codigoPostal`.
 
-### 10. Confirmar la referencia al estudio anterior
+### 9. Confirmar la referencia al estudio anterior
 
 Las bios de Aldo y Florencia Luján dicen que son socios fundadores del "Estudio
 Jurídico Abogados Luján Penalistas". El texto sale tal cual del material que pasó
@@ -151,7 +142,7 @@ prefieren que las bios hablen sólo de LGA.
 
 **Dónde se cambia:** `src/data/equipo.ts` → `bio`.
 
-### 11. Otras redes
+### 10. Otras redes
 
 El cuestionario sólo trae Instagram (`@legalgroup.abo`). Si tienen Facebook o
 LinkedIn, van al footer y al `sameAs` del JSON-LD, que ayuda a que Google
@@ -164,7 +155,7 @@ consolide la identidad del estudio.
 
 ## Configuración, no contenido
 
-### 12. Contenedor de Google Tag Manager
+### 11. Contenedor de Google Tag Manager
 
 Crear el contenedor y cargar el ID en la variable `NEXT_PUBLIC_GTM_ID` de Vercel.
 Sin ella no se inyecta GTM y no se mide nada. **No hay ningún ID hardcodeado.**
@@ -172,12 +163,12 @@ Sin ella no se inyecta GTM y no se mide nada. **No hay ningún ID hardcodeado.**
 En el README está el paso a paso de cómo armar la conversión, incluida la
 advertencia de no usar "Clic saliente" como acción principal.
 
-### 13. Dominio y URL canónica
+### 12. Dominio y URL canónica
 
 Confirmar si el sitio va en `legalgroupabogados.com.ar` con o sin `www`, elegir
 uno y redirigir el otro. Después ajustar `NEXT_PUBLIC_SITE_URL` para que coincida
 exactamente: de esa variable salen los canonicals, el sitemap y el JSON-LD.
 
-### 14. Search Console
+### 13. Search Console
 
 Verificar la propiedad y cargar `https://<dominio>/sitemap.xml`.
