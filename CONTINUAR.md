@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, catorce commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, quince commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -329,6 +329,45 @@ cualquier lado (trampa ya anotada abajo), no prueba de que funcionara. Medido
 después del arreglo: barra en pantalla a los 400px de scroll y el globo
 subido 86px sobre ella. La regla general va en la sección 5.
 
+**Commit 15, el último del día: civil, y el logo nuevo.** Lautaro avisó
+que con esto se cierra la devolución.
+
+- **Panel de civil del home** (`resumen`): «Sucesiones, accidentes de
+  tránsito y reclamo ART. Mediamos. Negociamos. Resolvemos.» El remate venía
+  en mayúsculas y subrayado; «reclamo ART» en singular es de ella. Como el
+  texto nombra tres casos, los chips pasan a Daños y perjuicios · Reclamos a
+  aseguradoras · Usucapión (la regla de familia, ahora con palabra entera
+  para que «ART» no matchee «parte»; sin regex porque el heredoc pierde
+  backslashes: letra = tiene mayúscula y minúscula distintas).
+- **Título de la lista de casos de /civil:** «Casos que trabajamos en
+  Derecho Civil». Campo nuevo opcional `casosTitulo` en `Area`; sin él,
+  sigue «Qué casos tomamos en <área>» (penal y familia).
+- **Pasos de «Las primeras 48 horas» de /civil:** Analizamos tu causa ·
+  Definimos estrategia de trabajo y honorarios · Solicitamos mediación,
+  textuales; «TU» y «Juicio Civil» a caja normal.
+- **El logo.** El documento decía «poner logo de Instagram» y Lautaro dejó el
+  PNG (1500×1500, transparente) en la raíz del repo; quedó en
+  `_material/logo-nuevo-instagram.png`, que no se versiona. Comparado con
+  el original: **misma idea, otra geometría** —hexágono más apaisado, banda
+  dorada casi el doble de ancha y un trapecio (alta a la izquierda, corta a
+  la derecha), dos costuras transparentes de ~12px entre piezas— y **otras
+  letras**: más finas, cada una centrada en su panel, y la A sin travesaño
+  (una Λ). El texto «LEGAL GROUP · ABOGADOS» viene en negro sólo porque el
+  PNG es para fondo claro; en el sitio sigue siendo tipografía (General
+  Sans), como antes. Cómo se pasó al sitio: las piezas son polígonos medidos
+  en el PNG (vértices por columnas y filas) y **las letras son huecos
+  transparentes en el PNG**, no blanco: se enmascararon con un flood fill del
+  exterior y se trazaron con potrace (en un directorio aparte, porque
+  `npm i --no-save` en el proyecto poda puppeteer y sharp). Escala 192 u =
+  524 px, banda apoyada en y = 272 como estaba. Cambió el viewBox de la marca
+  (`-4 67 248 211`), el del preloader (`-4 67 248 321`) y los números de
+  sus clips (letras y 210 → 148 alto 62; oro y 68 alto 210), y el alto del
+  logo en las OG (126×107). Las seis OG se regeneraron. `og.mjs` sigue
+  leyendo las letras de Logo.tsx por regex: no cambiar el formato de
+  `LGA_LETRAS`. **Pendiente de mirar en vivo:** el preloader con el
+  emblema nuevo (una vez por sesión) y el logo del header, que ahora es más
+  ancho que alto.
+
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
 contraste contra el build del 25/8 sin notarlo, porque los chequeos son
@@ -365,7 +404,8 @@ _material/
 ├── Contenido web - Estudio Juridico Florencia Lujan.pdf   ← el cuestionario, fuente de TODO el copy
 ├── datos-abogados-lujan.png                               ← bios de Aldo y Florencia (NO trae matrículas)
 ├── logo-original.jpg                                      ← el logo del que salió la paleta y la geometría
-└── hero-nuevo.mp4                                         ← el video de Puerto Madero, ORIGINAL sin comprimir
+├── hero-nuevo.mp4                                         ← el video de Puerto Madero, ORIGINAL sin comprimir
+└── logo-nuevo-instagram.png                               ← el logo nuevo (24/9/2026), fuente del isologo actual
 ```
 
 **El más importante es `hero-nuevo.mp4`.** Lo hiciste vos y es irreemplazable:

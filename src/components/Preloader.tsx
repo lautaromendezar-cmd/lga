@@ -71,8 +71,8 @@ export function Preloader() {
       // 1 · Las letras se descubren de abajo hacia arriba, con clip, no con fade.
       tl.fromTo(
         q('[data-clip-letra]'),
-        { attr: { y: 182, height: 0 } },
-        { attr: { y: 56, height: 126 }, duration: 0.4, stagger: 0.055 }
+        { attr: { y: 210, height: 0 } },
+        { attr: { y: 148, height: 62 }, duration: 0.4, stagger: 0.055 }
       );
 
       // 2 · Los hexágonos se cierran desde los costados.
@@ -91,8 +91,8 @@ export function Preloader() {
       // 3 · Wipe vertical del panel dorado.
       tl.fromTo(
         q('[data-clip-oro]'),
-        { attr: { y: -14, height: 0 } },
-        { attr: { y: -14, height: 292 }, duration: 0.38 },
+        { attr: { y: 68, height: 0 } },
+        { attr: { y: 68, height: 210 }, duration: 0.38 },
         0.28
       );
 
@@ -154,18 +154,18 @@ export function Preloader() {
 
       <svg
         data-lockup
-        viewBox="-4 -12 248 400"
+        viewBox="-4 67 248 321"
         className="relative w-[min(46vw,15rem)] max-w-[62vh]"
         aria-hidden="true"
         focusable="false"
       >
         <defs>
           <clipPath id="pre-clip-oro">
-            <rect data-clip-oro x="90" y="-14" width="70" height="0" />
+            <rect data-clip-oro x="80" y="68" width="84" height="0" />
           </clipPath>
           {LGA_LETRAS.map((l, i) => (
             <clipPath key={l.ch} id={`pre-clip-${i}`}>
-              <rect data-clip-letra x="0" y="182" width="248" height="0" />
+              <rect data-clip-letra x="0" y="210" width="248" height="0" />
             </clipPath>
           ))}
         </defs>
@@ -181,9 +181,10 @@ export function Preloader() {
 
             El clip va en un <g> que envuelve, NO en el <path>. Puesto sobre el
             path, el rectángulo de recorte se interpreta en las coordenadas ya
-            transformadas de la letra (unidades de la fuente, escaladas 0.122 y
-            con la Y invertida), y el reveal recorta cualquier cosa menos lo que
-            uno quiere. Envolviendo, el clip queda en las coordenadas del SVG. */}
+            transformadas de la letra (px del PNG trazado, escalados 0.3664), y
+            el reveal recorta cualquier cosa menos lo que uno quiere. Envolviendo,
+            el clip queda en las coordenadas del SVG. Los números del clip (y 210
+            → 148, alto 62) abrazan las letras nuevas, que van de y 153 a 206. */}
         <g fill="#FFFFFF">
           {LGA_LETRAS.map((l, i) => (
             <g key={l.ch} clipPath={`url(#pre-clip-${i})`}>

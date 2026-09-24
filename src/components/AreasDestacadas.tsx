@@ -32,7 +32,17 @@ export function AreasDestacadas() {
 /** Los casos que van como chips. Ver el comentario sobre la lista. */
 function chipsDelPanel(area: Area): readonly string[] {
   const texto = area.resumen.toLowerCase();
-  const nombrados = area.casos.filter((caso) => texto.includes(caso.toLowerCase()));
+  // Palabra entera, sin distinguir mayúsculas: "ART" no puede matchear
+  // "parte". Letra = tiene mayúscula y minúscula distintas (cubre acentos).
+  const esLetra = (c: string | undefined) => !!c && c.toLowerCase() !== c.toUpperCase();
+  const nombrado = (caso: string) => {
+    const buscado = caso.toLowerCase();
+    for (let i = texto.indexOf(buscado); i !== -1; i = texto.indexOf(buscado, i + 1)) {
+      if (!esLetra(texto[i - 1]) && !esLetra(texto[i + buscado.length])) return true;
+    }
+    return false;
+  };
+  const nombrados = area.casos.filter(nombrado);
   if (nombrados.length < 2) return area.casos;
   return area.casos.filter((caso) => !nombrados.includes(caso));
 }

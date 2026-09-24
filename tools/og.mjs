@@ -79,7 +79,7 @@ function leerLogo() {
 const { formas, letras } = leerLogo();
 
 const MARCA = `
-<svg viewBox="-4 -12 248 284" width="126" height="144" aria-hidden="true">
+<svg viewBox="-4 67 248 211" width="126" height="107" aria-hidden="true">
   <path d="${formas.hexIzq}" fill="#1C1B19"/>
   <path d="${formas.hexDer}" fill="#1C1B19"/>
   <path d="${formas.oro}" fill="#C8973F"/>

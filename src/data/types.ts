@@ -73,6 +73,8 @@ export interface Area {
   entrada: string | readonly string[];
   /** Una línea para el listado de áreas del home. */
   resumen: string;
+  /** Título del bloque de casos. Si falta, "Qué casos tomamos en <área>". */
+  casosTitulo?: string;
   /** Franja de urgencia sobre el hero (sólo penal, por la guardia). `null` si no aplica. */
   urgencia: { titulo: string; detalle: string } | null;
   /** Imagen de cabecera generada. `null` mientras no exista. */

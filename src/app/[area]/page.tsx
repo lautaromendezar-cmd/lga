@@ -118,7 +118,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
             <EncabezadoSeccion
               id="casos-titulo"
-              titulo={`Qué casos tomamos en ${area.nombre.toLowerCase()}`}
+              titulo={area.casosTitulo ?? `Qué casos tomamos en ${area.nombre.toLowerCase()}`}
               entrada={area.casosNota}
             />
 

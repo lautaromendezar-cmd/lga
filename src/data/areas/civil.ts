@@ -28,8 +28,13 @@ export const civil: Area = {
   h1: 'Derecho civil: sucesiones, daños y perjuicios y reclamos',
   entrada:
     'La mayoría de la gente que consulta por un tema civil da por hecho dos cosas: que va a terminar en un juicio largo y que hay que poner plata por adelantado. En muchos casos, ninguna de las dos es cierta.',
+  /* Panel de civil del home, texto de la clienta (24/9/2026): su lista de
+     tres casos y el remate "MEDIAMOS.NEGOCIAMOS.RESOLVEMOS", que iba en
+     mayúsculas y subrayado y acá va en caja normal. "Reclamo ART" en singular
+     es de ella. Como el texto nombra casos, los chips muestran los que no
+     nombra (ver AreasDestacadas). */
   resumen:
-    'Sucesiones, accidentes y reclamos. Muchos se resuelven en mediación, sin llegar a juicio.',
+    'Sucesiones, accidentes de tránsito y reclamo ART. Mediamos. Negociamos. Resolvemos.',
   urgencia: null,
   imagen: '/images/generated/civil-expedientes.webp',
   imagenAlt: '',
@@ -45,24 +50,28 @@ export const civil: Area = {
     'Registro de marcas',
   ],
   casosNota: 'Dentro de civil tomamos todo.',
+  /** Pedido de la clienta (24/9/2026): "REEMPLAZAR Y PONER: CASOS QUE TRABAJAMOS EN DERECHO CIVIL". */
+  casosTitulo: 'Casos que trabajamos en Derecho Civil',
 
   comoLlega: null,
 
+  /* Los tres pasos son de la clienta (24/9/2026), textuales. "TU causa" y
+     "Juicio Civil" venían con mayúsculas de énfasis: caja normal. */
   primeras48: [
     {
-      titulo: 'Solicitamos mediador particular',
+      titulo: 'Analizamos tu causa',
       detalle:
-        'Es el primer paso concreto en la mayoría de los reclamos civiles, y el que abre la instancia donde efectivamente se resuelven muchos casos sin llegar a juicio.',
+        'Estudiamos tu situación, evaluamos el expediente y detectamos las mejores herramientas jurídicas para tu representación.',
     },
     {
-      titulo: 'Revisamos qué tipo de caso es',
+      titulo: 'Definimos estrategia de trabajo y honorarios',
       detalle:
-        'No es lo mismo una sucesión sin conflicto entre herederos que un reclamo a una aseguradora que ya rechazó la cobertura. El recorrido y los tiempos son distintos, y conviene saberlo antes de empezar.',
+        'Analizamos tu caso, definimos la estrategia jurídica y establecemos los honorarios de forma clara desde el inicio.',
     },
     {
-      titulo: 'Definimos el esquema de honorarios',
+      titulo: 'Solicitamos mediación',
       detalle:
-        'Con el caso identificado te decimos cómo se paga: en cuotas, o con pacto de cuota litis si el caso lo permite. Antes de que firmes nada.',
+        'Es esencial en los reclamos civiles. Abre la instancia donde muchas veces se resuelven los conflictos sin llegar a un juicio civil.',
     },
   ],
 
