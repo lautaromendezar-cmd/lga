@@ -78,21 +78,36 @@ export const familia: Area = {
     ],
   },
 
+  /* Los cinco pasos son de la clienta (24/9/2026), textuales; el tercero es
+     el que ya estaba. Sus títulos venían en mayúsculas y van en caja de
+     oración como los de penal y civil. Corregido lo evidente: "NEGOCIACIAMOS",
+     "cuales" y "asi". OJO: el encabezado del bloque es fijo en
+     src/app/[area]/page.tsx ("Las primeras 48 horas… es lo que se hace el
+     primer día") y los pasos 4 y 5 no son del primer día. Ella no pidió
+     cambiar el encabezado; quedó reportado a Lautaro. */
   primeras48: [
+    {
+      titulo: 'Analizamos tu caso',
+      detalle: 'Revisamos documentación, comunicaciones y demás elementos relevantes.',
+    },
+    {
+      titulo: 'Definimos estrategia',
+      detalle: 'Determinamos cuáles son las medidas necesarias para proteger tus intereses.',
+    },
     {
       titulo: 'Te pedimos la documentación',
       detalle:
         'Te decimos exactamente qué papeles necesitamos y para qué sirve cada uno. Nada de listas genéricas: sólo lo que hace falta para tu caso.',
     },
     {
-      titulo: 'Pedimos fecha de mediación',
+      titulo: 'Iniciamos actuaciones',
       detalle:
-        'No esperamos a tener la carpeta perfecta para arrancar. Se solicita la fecha en cuanto están los elementos mínimos, porque la fecha que se pide hoy es la audiencia que se hace antes.',
+        'Preparamos y presentamos la demanda, medida cautelar, convenio o escrito que corresponda.',
     },
     {
-      titulo: 'Te decimos qué esperar',
+      titulo: 'Negociamos',
       detalle:
-        'Cómo suele moverse un expediente como el tuyo y en qué instancias necesitamos que estés presente.',
+        'Buscamos soluciones consensuadas mediante negociación y mediación, evitando así un conflicto innecesario.',
     },
   ],
 

@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, siete commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, ocho commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -214,6 +214,22 @@ solución» llevaba el NO en mayúsculas como énfasis y va en caja normal, como
 todo el cuerpo. Penal y civil conservan su bloque y su título viejo: ella no
 los tocó. Va sobre fondo claro, así que no hay contraste que medir; se
 verificó con typecheck, lint, 191 chequeos y captura en 1366 y 390.
+
+**Octavo commit del día: los pasos de «Las primeras 48 horas» en
+/familia.** `primeras48` pasa de tres pasos a los cinco de la clienta:
+Analizamos tu caso · Definimos estrategia · Te pedimos la documentación (el
+que ya estaba) · Iniciamos actuaciones · Negociamos. Títulos en caja de
+oración (venían en mayúsculas) y tres correcciones evidentes: «NEGOCIACIAMOS»,
+«cuales», «asi». Salieron «Pedimos fecha de mediación» y «Te decimos qué
+esperar».
+
+**Pendiente de decisión, reportado a Lautaro:** el encabezado del bloque es
+fijo para las tres áreas en `src/app/[area]/page.tsx` («Las primeras 48
+horas» + «No es un plan a futuro: es lo que se hace el primer día»), y los
+pasos 4 y 5 de ella (presentar la demanda, negociar y mediar) no son del
+primer día. Ella no lo pidió, así que el encabezado no se tocó. Si se decide
+cambiarlo sólo en familia, hace falta un título y una entrada por área
+(campo nuevo en `Area`, con el fijo como valor por defecto).
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
