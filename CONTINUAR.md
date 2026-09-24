@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, trece commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, catorce commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -290,13 +290,18 @@ el footer y escribió lo que quiere ver:
   (número dorado, sin logo) y en su lugar va el botón flotante de WhatsApp**
   —«así lo ven más directo»—, abajo a la derecha, logo oficial en blanco
   sobre el verde de la marca (#25D366). Vive en `CtaSticky`, que ya recibe
-  el mensaje y el área de cada página: en mobile sigue la barra inferior y de
-  `md` para arriba aparece el flotante (`ubicacion="flotante"` en la
+  el mensaje y el área de cada página (`ubicacion="flotante"` en la
   medición). Siempre visible, `z-[90]`, debajo de header, menú y preloader.
-  El logo es `IconoWhatsapp` en ContactoLinks.tsx: path de Simple Icons en
-  `currentColor`. Blanco sobre ese verde da 1,9:1, inherente a los colores
-  de WhatsApp; Lighthouse no lo audita. Si se quiere también en mobile, es
-  sacar el `hidden md:flex` y subirlo por encima de la barra.
+  **En todos los anchos** (commit 14): primero iba sólo de `md` para arriba
+  por no apilarlo con la barra mobile, y Lautaro lo quiso también en el
+  celular («la barra hay que buscarla, y abajo a la derecha por qué no»).
+  En mobile mide 52px y, cuando la barra entra en pantalla (a los 400px de
+  scroll), sube `offsetHeight + 12` para no quedar detrás; en desktop la
+  barra es display:none, el offset es 0 y el globo no se mueve. La barra
+  quedó como estaba, con sus dos botones. El logo es `IconoWhatsapp` en
+  ContactoLinks.tsx: path de Simple Icons en `currentColor`. Blanco sobre
+  ese verde da 1,9:1, inherente a los colores de WhatsApp; Lighthouse no lo
+  audita.
 - **El mail: `legalgroup.asociados1@gmail.com`.** Era el bloqueante 3.
   Con el valor real, `MailLink` deja de renderizar el texto plano y publica
   el `mailto:` en footer y /contacto, y el evento `mail` de medición
@@ -307,6 +312,22 @@ anterior. Verificado sobre build nuevo: typecheck, lint, 191 chequeos (ya
 sin ese `{{FALTA}}`), capturas del footer y de /contacto en 1366 y 390, y
 el `mailto:` y el JSON-LD leídos del HTML servido. El footer es negro
 plano, no lleva foto: no hay contraste que medir.
+
+**Bug previo encontrado y arreglado en el mismo commit 14: la barra fija
+de mobile NUNCA se mostró, en producción tampoco.** Salió al medir el globo:
+`CtaSticky` escondía la barra con la clase `translate-y-[130%]`, que en
+Tailwind v4 escribe la propiedad CSS `translate` (no `transform`). GSAP la
+absorbe al primer toque como **píxeles en `y`** (96px), no como
+`yPercent`, así que el tween a `yPercent: 0` no movía nada porque yPercent
+ya era 0: `el._gsap` daba `yPercent 0, y 96.44px`, `top 866` en un
+viewport de 844, con `aria-hidden=false` (React la creía visible). Al salir,
+`yPercent: 130` la mandaba a 963: doblemente escondida. Arreglo: un
+`gsap.set(el, { y: 0, yPercent: 130 })` antes de crear el ScrollTrigger; la
+clase queda sólo para el primer paint sin JS. Las capturas anteriores que
+mostraban la barra eran capturas de elemento que estampan los `fixed` en
+cualquier lado (trampa ya anotada abajo), no prueba de que funcionara. Medido
+después del arreglo: barra en pantalla a los 400px de scroll y el globo
+subido 86px sobre ella. La regla general va en la sección 5.
 
 **Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
 construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
@@ -637,6 +658,14 @@ paths. Va en un `<g>` que envuelva.
 
 **Lighthouse remoto tiene muchísimo ruido:** tres corridas seguidas dieron 95,
 85 y 95. Siempre mediana de 3.
+
+**Un `translate-*` de Tailwind v4 sobre un elemento que GSAP anima con
+`yPercent` deja el elemento clavado.** Tailwind v4 escribe la propiedad CSS
+`translate`, GSAP la absorbe como píxeles en `y` y el tween de `yPercent`
+anima otra cosa: la barra mobile estuvo un mes sin mostrarse por esto. Si un
+elemento lo anima GSAP, su estado inicial lo fija GSAP (`gsap.set`), y la clase
+queda sólo para el primer paint. Para diagnosticarlo: `el._gsap` en la consola
+muestra `y` e `yPercent` por separado.
 
 **Una captura de página completa estampa los elementos `position: fixed` sobre
 el documento.** El header y la barra sticky de mobile —las dos con botón

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { estudio } from '@/data/estudio';
 import { trackContacto, utmsDeLaUrl } from '@/lib/tracking';
 
@@ -34,6 +34,8 @@ interface WhatsappProps {
   /** Dónde estaba el botón: hero, cta-final, header, sticky, footer. */
   ubicacion: string;
   className?: string;
+  /** El botón flotante lo usa para subir por encima de la barra mobile. */
+  style?: CSSProperties;
   children: ReactNode;
   /** Se pasa a MagneticButton cuando el CTA es principal. */
   onMouseMove?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
