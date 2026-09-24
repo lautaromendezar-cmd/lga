@@ -84,7 +84,7 @@ PENDIENTES.md (quedan 14, renumerados).
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
 
-**Lo que siguió (24/9/2026, PC original, doce commits):** llegó la primera
+**Lo que siguió (24/9/2026, PC original, trece commits):** llegó la primera
 devolución de la clienta sobre el home. Viene por documento y Lautaro las va
 pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
 `src/data/sitio.ts`:
@@ -284,12 +284,19 @@ el footer y escribió lo que quiere ver:
   en el estudio y por videollamada.»). Ella escribió «Atención PRESENCIAL o
   por de VIDEOLLAMADA»: caja normal y sin el «de». Es `estudio.modalidad`,
   compartido: footer, /contacto, /estudio y el pie del hero de las áreas.
-- **Logo de WhatsApp en su verde** (#25D366) junto al número del footer:
-  «ME GUSTARIA EL LOGO DE WhatsApp con el color de whats». Es
-  `IconoWhatsapp` en ContactoLinks.tsx, path y color de Simple Icons (no
-  se dibuja a mano el logo de una marca ajena). El número sigue dorado. Sólo
-  en el footer, que es donde lo pidió; el botón del header y la barra mobile
-  siguen sin logo.
+- **Logo de WhatsApp:** ella pidió «EL LOGO DE WhatsApp con el color de
+  whats» junto al número del footer. Primero se puso ahí, en verde, y
+  **Lautaro lo cambió en el commit siguiente: el footer queda como estaba
+  (número dorado, sin logo) y en su lugar va el botón flotante de WhatsApp**
+  —«así lo ven más directo»—, abajo a la derecha, logo oficial en blanco
+  sobre el verde de la marca (#25D366). Vive en `CtaSticky`, que ya recibe
+  el mensaje y el área de cada página: en mobile sigue la barra inferior y de
+  `md` para arriba aparece el flotante (`ubicacion="flotante"` en la
+  medición). Siempre visible, `z-[90]`, debajo de header, menú y preloader.
+  El logo es `IconoWhatsapp` en ContactoLinks.tsx: path de Simple Icons en
+  `currentColor`. Blanco sobre ese verde da 1,9:1, inherente a los colores
+  de WhatsApp; Lighthouse no lo audita. Si se quiere también en mobile, es
+  sacar el `hidden md:flex` y subirlo por encima de la barra.
 - **El mail: `legalgroup.asociados1@gmail.com`.** Era el bloqueante 3.
   Con el valor real, `MailLink` deja de renderizar el texto plano y publica
   el `mailto:` en footer y /contacto, y el evento `mail` de medición
