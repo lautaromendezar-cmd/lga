@@ -1,6 +1,6 @@
 # Continuar desde otra máquina
 
-Estado al **25 de agosto de 2026, fin del día**. Este archivo es el punto de
+Estado al **24 de septiembre de 2026**. Este archivo es el punto de
 entrada: leelo antes que el README.
 
 > **Al retomar, lo primero:** `git pull`. Todo lo de abajo está commiteado y
@@ -83,6 +83,63 @@ PENDIENTES.md (quedan 14, renumerados).
 **Una cosa quedó ofrecida y sin respuesta**, por si se retoma:
 - El **caso real de penal** sigue en el home y está duplicado en `/penal`. Son
   otras 0,8 pantallas de desktop si se decide sacarlo.
+
+**Lo que siguió (24/9/2026, PC original, un commit):** llegó la primera
+devolución de la clienta sobre el home. Viene por documento y Lautaro las va
+pasando **de a una**, así que esperá más. Cuatro cambios de copy, todos en
+`src/data/sitio.ts`:
+
+- **H1:** «Defendemos tus derechos. Construimos la estrategia.» (era «Cuatro
+  abogados trabajan tu causa. No uno.»). Tal cual lo mandó, en caja normal en
+  vez de sus mayúsculas, que eran énfasis del documento.
+- **Bajada:** «Estudio jurídico con especialización en Derecho Penal, Derecho
+  de Familia y Derecho Civil.» Sólo se bajó la E de «Especialización», que iba
+  en mayúscula a mitad de frase. **Repite «Estudio jurídico» con el eyebrow**
+  de arriba; quedó así porque es textual de ella. Si molesta, la palanca es el
+  eyebrow, no la bajada.
+- **Barra de credibilidad:** «Matrículas CABA · Prov. Bs. As. · Federal» (era
+  «CABA · Provincia · Federal»; ella escribió «MATRICULAS CABA- PROV. BS.AS. –
+  MAT.FEDERAL», el segundo «Mat.» sobraba con «Matrículas» al frente) y
+  «Guardia penal 24 hs» (era «Guardia en penal»). Las etiquetas sr-only
+  pasaron a «Habilitación profesional» y «Disponibilidad». Sigue en una línea
+  hasta 1024 y envuelve en mobile, como antes.
+- **La OG del home acompaña al H1** (`og-home.png`). La pieza ganó un
+  `estilo` propio en `tools/og.mjs` (52px / 24ch) porque a los 66px / 16ch
+  de las demás iba en cuatro renglones con «derechos.» solo. Las otras cinco
+  salieron byte a byte iguales.
+
+El diferencial de los cuatro abogados salió del H1 pero sigue en la meta
+description, en la sección de áreas y en la tira del equipo (el comentario de
+`EquipoTira.tsx` que lo justificaba está actualizado).
+
+Verificado **sobre el build nuevo** (ver la trampa de abajo): 191 chequeos,
+contraste del hero cuadro por cuadro (H1 8,66:1, bajada 8,06:1, eyebrow
+5,89:1; mejor que antes porque la bajada más corta apoya en zona más oscura)
+y capturas en 1920 / 1366 / 1024 / 390: el H1 va en dos renglones en desktop y
+tres en mobile, y el CTA queda sobre el pliegue en los cuatro anchos.
+
+**Trampa nueva, y me la comí entera:** `npm run check` (`--auto`) **no
+construye**, levanta el `.next` que haya en disco. Corrí los 191 chequeos y el
+contraste contra el build del 25/8 sin notarlo, porque los chequeos son
+estructurales y pasan igual; lo delató la barra de credibilidad con los
+valores viejos. **Siempre `npm run build` antes**, y mirar `.next/BUILD_ID`
+si hay dudas. Segunda: `taskkill /PID` desde Git Bash necesita
+`MSYS_NO_PATHCONV=1`, si no `/PID` llega como `C:/Program Files/Git/PID`. Y
+para contar renglones del H1 no sirve `Range.getClientRects()`: las cajas de
+palabras del reveal dan un rect por palabra y el número no significa nada.
+Va captura y ojo.
+
+**Cómo se publica mientras la cuenta de GitHub siga marcada** (desde el 7/9;
+expediente en `CUENTA-GITHUB-MARCADA.md` del repo del sitio personal): el push
+a `main` **no dispara deploys**. Va, desde este directorio, que ya está
+linkeado (`.vercel/project.json`):
+
+```
+npx vercel deploy --prod --scope lautaro-mendez-s-projects
+```
+
+No hay `.vercelignore`, así que rige el `.gitignore` y `_material/` no sube.
+Pushear a `main` sigue siendo normal, sólo que no publica.
 
 ---
 

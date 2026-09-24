@@ -95,7 +95,10 @@ const PIEZAS = [
   {
     archivo: 'og-home',
     kicker: 'Estudio jurídico · CABA y Provincia',
-    titulo: 'Cuatro abogados<br>trabajan tu causa.',
+    titulo: 'Defendemos tus derechos.<br>Construimos la estrategia.',
+    // Dos frases largas: a los 66px/16ch de las demás se partía en cuatro
+    // renglones con 'derechos.' solo. Baja de cuerpo y ensancha para ir en dos.
+    estilo: 'font-size:52px;max-width:24ch',
     pie: 'Penal · Familia · Civil',
   },
   {
@@ -161,7 +164,7 @@ const plantilla = (pieza) => `<!doctype html>
       ${MARCA}
     </div>
 
-    <h1>${pieza.titulo}</h1>
+    <h1${pieza.estilo ? ' style="' + pieza.estilo + '"' : ''}>${pieza.titulo}</h1>
 
     <div class="pie">
       <span>${pieza.pie}</span>

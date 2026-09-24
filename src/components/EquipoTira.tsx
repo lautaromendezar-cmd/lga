@@ -11,10 +11,11 @@ import { equipo } from "@/data/equipo";
  * `/estudio` ya cuenta entero, con foto, matrícula, especialidades y bio. El
  * home medía 7,8 pantallas y había que acortarlo.
  *
- * No se eliminó del todo por una razón concreta: el H1 del home dice "Cuatro
- * abogados trabajan tu causa. No uno". Si no se ve un solo nombre, esa frase
- * queda apoyada en sí misma. Con la tira, el home nombra a los cuatro y el
- * detalle vive donde corresponde.
+ * No se eliminó del todo por una razón concreta: el home habla de cuatro
+ * abogados por causa (lo decía el H1 hasta el 24/9/2026; hoy lo dicen la
+ * sección de áreas y la meta description). Si no se ve un solo nombre, esa
+ * frase queda apoyada en sí misma. Con la tira, el home nombra a los cuatro
+ * y el detalle vive donde corresponde.
  *
  * La foto va chica a la izquierda del nombre (pedido de Lautaro, 25/8): son
  * las caras reales del estudio y la tira sin ellas era puro texto. Quien no

@@ -26,15 +26,18 @@ export const home = {
   ],
 
   hero: {
-    /* La bajada y la barra de credibilidad ya dicen CABA/Provincia/Federal,
-       cada una con su función. El eyebrow decía lo mismo por tercera vez en
-       pantalla y media: ahora aporta el dato que no estaba, la ubicación
-       real del estudio (Av. Alicia Moreau de Justo 846 es Puerto Madero). */
+    /* El eyebrow aporta la ubicación real del estudio (Av. Alicia Moreau de
+       Justo 846 es Puerto Madero). Ojo: desde el 24/9 la bajada también
+       arranca con "Estudio jurídico", pedido textual de la clienta. */
     eyebrow: 'Estudio jurídico en Puerto Madero',
-    /** El H1 dice algo verificable: cuatro abogados por causa. */
-    titulo: 'Cuatro abogados trabajan tu causa. No uno.',
+    /* Título y bajada son copy de la clienta (devolución del 24/9/2026),
+       tal cual lo mandó. Reemplazan a "Cuatro abogados trabajan tu causa. No
+       uno." y a la bajada que enumeraba fueros, seguimiento y guardia: ese
+       diferencial sigue en la meta description, en la barra de credibilidad
+       y en la sección de áreas. */
+    titulo: 'Defendemos tus derechos. Construimos la estrategia.',
     entrada:
-      'Penal, familia y civil en CABA, Provincia de Buenos Aires y fuero federal, con actualización semanal del expediente y guardia ante una detención.',
+      'Estudio jurídico con especialización en Derecho Penal, Derecho de Familia y Derecho Civil.',
     // El hero del home dejo de tener CTA de WhatsApp: el header ya lleva uno
     // fijo y era el mismo boton dos veces en la misma pantalla. Queda una
     // sola llamada. En las paginas de area sigue estando, ahi es la campana.
@@ -44,10 +47,11 @@ export const home = {
 
   /** Barra de credibilidad, debajo del hero. Sólo datos duros. */
   credibilidad: [
-    { valor: 'CABA · Provincia · Federal', etiqueta: 'Fueros en los que litigamos' },
+    // Pedido de la clienta (24/9): que diga que son matrículas, no fueros.
+    { valor: 'Matrículas CABA · Prov. Bs. As. · Federal', etiqueta: 'Habilitación profesional' },
     { valor: 'Presencial y videollamada', etiqueta: 'Modalidad de atención' },
     { valor: 'Lunes a viernes, 10 a 18 h', etiqueta: 'Horario de atención' },
-    { valor: 'Guardia en penal', etiqueta: 'Fuera de horario', destacada: true },
+    { valor: 'Guardia penal 24 hs', etiqueta: 'Disponibilidad', destacada: true },
   ],
 
   areasSeccion: {
