@@ -154,6 +154,9 @@ export default function PaginaContacto() {
                 <li key={f}>{f}</li>
               ))}
             </ul>
+            <p className="mt-4 inline-block border-l-2 border-gold py-1 pl-4 text-slate">
+              {estudio.cobertura.matriculas}
+            </p>
             <p className="mt-4 text-sm leading-relaxed text-slate">
               {estudio.cobertura.otrasProvincias}
             </p>

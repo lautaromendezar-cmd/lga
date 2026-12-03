@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { areas, getArea } from '@/data/areas';
-import { estudio } from '@/data/estudio';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { areas, getArea } from "@/data/areas";
+import { estudio } from "@/data/estudio";
 
-import { faqJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
-import { JsonLd } from '@/components/JsonLd';
-import { Hero, BloqueCta, BloqueCaso } from '@/components/secciones';
+import { faqJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/JsonLd";
+import { Hero, BloqueCta, BloqueCaso } from "@/components/secciones";
 import {
   BotonWhatsapp,
   BotonLink,
@@ -13,9 +13,14 @@ import {
   ListaFaq,
   Pendiente,
   esPendiente,
-} from '@/components/ui';
-import { CtaSticky } from '@/components/CtaSticky';
-import { Footer } from '@/components/Footer';
+} from "@/components/ui";
+import { CtaSticky } from "@/components/CtaSticky";
+import { Footer } from "@/components/Footer";
+import {
+  PenalistaOGeneral,
+  DelitoPorDelito,
+  ComoSeResuelve,
+} from "@/components/penal";
 
 /**
  * Plantilla de las páginas de área.
@@ -69,7 +74,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function PaginaArea({ params }: { params: Promise<{ area: string }> }) {
+export default async function PaginaArea({
+  params,
+}: {
+  params: Promise<{ area: string }>;
+}) {
   const { area: slug } = await params;
   const area = getArea(slug);
   if (!area) notFound();
@@ -112,38 +121,65 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
         }
       />
 
-      {/* Qué casos tomamos: el bloque que capta las búsquedas long tail */}
-      <section id="casos" aria-labelledby="casos-titulo" className="border-b border-line bg-bone">
-        <div className="lga-container py-24 lg:py-32">
-          <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
-            <EncabezadoSeccion
-              id="casos-titulo"
-              titulo={area.casosTitulo ?? `Qué casos tomamos en ${area.nombre.toLowerCase()}`}
-              entrada={area.casosNota}
-            />
+      {/* Bloques de la devolución del 3/12/2026: sólo penal los tiene. */}
+      {area.especialista && <PenalistaOGeneral datos={area.especialista} />}
 
-            <ul className="grid gap-px self-start border border-line bg-[--color-line] sm:grid-cols-2">
-              {area.casos.map((caso, i) => (
-                <li
-                  key={i}
-                  data-anim="up"
-                  className="flex items-baseline gap-4 bg-bone px-6 py-5"
-                >
-                  <span className="lga-display text-[1.35rem] leading-tight text-ink">
-                    {esPendiente(caso) ? <Pendiente>{caso}</Pendiente> : caso}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      {/* Qué casos tomamos: el bloque que capta las búsquedas long tail.
+          Con `delitos`, cada caso es un link a WhatsApp (penal). */}
+      {area.delitos ? (
+        <DelitoPorDelito
+          grupos={area.delitos}
+          titulo={area.casosTitulo ?? "Delito por delito"}
+          entrada={area.casosNota}
+        />
+      ) : (
+        <section
+          id="casos"
+          aria-labelledby="casos-titulo"
+          className="border-b border-line bg-bone"
+        >
+          <div className="lga-container py-24 lg:py-32">
+            <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
+              <EncabezadoSeccion
+                id="casos-titulo"
+                titulo={
+                  area.casosTitulo ??
+                  `Qué casos tomamos en ${area.nombre.toLowerCase()}`
+                }
+                entrada={area.casosNota}
+              />
+
+              <ul className="grid gap-px self-start border border-line bg-[--color-line] sm:grid-cols-2">
+                {area.casos.map((caso, i) => (
+                  <li
+                    key={i}
+                    data-anim="up"
+                    className="flex items-baseline gap-4 bg-bone px-6 py-5"
+                  >
+                    <span className="lga-display text-[1.35rem] leading-tight text-ink">
+                      {esPendiente(caso) ? <Pendiente>{caso}</Pendiente> : caso}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {area.juicios && <ComoSeResuelve datos={area.juicios} />}
 
       {/* Cómo llega la mayoría de nuestros clientes */}
       {area.comoLlega && (
-        <section aria-labelledby="llega-titulo" className="lga-container py-24 lg:py-32">
+        <section
+          aria-labelledby="llega-titulo"
+          className="lga-container py-24 lg:py-32"
+        >
           <div className="grid gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
-            <EncabezadoSeccion id="llega-titulo" titulo={area.comoLlega.titulo} />
+            <EncabezadoSeccion
+              id="llega-titulo"
+              titulo={area.comoLlega.titulo}
+            />
             <div data-anim="up" className="lga-prose">
               {area.comoLlega.parrafos.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
@@ -156,7 +192,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
       {/* Las primeras 48 horas: el bloque que muestra acción */}
       <section
         aria-labelledby="horas-titulo"
-        className={`border-y border-line ${area.comoLlega ? 'bg-bone' : ''}`}
+        className={`border-y border-line ${area.comoLlega ? "bg-bone" : ""}`}
       >
         <div className="lga-container py-24 lg:py-32">
           {/* Mismo patrón que "Cómo trabajamos" en el home: encabezado sticky
@@ -173,9 +209,17 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
 
             <ol className="border-t border-line">
               {area.primeras48.map((paso) => (
-                <li key={paso.titulo} data-anim="up" className="border-b border-line py-8 lg:py-9">
-                  <h3 className="text-[length:var(--text-h3)]">{paso.titulo}</h3>
-                  <p className="mt-3 max-w-2xl leading-relaxed text-slate">{paso.detalle}</p>
+                <li
+                  key={paso.titulo}
+                  data-anim="up"
+                  className="border-b border-line py-8 lg:py-9"
+                >
+                  <h3 className="text-[length:var(--text-h3)]">
+                    {paso.titulo}
+                  </h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-slate">
+                    {paso.detalle}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -188,7 +232,10 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
       <section aria-labelledby="dif-titulo">
         <div className="lga-container-narrow py-24 lg:py-32">
           <EncabezadoSeccion id="dif-titulo" titulo={area.diferencial.titulo} />
-          <div data-anim="up" className="lga-prose mt-10 border-l border-gold/40 pl-8 lg:pl-12">
+          <div
+            data-anim="up"
+            className="lga-prose mt-10 border-l border-gold/40 pl-8 lg:pl-12"
+          >
             {area.diferencial.parrafos.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
@@ -205,7 +252,7 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
            el bloque de caso ya trae su propio borde inferior. */
         <section
           aria-labelledby="faq-titulo"
-          className={area.caso ? '' : 'border-t border-line'}
+          className={area.caso ? "" : "border-t border-line"}
         >
           <div className="lga-container py-24 lg:py-32">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-20">
@@ -232,7 +279,11 @@ export default async function PaginaArea({ params }: { params: Promise<{ area: s
       <CtaSticky mensaje={area.whatsappMensaje} area={area.slug} />
 
       {area.faq.length > 0 && <JsonLd data={faqJsonLd(area.faq)} />}
-      <JsonLd data={breadcrumbJsonLd([{ nombre: area.nombre, href: `/${area.slug}` }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { nombre: area.nombre, href: `/${area.slug}` },
+        ])}
+      />
     </>
   );
 }

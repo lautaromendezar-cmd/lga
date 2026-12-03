@@ -7,15 +7,16 @@ import type { Profesional } from './types';
  * Bios y especialidades de Aldo y Florencia Luján: captura `datos-abogados-lujan.png`
  * (texto del sitio anterior, Abogados Luján Penalistas). No se agregó nada que no
  * estuviera ahí.
- * Matrículas, colegio, y los datos de Moreno y Barraza: el cliente todavía no los pasó.
+ * Matrículas: no se publican por decisión del estudio (3/12/2026); en su lugar
+ * va la línea de `estudio.cobertura.matriculas`.
  */
 export const equipo: Profesional[] = [
   {
     slug: 'florencia-lujan',
     nombre: 'Dra. Florencia Luján',
     rol: 'Abogada penalista · Socia fundadora',
-    matricula: '{{FALTA: matrícula, tomo y folio}}',
-    colegio: '{{FALTA: colegio de abogados}}',
+    matricula: null,
+    colegio: null,
     especialidades: ['Juicio por jurado', 'Litigación penal', 'Cibercrimen', 'Narcotráfico'],
     bio: [
       'Abogada penalista egresada de la Universidad de la Policía Federal Argentina y licenciada en Relaciones Públicas por la Universidad Argentina de la Empresa (UADE).',
@@ -29,8 +30,8 @@ export const equipo: Profesional[] = [
     slug: 'aldo-lujan',
     nombre: 'Dr. Aldo Luján',
     rol: 'Abogado y contador público (UBA) · Socio fundador',
-    matricula: '{{FALTA: matrícula, tomo y folio}}',
-    colegio: '{{FALTA: colegio de abogados}}',
+    matricula: null,
+    colegio: null,
     especialidades: [
       'Penal económico',
       'Evasión fiscal',
@@ -49,8 +50,8 @@ export const equipo: Profesional[] = [
     slug: 'natalia-moreno',
     nombre: 'Dra. Natalia Moreno',
     rol: 'Abogada',
-    matricula: '{{FALTA: matrícula, tomo y folio}}',
-    colegio: '{{FALTA: colegio de abogados}}',
+    matricula: null,
+    colegio: null,
     especialidades: [],
     bio: ['{{FALTA: reseña profesional y área de la Dra. Natalia Moreno}}'],
     foto: '/images/equipo/dra-moreno-natalia.jpg',
@@ -60,8 +61,8 @@ export const equipo: Profesional[] = [
     slug: 'daniela-barraza',
     nombre: 'Dra. Daniela Barraza',
     rol: 'Abogada',
-    matricula: '{{FALTA: matrícula, tomo y folio}}',
-    colegio: '{{FALTA: colegio de abogados}}',
+    matricula: null,
+    colegio: null,
     especialidades: [],
     bio: ['{{FALTA: reseña profesional y área de la Dra. Daniela Barraza}}'],
     foto: '/images/equipo/dra-barraza.jpg',

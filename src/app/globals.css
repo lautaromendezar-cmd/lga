@@ -584,3 +584,146 @@ html.js-anim [data-hero-dato] {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   /penal: delito por delito y tipos de juicio (3/12/2026)
+
+   Cada delito es una fila que abre WhatsApp. En desktop, al pasar el
+   mouse, un fondo gris entra desde la izquierda, el nombre se corre y la
+   flecha se llena de dorado. En pantallas táctiles no hay hover: la flecha
+   ya está visible y el :active da la respuesta al toque.
+   ------------------------------------------------------------------ */
+.lga-delito {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--color-line);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lga-delito-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-bone);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.65s var(--ease-expo);
+}
+.lga-delito-texto {
+  transition: transform 0.5s var(--ease-expo);
+}
+.lga-delito-flecha {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  transition:
+    background-color 0.35s var(--ease-power),
+    border-color 0.35s var(--ease-power),
+    transform 0.5s var(--ease-expo);
+}
+.lga-delito-flecha svg {
+  transition: transform 0.5s var(--ease-expo);
+}
+.lga-delito-consultar {
+  opacity: 0;
+  transform: translateX(0.5rem);
+  transition:
+    opacity 0.35s var(--ease-power),
+    transform 0.5s var(--ease-expo);
+}
+.lga-delito:active .lga-delito-fondo {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .lga-delito:hover .lga-delito-fondo,
+  .lga-delito:focus-visible .lga-delito-fondo {
+    transform: scaleX(1);
+  }
+  .lga-delito:hover .lga-delito-texto,
+  .lga-delito:focus-visible .lga-delito-texto {
+    transform: translateX(1.25rem);
+  }
+  .lga-delito:hover .lga-delito-flecha,
+  .lga-delito:focus-visible .lga-delito-flecha {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    transform: translateX(-1rem);
+  }
+  .lga-delito:hover .lga-delito-flecha svg,
+  .lga-delito:focus-visible .lga-delito-flecha svg {
+    transform: rotate(45deg);
+  }
+  .lga-delito:hover .lga-delito-consultar,
+  .lga-delito:focus-visible .lga-delito-consultar {
+    opacity: 1;
+    transform: translateX(-1rem);
+  }
+}
+
+/* Índice de grupos: chips en mobile, lista en desktop. */
+.lga-chips {
+  scrollbar-width: none;
+}
+.lga-chips::-webkit-scrollbar {
+  display: none;
+}
+.lga-indice {
+  transition:
+    color 0.3s var(--ease-power),
+    border-color 0.3s var(--ease-power),
+    padding 0.45s var(--ease-expo);
+}
+@media (hover: hover) {
+  .lga-indice:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold-ink);
+  }
+}
+@media (min-width: 64rem) and (hover: hover) {
+  .lga-indice:hover {
+    border-color: var(--color-line);
+    padding-left: 0.6rem;
+  }
+}
+
+/* Tipos de juicio: filete dorado corto arriba que se estira al hover. */
+.lga-juicio {
+  position: relative;
+  border-top: 1px solid var(--color-line-dark);
+}
+.lga-juicio::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.8s var(--ease-expo);
+}
+@media (hover: hover) {
+  .lga-juicio:hover::before {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lga-delito-fondo,
+  .lga-delito-texto,
+  .lga-delito-flecha,
+  .lga-delito-flecha svg,
+  .lga-delito-consultar,
+  .lga-indice,
+  .lga-juicio::before {
+    transition: none;
+  }
+}

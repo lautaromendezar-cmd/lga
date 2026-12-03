@@ -34,23 +34,23 @@ export const estudio = {
     instagramUrl: 'https://instagram.com/legalgroup.abo',
   },
 
-  /* 24/9/2026: la clienta escribió "Lunes a viernes de 10 a 17 h · Guardia
-     PENAL 24/7" sobre el CTA de /familia. Este objeto alimenta ese CTA en
-     todas las páginas, el header, el footer, /contacto, el 404 y el JSON-LD,
-     así que el cambio es del sitio entero. El cuestionario decía 18 h:
-     pendiente confirmar con ella que 17 no es un error de tipeo. Las copias
-     en prosa (barra del home, descripción de /contacto, FAQ de /estudio, OG
-     de contacto) se cambiaron a mano: si volvés a 18, son cinco lugares. */
+  /* Horario: 10 a 18 h, confirmado por la clienta el 3/12/2026. El 24/9 lo
+     había cambiado a 17 h en un documento; fue un error. Este objeto alimenta
+     el header, el footer, los CTA, /contacto, el 404 y el JSON-LD; las copias
+     en prosa (barra del home, /contacto, FAQ de /estudio, OG de contacto en
+     tools/og.mjs) se cambian a mano. */
   horario: {
-    texto: 'Lunes a viernes de 10 a 17 h',
+    texto: 'Lunes a viernes de 10 a 18 h',
     /** Formato schema.org */
-    schema: 'Mo-Fr 10:00-17:00',
+    schema: 'Mo-Fr 10:00-18:00',
     guardia: 'Guardia penal 24/7',
   },
 
   cobertura: {
     titulo: 'CABA y Provincia de Buenos Aires',
     fueros: ['Fuero de CABA', 'Fuero de Provincia de Buenos Aires', 'Fuero federal'],
+    /** Dicho por la clienta el 3/12/2026, en lugar de publicar los números. */
+    matriculas: 'Matrícula provincial, nacional y federal',
     otrasProvincias:
       'Tomamos casos de otras provincias sólo cuando son federales. En causas ordinarias litigamos donde tenemos matrícula.',
   },
@@ -125,7 +125,7 @@ export const faqGeneral: Faq[] = [
   {
     pregunta: '¿Atienden fuera del horario de oficina?',
     respuesta:
-      'El horario de atención es de lunes a viernes de 10 a 17 h. En penal hay guardia fuera de horario, porque una detención no espera al lunes.',
+      'El horario de atención es de lunes a viernes de 10 a 18 h. En penal hay guardia fuera de horario, porque una detención no espera al lunes.',
   },
   {
     pregunta: '¿Trabajan con empresas?',

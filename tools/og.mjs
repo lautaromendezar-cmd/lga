@@ -147,7 +147,7 @@ const PIEZAS = [
     archivo: 'og-contacto',
     kicker: 'Contacto',
     titulo: 'Av. Alicia Moreau<br>de Justo 846, CABA.',
-    pie: 'Lunes a viernes de 10 a 17 h · WhatsApp 11 3019-4545',
+    pie: 'Lunes a viernes de 10 a 18 h · WhatsApp 11 3019-4545',
   },
 ];
 

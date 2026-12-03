@@ -18,10 +18,12 @@ export interface Profesional {
   nombre: string;
   /** Rol dentro del estudio */
   rol: string;
-  /** Matrícula, tomo y folio. El cliente todavía no los pasó. */
-  matricula: string | Falta;
-  /** Colegio de abogados donde está matriculado/a */
-  colegio: string | Falta;
+  /** Matrícula, tomo y folio. `null`: el estudio decidió (3/12/2026) no
+      publicarlas; sólo se dice que tiene matrícula provincial, nacional y
+      federal (`estudio.cobertura.matriculas`). */
+  matricula: string | Falta | null;
+  /** Colegio de abogados donde está matriculado/a. `null` por lo mismo. */
+  colegio: string | Falta | null;
   /** Etiquetas cortas de especialidad. Vacío si no hay dato. */
   especialidades: string[];
   /** Párrafos de biografía. Vacío si no hay dato. */
@@ -48,6 +50,27 @@ export interface CasoReal {
   epigrafeAcento?: string;
   /** Relato en párrafos, sin nombres ni datos identificables. */
   parrafos: string[];
+}
+
+export interface Especialista {
+  titulo: string;
+  entrada: string;
+  filas: { tema: string; general: string; penalista: string }[];
+  cierre: string;
+}
+
+export interface GrupoDelitos {
+  /** Nombre del grupo. Se usa también para el ancla del índice. */
+  grupo: string;
+  items: { nombre: string; detalle: string }[];
+}
+
+export interface Juicios {
+  titulo: string;
+  entrada: string;
+  tipos: Paso[];
+  instanciasTitulo: string;
+  instancias: string[];
 }
 
 export interface Area {
@@ -95,6 +118,15 @@ export interface Area {
   /** Caso real. `null` mientras el cliente no lo pase: el bloque no se renderiza. */
   caso: CasoReal | null;
   faq: Faq[];
+
+  // --- Bloques propios de penal (devolución del 3/12/2026) ---
+  /** "Penalista o abogado general": comparación tema por tema. */
+  especialista?: Especialista;
+  /** Delito por delito, agrupado. Si existe, reemplaza al listado de `casos`
+      en la página del área: cada delito abre WhatsApp con el tema puesto. */
+  delitos?: GrupoDelitos[];
+  /** Tipos de juicio y, enumerados sin desarrollar, recursos e instancias. */
+  juicios?: Juicios;
 
   // --- Conversión ---
   /** Mensaje que aparece prellenado al abrir WhatsApp desde esta página. */

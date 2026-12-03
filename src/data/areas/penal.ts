@@ -56,8 +56,172 @@ export const penal: Area = {
     'Penal económico',
     'Desalojo',
   ],
+  casosTitulo: 'Delito por delito',
   casosNota:
-    'Dentro de penal tomamos todo. No hay una lista de casos que rebotemos: si es materia penal, lo vemos.',
+    'Dentro de penal tomamos todo: si es materia penal, lo vemos. Tocá el tuyo y nos escribís por WhatsApp con el tema ya puesto.',
+
+  /* --- Devolución del 3/12/2026 (audios de la clienta) ---
+     Pidió tomar como referencia la sección de especialidades de un estudio
+     100% penal: la diferencia entre penalista y abogado general, delito por
+     delito con salida a WhatsApp, y los tipos de juicio. Recursos e
+     instancias, enumerados sin desarrollar. Jurisdicción, no. El texto es
+     propio: de la referencia se tomó la estructura, no la redacción. Los
+     trece delitos nuevos los confirmó ella ("todos, son los que trabajamos").
+     El desalojo queda en penal por pedido suyo, junto a la usurpación. */
+  especialista: {
+    titulo: 'Penalista o abogado general: por qué importa',
+    entrada:
+      'Un abogado que hace de todo puede tomar una causa penal. La diferencia se nota en las primeras horas, cuando hay que decidir rápido y no hay margen para aprender el procedimiento sobre la marcha.',
+    filas: [
+      {
+        tema: 'Las primeras horas',
+        general: 'Averigua qué juzgado interviene y cómo se pide el expediente.',
+        penalista: 'Pide la vista de causa de urgencia y sabe qué buscar apenas la tiene.',
+      },
+      {
+        tema: 'La detención',
+        general: 'Espera a que la causa avance para pedir la libertad.',
+        penalista:
+          'Evalúa desde el primer día si corresponde pedir la excarcelación o una morigeración.',
+      },
+      {
+        tema: 'La prueba',
+        general: 'Lee la imputación tal como la escribió la fiscalía.',
+        penalista:
+          'Revisa cómo se obtuvo cada prueba: un allanamiento o una requisa mal hechos se pueden caer.',
+      },
+      {
+        tema: 'El juicio',
+        general: 'Un juicio oral o por jurados es una excepción en su agenda.',
+        penalista: 'Litiga en audiencias: testigos, peritos, contraexamen y alegatos.',
+      },
+      {
+        tema: 'La salida',
+        general: 'Conoce las salidas alternativas en los papeles.',
+        penalista:
+          'Sabe cuándo conviene un juicio abreviado o una probation, y cuándo conviene ir a juicio.',
+      },
+    ],
+    cierre:
+      'En el estudio, penal es el área fuerte: los cuatro abogados trabajamos la teoría de cada causa.',
+  },
+
+  delitos: [
+    {
+      grupo: 'Contra las personas',
+      items: [
+        { nombre: 'Homicidio', detalle: 'Simple y agravado, desde la indagatoria hasta el juicio.' },
+        {
+          nombre: 'Homicidio culposo y accidentes de tránsito',
+          detalle: 'Siniestros viales, pericia accidentológica y el límite entre culpa y dolo eventual.',
+        },
+        { nombre: 'Lesiones', detalle: 'Leves, graves y gravísimas, dolosas o culposas.' },
+        {
+          nombre: 'Legítima defensa',
+          detalle: 'Cuando hubo que defenderse a uno mismo, a la familia o la casa.',
+        },
+        {
+          nombre: 'Mala praxis médica',
+          detalle: 'Defensa penal de médicos y profesionales de la salud.',
+        },
+        { nombre: 'Amenazas', detalle: 'En persona, por WhatsApp o por redes sociales.' },
+      ],
+    },
+    {
+      grupo: 'Género y delitos sexuales',
+      items: [
+        {
+          nombre: 'Delitos sexuales y abuso sexual',
+          detalle: 'Cámara Gesell, pericias psicológicas y valoración del testimonio.',
+        },
+        {
+          nombre: 'Violencia de género',
+          detalle: 'Defensa y querella, medidas de restricción y causas conexas.',
+        },
+        {
+          nombre: 'Falsas denuncias',
+          detalle: 'Cuando la denuncia no se sostiene: prueba de descargo y contradicciones.',
+        },
+      ],
+    },
+    {
+      grupo: 'Drogas y armas',
+      items: [
+        { nombre: 'Narcotráfico', detalle: 'Ley 23.737, fuero federal o provincial, allanamientos y escuchas.' },
+        { nombre: 'Narcomenudeo', detalle: 'Venta a pequeña escala en el fuero provincial o de la Ciudad.' },
+        {
+          nombre: 'Tenencia de drogas',
+          detalle: 'Para consumo personal, simple o con fines de comercialización.',
+        },
+        {
+          nombre: 'Tenencia y portación de armas',
+          detalle: 'De uso civil o de guerra, con o sin autorización.',
+        },
+      ],
+    },
+    {
+      grupo: 'Propiedad y patrimonio',
+      items: [
+        { nombre: 'Robo', detalle: 'Simple, con armas o en banda.' },
+        { nombre: 'Estafas', detalle: 'Defraudaciones, y el límite entre un conflicto civil y un delito.' },
+        { nombre: 'Estafas virtuales', detalle: 'Phishing, transferencias y compras falsas por internet.' },
+        { nombre: 'Delitos informáticos', detalle: 'Acceso indebido, daño informático y prueba digital.' },
+        { nombre: 'Usurpación y desalojo', detalle: 'Ocupación indebida de inmuebles y desalojo.' },
+      ],
+    },
+    {
+      grupo: 'Penal económico',
+      items: [
+        { nombre: 'Penal económico', detalle: 'Causas de empresas, directivos y profesionales.' },
+        { nombre: 'Lavado de activos', detalle: 'Origen de los fondos y delito precedente.' },
+        { nombre: 'Evasión fiscal', detalle: 'Evasión simple y agravada, y otros delitos tributarios.' },
+      ],
+    },
+    {
+      grupo: 'Internacional',
+      items: [
+        { nombre: 'Extradiciones', detalle: 'Pedidos de extradición y alertas internacionales.' },
+      ],
+    },
+  ],
+
+  juicios: {
+    titulo: 'Cómo se resuelve una causa',
+    entrada:
+      'No toda causa termina en juicio, y no todo juicio es igual. Con el expediente leído te decimos qué camino conviene en la tuya.',
+    tipos: [
+      {
+        titulo: 'Juicio por jurados',
+        detalle:
+          'Doce ciudadanos deciden si hay culpabilidad. Rige en Provincia de Buenos Aires y en la Ciudad para los delitos más graves, y obliga a contar la causa para alguien que no es abogado.',
+      },
+      {
+        titulo: 'Juicio oral',
+        detalle:
+          'La causa se discute en audiencia frente al tribunal: testigos, peritos, contraexamen y alegatos.',
+      },
+      {
+        titulo: 'Juicio abreviado',
+        detalle:
+          'Un acuerdo con la fiscalía sobre la pena, sin llegar a juicio. En algunos casos conviene y en otros no: hay que medirlo.',
+      },
+      {
+        titulo: 'Probation',
+        detalle:
+          'La suspensión del juicio a prueba: reglas de conducta durante un plazo y, si se cumplen, la causa se extingue.',
+      },
+    ],
+    instanciasTitulo: 'Y en cualquier etapa del proceso',
+    instancias: [
+      'Excarcelación y eximición de prisión',
+      'Nulidades',
+      'Apelación',
+      'Casación',
+      'Recurso extraordinario',
+      'Ejecución penal',
+      'Querella',
+    ],
+  },
 
   comoLlega: {
     titulo: 'Cómo llega la mayoría de nuestros clientes',

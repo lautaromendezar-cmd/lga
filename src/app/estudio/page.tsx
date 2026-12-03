@@ -57,7 +57,7 @@ export default function PaginaEstudio() {
           <EncabezadoSeccion
             id="equipo-titulo"
             titulo="Los cuatro"
-            entrada="Los cuatro intervenimos en cada causa. No es una frase de folleto: es la forma en la que se arma la teoría del caso."
+            entrada={`Los cuatro intervenimos en cada causa. No es una frase de folleto: es la forma en la que se arma la teoría del caso. ${estudio.cobertura.matriculas}.`}
             className="mb-16"
           />
 
@@ -97,17 +97,19 @@ export default function PaginaEstudio() {
                 <h3 className="text-[length:var(--text-h3)]">{p.nombre}</h3>
                 <p className="mt-2 text-sm uppercase tracking-[0.14em] text-gold-ink">{p.rol}</p>
 
-                <p className="mt-3 text-sm text-slate">
-                  {esPendiente(p.matricula) ? (
-                    <>
-                      Matrícula: <Pendiente>{p.matricula}</Pendiente>
-                    </>
-                  ) : (
-                    <>
-                      {p.matricula} · {p.colegio}
-                    </>
-                  )}
-                </p>
+                {p.matricula !== null && (
+                  <p className="mt-3 text-sm text-slate">
+                    {esPendiente(p.matricula) ? (
+                      <>
+                        Matrícula: <Pendiente>{p.matricula}</Pendiente>
+                      </>
+                    ) : (
+                      <>
+                        {p.matricula} · {p.colegio}
+                      </>
+                    )}
+                  </p>
+                )}
 
                 {p.especialidades.length > 0 && (
                   <ul className="mt-6 flex flex-wrap gap-2">

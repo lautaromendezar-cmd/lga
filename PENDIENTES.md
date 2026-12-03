@@ -12,36 +12,16 @@ ni testimonios, ni casos de éxito redactados a partir de suposiciones.
 
 ---
 
-## Bloqueantes — sin esto no conviene publicar
+## Resuelto el 3/12/2026 (audio de la clienta)
 
-### 1. Verificar el número de WhatsApp
+- **WhatsApp:** confirmado, es el `11 3019-4545`.
+- **Matrículas:** el estudio decidió no publicar los números. En su lugar va
+  «Matrícula provincial, nacional y federal» (`estudio.cobertura.matriculas`),
+  en /estudio y /contacto. `matricula` y `colegio` quedaron en `null`.
+- **Horario:** es de 10 a 18 h. El 17 del 24/9 fue un error; se volvió en
+  todo el sitio.
 
-El cuestionario dice `113-019-4545`. En el sitio quedó como
-`+54 9 11 3019-4545` → `https://wa.me/5491130194545`.
-
-**Hay que confirmarlo con el estudio antes de publicar.** Si el prefijo está mal,
-los quince links de contacto del sitio caen en la nada y la campaña de Ads paga
-clicks que no llegan a ningún lado. Es el punto más caro de la lista y el más
-barato de chequear: se manda un mensaje al link y listo.
-
-**Dónde se cambia:** `src/data/estudio.ts` → `contacto.whatsapp` y
-`contacto.whatsappE164`.
-
-### 2. Matrículas y colegio de los cuatro profesionales
-
-La captura `datos-abogados-lujan` que se pasó como fuente **no trae matrículas**:
-trae las bios y las especialidades del sitio anterior. Ningún profesional tiene
-tomo, folio ni colegio cargado.
-
-La publicidad de servicios jurídicos está regulada y la matrícula es un dato que
-corresponde publicar, así que esto no es cosmético.
-
-- Dr. Aldo Luján — `{{FALTA: matrícula, tomo y folio}}` + `{{FALTA: colegio}}`
-- Dra. Florencia Luján — `{{FALTA: matrícula, tomo y folio}}` + `{{FALTA: colegio}}`
-- Dra. Natalia Moreno — `{{FALTA: matrícula, tomo y folio}}` + `{{FALTA: colegio}}`
-- Dra. Daniela Barraza — `{{FALTA: matrícula, tomo y folio}}` + `{{FALTA: colegio}}`
-
-**Dónde se cambia:** `src/data/equipo.ts` → `matricula` y `colegio` de cada uno.
+Ya no queda nada que bloquee la publicación con dominio propio.
 
 ---
 
